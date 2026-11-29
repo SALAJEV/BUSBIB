@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Ontdek BUSBIB: zoek bussen en trams van De Lijn, volg voertuigen live op de kaart en bekijk lijnen, haltes, foto's en voertuiggegevens.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#edf0f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171c20" media="(prefers-color-scheme: dark)">
+<meta name="application-name" content="BUSBIB">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="BUSBIB">
+<link rel="icon" type="image/svg+xml" href="media/logo/busbib-website-logo.svg">
+<link rel="icon" type="image/x-icon" href="media/logo/busbib-website-favicon.ico">
+<link rel="shortcut icon" href="media/logo/busbib-website-favicon.ico">
+<link rel="apple-touch-icon" href="media/logo/busbib-apple-touch-icon.png">
+<link rel="manifest" id="appManifest" href="manifest.json">
+<script>if (/Windows/i.test(navigator.userAgent) && !/Windows Phone/i.test(navigator.userAgent)) document.getElementById("appManifest").href = "manifest-windows.json";</script>
+<!-- Preload critical resources -->
+<link rel="dns-prefetch" href="//fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="preconnect" href="https://tile.memomaps.de" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap"></noscript>
+<title>BUSBIB | Bussen en trams van De Lijn live volgen</title>
+<link rel="stylesheet" href="style.css?v=20261119-44">
+<link rel="stylesheet" href="redesign.css?v=20261119-44">
+<script src="site-config.js?v=20261117-40"></script>
+<script>
+  var siteConfig = window.BB_SITE_CONFIG || {};
+  window.BB_SITE_ENABLED = siteConfig.siteEnabled ?? 1;
+  window.BB_ASSET_VERSION = "20261119-44";
+</script>
+</head>
+<body>
+<div class="app-shell">
+<div id="splash" aria-hidden="true">
+  <picture class="logo">
+    <img src="media/logo/logo.png" alt="" fetchpriority="high" decoding="async">
+  </picture>
+  <h1 id="splashTitle" class="splash-title">BUSBIB</h1>
+  <p id="splashWelcome" class="splash-welcome">Welkom</p>
+  <span class="splash-rule" aria-hidden="true"></span>
+  <p id="splashCredit" class="splash-credit">Made by Busspotter 95</p>
+</div>
+<div class="container">
+  <div id="trackingStatusBanner" class="tracking-status-banner" hidden role="status">
+    <span id="trackingStatusBannerText" class="tracking-status-banner__text">Trackinginformatie is tijdelijk niet beschikbaar.</span>
+  </div>
+  <div id="photoDelayBanner" class="tracking-status-banner" hidden role="status">
+    <span id="photoDelayBannerText" class="tracking-status-banner__text">Foto's worden later online gezet.</span>
+  </div>
+  <div class="header-bar">
+    <div class="header-intro">
+      <h1 class="title-home-heading">
+        <button id="appTitleBtn" class="title-home-btn" type="button">
+          <img class="title-home-logo" src="media/logo/logo.png" alt="" aria-hidden="true">
+          <span id="appTitle">BUSBIB</span>
+        </button>
+      </h1>
+      <div class="header-copy">
+        <p id="appSubtitle">Zoek een voertuig en volg het in realtime</p>
+      </div>
+      <div class="search-shell">
+        <div class="search-row">
+          <input id="voertuignummer" placeholder="Zoek op voertuignummer, nummerplaat of intern nummer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" inputmode="search" maxlength="10">
+          <button id="searchBtn" type="button" title="Zoeken" aria-label="Zoeken">
+            <svg class="search-btn-icon" aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="6.5"></circle>
+              <path d="M16 16l5 5"></path>
+            </svg>
+          </button>
+        </div>
+        <ul id="suggestielijst" hidden></ul>
+      </div>
+    </div>
+    <div class="header-side">
+      <div class="header-actions">
+        <div class="favorites-top">
+          <button id="favoritesToggleBtn" class="icon-btn search-menu-btn" type="button" title="Menu" aria-label="Menu" aria-controls="favoritesPanel" aria-expanded="false">
+            <svg class="more-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+              <path d="M6.5 7.25h11"></path>
+              <path d="M10 12h7.5"></path>
+              <path d="M13 16.75h4.5"></path>
+            </svg>
+            <span id="menuToggleText">Menu</span>
+          </button>
+        </div>
+      </div>
+      <div class="header-visual" aria-hidden="true">
+        <svg class="header-route-art" viewBox="0 0 240 180" fill="none" focusable="false">
+          <path class="header-route-art__line header-route-art__line--soft" d="M-10 144H47C71 144 71 116 95 116H135C161 116 161 82 187 82H250"></path>
+          <path class="header-route-art__line header-route-art__line--soft" d="M-10 54H31C59 54 59 92 87 92H135C163 92 163 145 191 145H250"></path>
+          <path class="header-route-art__line header-route-art__line--main" d="M-10 121H35C65 121 65 34 95 34H135C164 34 164 112 193 112H250"></path>
+          <path class="header-route-art__travel" d="M-10 121H35C65 121 65 34 95 34H135C164 34 164 112 193 112H250"></path>
+          <circle class="header-route-art__stop" cx="35" cy="121" r="4"></circle>
+          <circle class="header-route-art__stop" cx="95" cy="34" r="4"></circle>
+          <circle class="header-route-art__stop" cx="135" cy="92" r="4"></circle>
+          <circle class="header-route-art__stop" cx="187" cy="82" r="4"></circle>
+          <circle class="header-route-art__stop" cx="193" cy="112" r="4"></circle>
+        </svg>
+        <div class="header-visual-copy">
+          <span id="headerVisualKicker" class="header-visual-kicker">Realtime overzicht</span>
+          <strong id="headerVisualTitle">Open meteen de juiste bus en volg de rit live.</strong>
+        </div>
+        <span class="header-visual-card header-visual-card--primary">
+          <span class="header-visual-card-route">VI</span>
+          <span class="header-visual-card-destination">Vice City</span>
+        </span>
+      </div>
+    </div>
+  </div>
+  <nav id="primaryNavigation" class="primary-nav" aria-label="Hoofdnavigatie">
+    <a id="navHomeBtn" class="primary-nav__link primary-nav__link--home" href="/">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3.5 10 8.5-7 8.5 7"></path><path d="M5.5 9v11h13V9M9.5 20v-6h5v6"></path></svg>
+      <span id="navHomeText">Homepagina</span>
+    </a>
+    <a id="navLineBtn" class="primary-nav__link" href="/line">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="18" r="2.2"></circle><circle cx="18" cy="6" r="2.2"></circle><path d="M8 18h3a3 3 0 0 0 3-3v-3a3 3 0 0 1 3-3"></path></svg>
+      <span id="navLineText">Lijn zoeken</span>
+    </a>
+    <a id="navHalteBtn" class="primary-nav__link" href="/stop">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 10.2c0 5.2-7 11-7 11s-7-5.8-7-11a7 7 0 1 1 14 0Z"></path><circle cx="12" cy="10" r="2.3"></circle></svg>
+      <span id="navHalteText">Halte zoeken</span>
+    </a>
+    <a id="navMoreBtn" class="primary-nav__link" href="/menu" aria-label="Menu" aria-controls="favoritesPanel" aria-expanded="false">
+      <svg class="more-toggle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6.5 7.25h11"></path>
+        <path d="M10 12h7.5"></path>
+        <path d="M13 16.75h4.5"></path>
+      </svg>
+      <span id="navMoreText">Menu</span>
+    </a>
+  </nav>
+  <main id="routePageOutlet" class="route-page-outlet"></main>
+  <section id="homeFavoritesPanel" class="home-favorites-panel" aria-labelledby="homeFavoritesTitle" hidden>
+    <div class="home-favorites-head">
+      <div>
+        <h2 id="homeFavoritesTitle">Mijn favorieten</h2>
+        <p id="homeFavoritesSummary">Je favoriete bussen en trams op één plek.</p>
+      </div>
+    </div>
+    <div class="home-favorites-grid">
+      <section class="home-favorites-group" aria-labelledby="homeFavoriteVehiclesTitle">
+        <h3 id="homeFavoriteVehiclesTitle">Voertuigen</h3>
+        <div id="homeFavoriteVehicles" class="home-favorites-list"></div>
+      </section>
+    </div>
+  </section>
+  <section id="favoriteAlertsPanel" class="home-favorites-panel home-alerts-panel" hidden>
+    <section id="favoriteAlerts" class="favorite-alerts" hidden aria-labelledby="favoriteAlertsTitle">
+      <h3 id="favoriteAlertsTitle">Meldingen voor je favoriete lijnen</h3>
+      <div id="favoriteAlertsContent" role="status"></div>
+    </section>
+  </section>
+  <section id="homeGtfsMapPanel" class="home-gtfs-map-panel" aria-labelledby="homeGtfsMapTitle" tabindex="-1">
+    <div class="home-gtfs-map-head">
+      <div>
+        <h2 id="homeGtfsMapTitle">Realtime kaart</h2>
+        <div id="homeGtfsMapStatus" class="home-gtfs-map-status" role="status">Klik op Vernieuwen om de live kaart te laden.</div>
+      </div>
+      <button id="homeGtfsMapRefreshBtn" class="home-gtfs-map-refresh-btn" type="button" aria-label="Vernieuwen" title="Vernieuwen">
+        <svg class="refresh-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 11a8 8 0 0 0-14.9-4M4 4v4h4"></path>
+          <path d="M4 13a8 8 0 0 0 14.9 4M20 20v-4h-4"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="home-map-filter">
+      <label id="homeMapFilterLabel" for="homeMapModelFilter">Filter op voertuigmodel</label>
+      <select id="homeMapModelFilter">
+        <option value="">Alle bussen en trams</option>
+      </select>
+    </div>
+    <div id="homeGtfsVehicleCard" class="home-gtfs-vehicle-card" role="dialog" aria-live="polite" hidden></div>
+    <div id="homeGtfsMap" class="home-gtfs-map" role="region" aria-label="Kaart met alle live GTFS-bussen"></div>
+    <div id="homeGtfsMapError" class="home-map-error" hidden>
+      <span class="home-map-error-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+      </span>
+      <p id="homeGtfsMapErrorMessage" role="status">De realtime kaart is tijdelijk niet beschikbaar. Probeer het later opnieuw.</p>
+      <button id="homeGtfsMapRetryBtn" class="btn more-secondary-btn" type="button">Opnieuw proberen</button>
+    </div>
+  </section>
+  <section id="homePhotoWidget" class="home-photo-widget" aria-labelledby="homePhotoWidgetTitle" hidden>
+    <div class="home-favorites-head">
+      <h2 id="homePhotoWidgetTitle">Voertuigen in beeld</h2>
+      <p id="homePhotoWidgetSummary">Kies maximaal drie voertuigen met foto in de instellingen.</p>
+    </div>
+    <div id="homePhotoWidgetList" class="home-photo-widget-list"></div>
+  </section>
+  <div class="results-wrap">
+    <div class="results-toolbar">
+      <button class="close-btn" id="closeBtn" title="Terug" aria-label="Terug">
+        <svg class="close-btn-icon" aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M15 5 8 12l7 7"></path>
+        </svg>
+        <span id="closeBtnText">Terug</span>
+      </button>
+    </div>
+    <div class="grid" id="resultsGrid">
+      <div id="staticVehicleCard" class="card" hidden>
+        <h2 id="staticCardTitle">Voertuiginformatie</h2>
+        <button id="mobileVehicleCloseBtn" class="settings-close-btn mobile-vehicle-close" type="button" aria-label="Sluiten" title="Sluiten">&times;</button>
+        <div id="vasteData">Geen voertuig geselecteerd.</div>
+      </div>
+
+      <div id="realtimeVehicleCard" class="card" hidden>
+        <h2 id="realtimeCardTitle">Realtimegegevens</h2>
+        <div id="realtime" class="loading">Geen gegevens beschikbaar.</div>
+        <div id="weatherBlock" class="weather-block" hidden></div>
+        <div id="map"></div>
+        <div id="lastUpdate" hidden>Laatste update: -</div>
+      </div>
+
+      <div id="vehiclePhotoCard" class="card photo-card" hidden>
+        <div class="vehicle-photo-shell">
+          <div class="vehicle-photo-header">
+            <h2 id="photoCardTitle">Voertuigfoto</h2>
+            <p id="vehiclePhotoCounter" class="vehicle-photo-counter" hidden></p>
+          </div>
+          <div class="vehicle-photo-layout">
+            <div class="vehicle-photo-media-panel">
+              <div class="vehicle-photo-frame">
+                <button id="vehiclePhotoFullscreenBtn" class="photo-fullscreen-btn" type="button" hidden aria-label="Foto volledig scherm bekijken">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"></path></svg>
+                </button>
+                <div class="vehicle-photo-actions vehicle-photo-actions--frame">
+                  <button id="vehiclePhotoCardActionsBtn" class="vehicle-photo-actions-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="vehiclePhotoCardActionsMenu" aria-label="Fotoacties" title="Fotoacties">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle></svg>
+                  </button>
+                  <div id="vehiclePhotoCardActionsMenu" class="vehicle-photo-actions-menu" role="menu" aria-label="Fotoacties" hidden>
+                    <button class="vehicle-photo-action" type="button" role="menuitem" data-photo-action="download">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"></path></svg>
+                      <span data-photo-action-label="download">Foto downloaden</span>
+                    </button>
+                    <button class="vehicle-photo-action" type="button" role="menuitem" data-photo-action="widget">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><path d="M16.5 13v7m-3.5-3.5h7"></path></svg>
+                      <span data-photo-action-label="widget">Aan startpagina toevoegen</span>
+                    </button>
+                  </div>
+                </div>
+                <button id="vehiclePhotoPrevBtn" class="photo-nav-btn photo-nav-btn--prev" type="button" hidden aria-label="Vorige foto">
+                  <svg class="photo-nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 5-7 7 7 7"></path></svg>
+                </button>
+                <button id="vehiclePhotoNextBtn" class="photo-nav-btn photo-nav-btn--next" type="button" hidden aria-label="Volgende foto">
+                  <svg class="photo-nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 5 7 7-7 7"></path></svg>
+                </button>
+                <div id="vehiclePhotoEmptyState" class="vehicle-photo-empty" hidden>
+                  <span class="vehicle-photo-empty-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false"><path d="M4 7.5h3l1.4-2h7.2l1.4 2h3A1.5 1.5 0 0 1 21.5 9v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"/><circle cx="12" cy="13" r="3.5"/></svg>
+                  </span>
+                  <strong id="vehiclePhotoEmptyTitle" class="vehicle-photo-empty-title">Foto niet beschikbaar</strong>
+                  <p id="vehiclePhotoEmptyText" class="vehicle-photo-empty-text">Heb je een foto van deze bus? Deel ze met BUSBIB.</p>
+                  <button id="vehiclePhotoUploadBtn" class="btn vehicle-photo-upload-btn" type="button" hidden>Foto insturen</button>
+                </div>
+              </div>
+            </div>
+            <aside class="vehicle-photo-side-panel">
+              <p id="vehiclePhotoCaption" class="vehicle-photo-caption"></p>
+              <div class="vehicle-photo-info">
+                <div id="vehiclePhotoMeta" class="vehicle-photo-meta" hidden></div>
+                <button id="vehiclePhotoAddBtn" class="btn" type="button">Foto insturen</button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-main">
+      <div class="footer-links">
+        <button id="footerTermsBtn" class="footer-link-btn" type="button">Gebruiksvoorwaarden</button>
+        <button id="footerReviewBtn" class="footer-link-btn" type="button">Feedback achterlaten</button>
+        <button id="footerContactBtn" class="footer-link-btn" type="button">Contact opnemen</button>
+      </div>
+      <nav id="footerSocials" class="footer-socials" aria-label="Sociale media">
+        <a href="https://www.facebook.com/delijn.busspotter" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+          <img src="media/icons/facebook.png" alt="" width="32" height="32" loading="lazy">
+        </a>
+        <a href="https://www.instagram.com/delijn_busspotter" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+          <img src="media/icons/instagram.png" alt="" width="32" height="32" loading="lazy">
+        </a>
+        <a href="https://www.tiktok.com/@delijn_busspotter" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
+          <img src="media/icons/tiktok.png" alt="" width="32" height="32" loading="lazy">
+        </a>
+        <a href="https://www.youtube.com/@delijn_busspotter" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+          <img src="media/icons/youtube.png" alt="" width="32" height="32" loading="lazy">
+        </a>
+        <a href="https://discord.com/invite/5v3tZybutj" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord">
+          <img src="media/icons/discord.png" alt="" width="32" height="32" loading="lazy">
+        </a>
+        <a href="mailto:flandribus@gmail.com" aria-label="E-mail: flandribus@gmail.com" title="flandribus@gmail.com">
+          <img src="media/icons/gmail.png" alt="" width="32" height="32" loading="lazy">
+        </a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p id="copyrightText" class="footer-meta">&copy; Busspotter 95, 2023-<span id="currentYear"></span></p>
+      <a id="footerDonationLink" class="footer-donation-link" href="https://www.buymeacoffee.com/anzor" target="_blank" rel="noopener noreferrer" aria-label="Steun BUSBIB">
+        <img src="https://cdn.buymeacoffee.com/buttons/v2/arial-blue.png" alt="" width="108" height="30" loading="lazy">
+      </a>
+    </div>
+  </footer>
+
+</div>
+
+<section id="favoritesBackdrop" class="menu-overlay app-route-page" data-route-view="menu" aria-labelledby="morePanelTitle" hidden>
+  <div id="favoritesPanel" class="favorites-panel more-panel" role="region" aria-labelledby="morePanelTitle" hidden>
+    <div class="more-panel-header">
+      <div>
+        <h3 id="morePanelTitle">Meer</h3>
+        <p id="morePanelSubtitle" class="more-panel-subtitle">Snelle functies en extra tools.</p>
+      </div>
+      <button id="favoritesPanelCloseBtn" class="settings-close-btn menu-close-btn" type="button" aria-label="Menu sluiten">&times;</button>
+    </div>
+    <section class="more-panel-section">
+      <div class="more-panel-section-head">
+        <h4 id="favoritesTitle">Favoriete voertuigen</h4>
+      </div>
+      <div id="favoritesList" class="chip-row"></div>
+    </section>
+    <section class="more-panel-section more-extra-functions">
+      <div class="more-panel-section-head">
+        <h4 id="moreFunctionsTitle">Extra functies</h4>
+      </div>
+      <div class="more-action-grid">
+        <button id="lineSearchToggleBtn" class="btn more-secondary-btn" type="button">Lijn zoeken</button>
+        <button id="halteSearchToggleBtn" class="btn more-secondary-btn" type="button" title="Halte zoeken" aria-label="Halte zoeken">Halte zoeken</button>
+      </div>
+    </section>
+    <section class="more-panel-section settings-panel-section">
+      <div class="settings-panel-intro">
+        <h4 id="settingsTitle">Instellingen</h4>
+        <p id="settingsSummary">Stem de app af op jouw voorkeuren en manier van kijken.</p>
+      </div>
+      <div class="settings-categories">
+        <section class="settings-category" aria-labelledby="settingsAppearanceTitle">
+          <div class="settings-category-heading">
+            <span class="settings-category-index" aria-hidden="true">01</span>
+            <h5 id="settingsAppearanceTitle">Weergave</h5>
+          </div>
+          <div class="settings-grid">
+            <div class="settings-card">
+              <label for="themeSelect" id="themeLabel">Thema</label>
+              <select id="themeSelect">
+                <option value="auto" id="themeAutoOpt">Automatisch</option>
+                <option value="light" id="themeLightOpt">Licht</option>
+                <option value="dark" id="themeDarkOpt">Donker</option>
+              </select>
+            </div>
+            <div class="settings-card">
+              <label for="colorThemeSelect" id="colorThemeLabel">Kleurthema</label>
+              <select id="colorThemeSelect">
+                <option value="classic" id="colorClassicOpt" selected>Standaard</option>
+                <option value="blue" id="colorBlueOpt">Blauw</option>
+                <option value="green" id="colorGreenOpt">Groen</option>
+                <option value="yellow" id="colorYellowOpt">Geel</option>
+                <option value="orange" id="colorOrangeOpt">Oranje</option>
+                <option value="red" id="colorRedOpt">Rood</option>
+                <option value="purple" id="colorPurpleOpt">Paars</option>
+                <option value="gta6" id="colorGta6Opt">GTA VI</option>
+              </select>
+            </div>
+            <div class="settings-card">
+              <label for="textScaleSelect" id="textScaleLabel">Tekengrootte</label>
+              <select id="textScaleSelect">
+                <option value="normal" id="textScaleNormalOpt">Normaal</option>
+                <option value="large" id="textScaleLargeOpt">Groot</option>
+                <option value="largest" id="textScaleLargestOpt">Extra groot</option>
+              </select>
+            </div>
+          </div>
+        </section>
+        <section class="settings-category" aria-labelledby="settingsRealtimeTitle">
+          <div class="settings-category-heading">
+            <span class="settings-category-index" aria-hidden="true">02</span>
+            <h5 id="settingsRealtimeTitle">Realtime</h5>
+          </div>
+          <div class="settings-grid">
+            <div class="settings-card">
+              <label for="intervalSelect" id="intervalLabel">Update-interval voertuig</label>
+              <select id="intervalSelect">
+                <option value="10000" selected id="intervalOpt10">10 seconden</option>
+                <option value="15000" id="intervalOpt15">15 seconden</option>
+                <option value="30000" id="intervalOpt30">30 seconden</option>
+              </select>
+            </div>
+            <div class="settings-card">
+              <label for="timeFormatSelect" id="timeFormatLabel">Tijdnotatie</label>
+              <select id="timeFormatSelect">
+                <option value="24h" id="timeFormat24hOpt">24 uur</option>
+                <option value="12h" id="timeFormat12hOpt">12 uur</option>
+              </select>
+            </div>
+            <div class="settings-card">
+              <label for="homeMapIntervalSelect" id="homeMapIntervalLabel">Kaart verversen</label>
+              <select id="homeMapIntervalSelect">
+                <option value="30" id="homeMapInterval30Opt">30 seconden</option>
+                <option value="60" id="homeMapInterval60Opt">1 minuut</option>
+                <option value="120" id="homeMapInterval120Opt">2 minuten</option>
+              </select>
+            </div>
+          </div>
+        </section>
+        <section class="settings-category" aria-labelledby="settingsWidgetsTitle">
+          <div class="settings-category-heading">
+            <span class="settings-category-index" aria-hidden="true">03</span>
+            <h5 id="settingsWidgetsTitle">Widgets op de startpagina</h5>
+          </div>
+          <div class="settings-grid">
+            <label class="settings-card settings-card--toggle" for="showHomeRealtimeMapToggle">
+              <span id="showHomeRealtimeMapLabel">Realtime kaart op startscherm</span>
+              <input id="showHomeRealtimeMapToggle" type="checkbox" checked>
+            </label>
+            <label class="settings-card settings-card--toggle" for="showFavoriteWidgetToggle">
+              <span id="showFavoriteWidgetLabel">Favoriete voertuigen</span>
+              <input id="showFavoriteWidgetToggle" type="checkbox">
+            </label>
+            <label class="settings-card settings-card--toggle" for="showPhotoWidgetToggle">
+              <span id="showPhotoWidgetLabel">Voertuigen met foto</span>
+              <input id="showPhotoWidgetToggle" type="checkbox">
+            </label>
+            <div class="settings-card widget-photo-settings">
+              <span id="photoWidgetChoiceLabel">Kies maximaal drie voertuigen met foto</span>
+              <div id="photoWidgetChoices" class="widget-photo-choices"></div>
+            </div>
+          </div>
+        </section>
+        <section class="settings-category" aria-labelledby="settingsAccessTitle">
+          <div class="settings-category-heading">
+            <span class="settings-category-index" aria-hidden="true">04</span>
+            <h5 id="settingsAccessTitle">Toegankelijkheid</h5>
+          </div>
+          <div class="settings-grid settings-grid--toggles">
+            <label class="settings-card settings-card--toggle" for="highContrastToggle">
+              <span id="highContrastLabel">Hoog contrast</span>
+              <input id="highContrastToggle" type="checkbox">
+            </label>
+            <label class="settings-card settings-card--toggle" for="reduceMotionToggle">
+              <span id="reduceMotionLabel">Minder beweging</span>
+              <input id="reduceMotionToggle" type="checkbox">
+            </label>
+          </div>
+        </section>
+        <section class="settings-category" aria-labelledby="settingsLanguageTitle">
+          <div class="settings-category-heading">
+            <span class="settings-category-index" aria-hidden="true">05</span>
+            <h5 id="settingsLanguageTitle">Taal</h5>
+          </div>
+          <div class="settings-grid settings-grid--single">
+            <div class="settings-card">
+              <label for="languageSelect" id="languageLabel">Taal</label>
+              <select id="languageSelect">
+                <option value="nl" id="languageOptNl">Nederlands</option>
+                <option value="fr" id="languageOptFr">Fran&ccedil;ais</option>
+                <option value="en" id="languageOptEn">English</option>
+                <option value="de" id="languageOptDe">Deutsch</option>
+                <option value="pl" id="languageOptPl">Polski</option>
+                <option value="es" id="languageOptEs">Espa&ntilde;ol</option>
+                <option value="ru" id="languageOptRu">&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;</option>
+              </select>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="settings-actions">
+        <button id="settingsInfoBtn" class="btn more-secondary-btn" type="button">Info</button>
+      </div>
+      <p id="feedStatus" class="settings-feed-status" hidden></p>
+    </section>
+  </div>
+</section>
+<div id="pageLoadingOverlay" class="page-loading-overlay" hidden>
+  <div class="page-loading-shell">
+    <span class="page-loading-bar" aria-hidden="true"></span>
+    <span class="sr-only" id="pageLoadingText">Laden</span>
+  </div>
+</div>
+
+<div id="offlineOverlay" class="offline-overlay" hidden>
+  <div class="offline-shell" role="alert" aria-live="assertive">
+    <span id="offlinePill" class="offline-pill">Offline</span>
+    <h2 id="offlineTitle">Geen internetverbinding</h2>
+    <p id="offlineTextPrimary">BUSBIB kon geen werkende internetverbinding bevestigen.</p>
+    <p id="offlineTextSecondary">Realtimegegevens en live-opzoekingen zijn tijdelijk niet beschikbaar.</p>
+    <button id="offlineRetryBtn" type="button">Opnieuw proberen</button>
+  </div>
+</div>
+
+<div id="vehiclePhotoViewer" class="vehicle-photo-viewer" hidden role="dialog" aria-modal="true" aria-label="Foto volledig scherm">
+  <div class="vehicle-photo-viewer-toolbar">
+    <p id="vehiclePhotoViewerCounter" class="vehicle-photo-viewer-counter" hidden></p>
+    <div class="vehicle-photo-actions vehicle-photo-actions--viewer">
+      <button id="vehiclePhotoViewerActionsBtn" class="vehicle-photo-actions-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="vehiclePhotoViewerActionsMenu" aria-label="Fotoacties" title="Fotoacties">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle></svg>
+      </button>
+      <div id="vehiclePhotoViewerActionsMenu" class="vehicle-photo-actions-menu" role="menu" aria-label="Fotoacties" hidden>
+        <button class="vehicle-photo-action" type="button" role="menuitem" data-photo-action="download">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"></path></svg>
+          <span data-photo-action-label="download">Foto downloaden</span>
+        </button>
+        <button class="vehicle-photo-action" type="button" role="menuitem" data-photo-action="widget">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><path d="M16.5 13v7m-3.5-3.5h7"></path></svg>
+          <span data-photo-action-label="widget">Aan startpagina toevoegen</span>
+        </button>
+      </div>
+    </div>
+    <button id="vehiclePhotoViewerCloseBtn" class="vehicle-photo-viewer-close" type="button" aria-label="Foto sluiten">&times;</button>
+  </div>
+  <button id="vehiclePhotoViewerPrevBtn" class="vehicle-photo-viewer-nav vehicle-photo-viewer-nav--prev" type="button" hidden aria-label="Vorige foto">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 5-7 7 7 7"></path></svg>
+  </button>
+  <figure class="vehicle-photo-viewer-figure">
+    <img id="vehiclePhotoViewerImg" class="vehicle-photo-viewer-image" alt="">
+    <figcaption id="vehiclePhotoViewerCaption" class="vehicle-photo-viewer-caption"></figcaption>
+  </figure>
+  <button id="vehiclePhotoViewerNextBtn" class="vehicle-photo-viewer-nav vehicle-photo-viewer-nav--next" type="button" hidden aria-label="Volgende foto">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 5 7 7-7 7"></path></svg>
+  </button>
+</div>
+
+<div id="funnyModal" class="funny-modal" hidden role="dialog" aria-modal="true" aria-labelledby="funnyModalTitle">
+  <div class="funny-modal-card">
+    <h3 id="funnyModalTitle">Buswijsheid</h3>
+    <p id="funnyModalBody">De beste bussen komen van Mercedes-Benz.</p>
+    <button id="funnyModalCloseBtn" type="button">Haha, oke</button>
+  </div>
+</div>
+
+<div id="compareCard" class="pdf-modal compare-result-modal" hidden role="dialog" aria-modal="true" aria-labelledby="compareCardTitle">
+  <div class="pdf-modal-card compare-result-card">
+    <div class="pdf-modal-header">
+      <div>
+        <h3 id="compareCardTitle">Vergelijking</h3>
+        <p id="compareCardSummary" class="pdf-modal-summary" hidden></p>
+      </div>
+      <button id="compareClearBtn" class="settings-close-btn" type="button" aria-label="Vergelijking sluiten">&times;</button>
+    </div>
+    <div id="compareContent" class="pdf-modal-body compare-result-body"></div>
+  </div>
+</div>
+
+<div id="compareModal" class="pdf-modal" hidden role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+  <div class="pdf-modal-card compare-modal-card">
+    <div class="pdf-modal-header">
+      <div>
+        <h3 id="compareModalTitle">Voertuig vergelijken</h3>
+        <p id="compareModalSummary" class="pdf-modal-summary">Kies een tweede voertuig om naast de huidige bus te zetten.</p>
+      </div>
+      <button id="compareModalCloseBtn" class="settings-close-btn" type="button" aria-label="Sluiten">&times;</button>
+    </div>
+    <div class="pdf-modal-body">
+      <div class="pdf-theme-field compare-field">
+        <label id="compareFieldLabel" for="compareVehicleInput">Voertuignummer of nummerplaat</label>
+        <div class="suggestion-input-shell">
+          <input id="compareVehicleInput" type="text" placeholder="Bijvoorbeeld 5292">
+        </div>
+      </div>
+      <p id="compareModalNote" class="pdf-modal-note">De vergelijking toont vaste voertuiggegevens van beide bussen.</p>
+    </div>
+    <div class="pdf-modal-actions">
+      <button id="compareModalCancelBtn" type="button">Annuleren</button>
+      <button id="compareModalConfirmBtn" class="btn" type="button">Vergelijken</button>
+    </div>
+  </div>
+</div>
+
+<div id="infoModal" class="pdf-modal" hidden role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+  <div class="pdf-modal-card">
+    <div class="pdf-modal-header">
+      <div>
+        <h3 id="infoModalTitle">Site-info</h3>
+        <p id="infoModalSummary" class="pdf-modal-summary">Versie en laatste updates van de databronnen.</p>
+      </div>
+      <button id="infoModalCloseBtn" class="settings-close-btn" type="button" aria-label="Sluiten">&times;</button>
+    </div>
+    <div id="infoModalBody" class="pdf-modal-body info-modal-body"></div>
+    <div class="pdf-modal-actions">
+      <button id="resetSiteDataBtn" class="more-secondary-btn" type="button">Reset website</button>
+      <button id="infoModalOkBtn" class="btn" type="button">Sluiten</button>
+    </div>
+  </div>
+</div>
+
+<div id="installGuideModal" class="pdf-modal" hidden role="dialog" aria-modal="true" aria-labelledby="installGuideTitle">
+  <div class="pdf-modal-card legal-modal-card">
+    <div class="pdf-modal-header">
+      <div>
+        <h3 id="installGuideTitle">Installeren op iPhone</h3>
+        <p id="installGuideSummary" class="pdf-modal-summary">Voeg BUSBIB toe aan je beginscherm via het deelmenu van Safari.</p>
+      </div>
+      <button id="installGuideCloseBtn" class="settings-close-btn" type="button" aria-label="Sluiten">&times;</button>
+    </div>
+    <div id="installGuideBody" class="pdf-modal-body legal-modal-body"></div>
+    <div class="pdf-modal-actions">
+      <button id="installGuideOkBtn" class="btn" type="button">Sluiten</button>
+    </div>
+  </div>
+</div>
+
+<div id="firstRunModal" class="pdf-modal" hidden role="dialog" aria-modal="true" aria-labelledby="firstRunTitle">
+  <div class="pdf-modal-card first-run-modal-card">
+    <div class="pdf-modal-header first-run-modal-header">
+      <div>
+        <h3 id="firstRunTitle">Welkom bij BUSBIB</h3>
+        <p id="firstRunSummary" class="pdf-modal-summary">Je persoonlijke startpunt voor alles wat rijdt.</p>
+      </div>
+    </div>
+    <div class="pdf-modal-body first-run-modal-body">
+      <div class="first-run-progress" aria-hidden="true">
+        <span class="first-run-progress-step is-active"></span>
+        <span class="first-run-progress-step"></span>
+        <span class="first-run-progress-step"></span>
+        <span class="first-run-progress-step"></span>
+        <span class="first-run-progress-step"></span>
+      </div>
+      <p id="firstRunStepLabel" class="first-run-step-label" aria-live="polite"></p>
+      <div id="firstRunWelcomeStep" class="first-run-step-panel">
+        <div class="first-run-intro">
+          <span class="first-run-hero-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4.5 5h15A1.5 1.5 0 0 1 21 6.5V15.5H3V6.5A1.5 1.5 0 0 1 4.5 5Z"/><path d="M3 11h18M8.5 5v6M14 5v6M19.5 11V5"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/></svg></span>
+          <span class="first-run-hero-kicker" id="firstRunHeroKicker">Ontdek BUSBIB</span>
+          <strong id="firstRunIntroTitle">Volg voertuigen van De Lijn in realtime.</strong>
+          <p id="firstRunDescription" class="pdf-modal-note">BUSBIB helpt je snel een voertuig terugvinden, live volgen en extra info bekijken zoals foto's, favorieten en vergelijking.</p>
+        </div>
+      </div>
+      <div id="firstRunLanguageStep" class="first-run-step-panel" hidden>
+        <div class="first-run-settings-grid">
+          <div class="settings-card">
+            <label for="firstRunLanguageSelect" id="firstRunLanguageLabel">Taal</label>
+            <select id="firstRunLanguageSelect">
+              <option value="nl" id="firstRunLanguageOptNl">Nederlands</option>
+              <option value="fr" id="firstRunLanguageOptFr">Français</option>
+              <option value="en" id="firstRunLanguageOptEn">English</option>
+              <option value="de" id="firstRunLanguageOptDe">Deutsch</option>
+              <option value="pl" id="firstRunLanguageOptPl">Polski</option>
+              <option value="es" id="firstRunLanguageOptEs">Español</option>
+              <option value="ru" id="firstRunLanguageOptRu">Русский</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div id="firstRunAppearanceStep" class="first-run-step-panel" hidden>
+        <div class="first-run-settings-grid">
+          <div class="settings-card">
+            <label for="firstRunThemeSelect" id="firstRunThemeLabel">Thema</label>
+            <select id="firstRunThemeSelect">
+              <option value="auto" id="firstRunThemeAutoOpt">Automatisch</option>
+              <option value="light" id="firstRunThemeLightOpt">Licht</option>
+              <option value="dark" id="firstRunThemeDarkOpt">Donker</option>
+            </select>
+          </div>
+          <div class="settings-card">
+            <label for="firstRunColorThemeSelect" id="firstRunColorThemeLabel">Kleurthema</label>
+            <select id="firstRunColorThemeSelect">
+              <option value="classic" id="firstRunColorClassicOpt">Standaard</option>
+              <option value="blue" id="firstRunColorBlueOpt">Blauw</option>
+              <option value="green" id="firstRunColorGreenOpt">Groen</option>
+              <option value="yellow" id="firstRunColorYellowOpt">Geel</option>
+              <option value="orange" id="firstRunColorOrangeOpt">Oranje</option>
+              <option value="red" id="firstRunColorRedOpt">Rood</option>
+              <option value="purple" id="firstRunColorPurpleOpt">Paars</option>
+              <option value="gta6" id="firstRunColorGta6Opt">GTA VI</option>
+            </select>
+          </div>
+          <div class="settings-card">
+            <label for="firstRunTextScaleSelect" id="firstRunTextScaleLabel">Tekengrootte</label>
+            <select id="firstRunTextScaleSelect">
+              <option value="normal">Normaal</option>
+              <option value="large">Groot</option>
+              <option value="largest">Extra groot</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div id="firstRunAccessStep" class="first-run-step-panel" hidden>
+        <div class="first-run-settings-grid">
+          <label class="settings-card settings-card--toggle" for="firstRunHighContrastToggle">
+            <span id="firstRunHighContrastLabel">Hoog contrast</span>
+            <input id="firstRunHighContrastToggle" type="checkbox">
+          </label>
+          <label class="settings-card settings-card--toggle" for="firstRunReduceMotionToggle">
+            <span id="firstRunReduceMotionLabel">Minder beweging</span>
+            <input id="firstRunReduceMotionToggle" type="checkbox">
+          </label>
+        </div>
+      </div>
+      <div id="firstRunTimeFormatStep" class="first-run-step-panel" hidden>
+        <div class="first-run-settings-grid">
+          <div class="settings-card">
+            <label for="firstRunIntervalSelect" id="firstRunIntervalLabel">Update-interval voertuig</label>
+            <select id="firstRunIntervalSelect">
+              <option value="10000">10 seconden</option>
+              <option value="15000">15 seconden</option>
+              <option value="30000">30 seconden</option>
+            </select>
+          </div>
+          <div class="settings-card">
+            <label for="firstRunTimeFormatSelect" id="firstRunTimeFormatLabel">Tijdnotatie</label>
+            <select id="firstRunTimeFormatSelect">
+              <option value="24h" id="firstRunTimeFormat24hOpt">24 uur</option>
+              <option value="12h" id="firstRunTimeFormat12hOpt">12 uur</option>
+            </select>
+          </div>
+          <label class="settings-card settings-card--toggle" for="firstRunHomeMapToggle">
+            <span id="firstRunHomeMapLabel">Realtime kaart op startscherm</span>
+            <input id="firstRunHomeMapToggle" type="checkbox" checked>
+          </label>
+          <div class="settings-card">
+            <label for="firstRunHomeMapIntervalSelect" id="firstRunHomeMapIntervalLabel">Kaart verversen</label>
+            <select id="firstRunHomeMapIntervalSelect">
+              <option value="30">30 seconden</option>
+              <option value="60">1 minuut</option>
+              <option value="120">2 minuten</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pdf-modal-actions first-run-modal-actions">
+      <button id="firstRunSkipBtn" type="button">Standaard gebruiken</button>
+      <div class="first-run-navigation">
+        <button id="firstRunBackBtn" class="more-secondary-btn" type="button" hidden>Vorige</button>
+        <button id="firstRunConfirmBtn" class="btn" type="button">Verder</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="appDialogModal" class="pdf-modal" hidden role="dialog" aria-modal="true" aria-labelledby="appDialogTitle" aria-describedby="appDialogMessage">
+  <div id="appDialogCard" class="pdf-modal-card app-dialog-card">
+    <div class="pdf-modal-header">
+      <div>
+        <h3 id="appDialogTitle">Melding</h3>
+      </div>
+      <button id="appDialogCloseBtn" class="settings-close-btn" type="button" aria-label="Sluiten">&times;</button>
+    </div>
+    <div class="pdf-modal-body app-dialog-body">
+      <p id="appDialogMessage" class="app-dialog-message"></p>
+    </div>
+    <div class="pdf-modal-actions">
+      <button id="appDialogCancelBtn" class="more-secondary-btn" type="button">Annuleren</button>
+      <button id="appDialogConfirmBtn" class="btn" type="button">OK</button>
+    </div>
+  </div>
+</div>
+
+<section id="halteSearchModal" class="pdf-modal app-route-page" data-route-view="halte" aria-labelledby="haltModuleTitle" hidden>
+  <div class="pdf-modal-card halte-search-modal-card">
+    <div class="pdf-modal-header">
+      <div>
+        <h3 id="haltModuleTitle">Halte zoeken</h3>
+        <p id="haltModuleDescription" class="pdf-modal-summary">Voer een haltecode of haltenaam in om een halte van De Lijn te zoeken.</p>
+      </div>
+      <button id="halteSearchCloseBtn" class="settings-close-btn" type="button" aria-label="Sluiten">&times;</button>
+    </div>
+    <div class="pdf-modal-body halte-module">
+      <div class="halte-module-form">
+        <div class="suggestion-input-shell">
+          <input type="text" id="haltecodeInput" inputmode="search" autocomplete="off" placeholder="Haltecode of naam">
+          <ul id="haltSearchResultsList" class="inline-suggestion-list halte-suggestion-list" hidden></ul>
+        </div>
+        <button id="haltecodeSearchBtn" class="btn" type="button">Zoek halte</button>
+      </div>
+      <p id="haltSearchHelp" class="halte-module-help">Als je op zoeken drukt, kom je op de site van De Lijn terecht.</p>
+      <p id="haltecodeError" class="halte-module-error" hidden>Voer een haltecode of haltenaam in.</p>
+      <section class="transit-favorites-section" aria-labelledby="homeFavoriteStopsTitle">
+        <h4 id="homeFavoriteStopsTitle">Favoriete haltes</h4>
+        <div id="homeFavoriteStops" class="home-favorites-list"></div>
+      </section>
+      <section class="halte-nearby" aria-labelledby="halteNearbyTitle">
+        <div class="halte-nearby-heading">
+          <div>
+            <h4 id="halteNearbyTitle">Haltes in de buurt</h4>
+            <p id="halteNearbyDescription">Deel je locatie alleen wanneer je nabije haltes wilt zoeken.</p>
+          </div>
+          <button id="halteNearbyBtn" class="btn more-secondary-btn" type="button">Gebruik mijn locatie</button>
+        </div>
+        <p id="halteNearbyStatus" class="halte-nearby-status" role="status" aria-live="polite"></p>
+        <div id="halteNearbyResults" class="halte-nearby-results"></div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section id="lineSearchModal" class="pdf-modal app-route-page" data-route-view="lijn" aria-labelledby="lineSearchTitle" hidden>
+  <div class="pdf-modal-card line-search-modal-card">
+    <div class="pdf-modal-header">
+      <div>
+        <h3 id="lineSearchTitle">Lijn zoeken</h3>
+        <p id="lineSearchSummary" class="pdf-modal-summary">Zoek op lijnnummer, bestemming of lijncode.</p>
+      </div>
+      <button id="lineSearchCloseBtn" class="settings-close-btn" type="button" aria-label="Sluiten">&times;</button>
+    </div>
+    <div class="pdf-modal-body line-search-body">
+      <form id="lineSearchForm" class="line-search-form">
+        <label for="lineSearchInput" id="lineSearchInputLabel" class="sr-only">Lijnnummer, bestemming of lijncode</label>
+        <div class="line-search-controls">
+          <input id="lineSearchInput" type="search" autocomplete="off" spellcheck="false" placeholder="Bijvoorbeeld 95 of Brussel">
+          <button id="lineSearchSubmitBtn" class="btn" type="submit">Zoek lijn</button>
+        </div>
+      </form>
+      <div id="lineSearchSuggestions" class="line-search-suggestions" role="listbox" aria-label="Lijnsuggesties" hidden></div>
+      <p id="lineSearchStatus" class="line-search-status" role="status" aria-live="polite"></p>
+      <div id="lineSearchResults" class="line-search-results"></div>
+      <section class="transit-favorites-section" aria-labelledby="homeFavoriteLinesTitle">
+        <h4 id="homeFavoriteLinesTitle">Favoriete lijnen</h4>
+        <div id="homeFavoriteLines" class="home-favorites-list"></div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<div id="reviewModal" class="pdf-modal" hidden role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+  <div class="pdf-modal-card legal-modal-card">
+    <div class="pdf-modal-header">
+      <div>
+        <h3 id="reviewModalTitle">Feedback achterlaten</h3>
+        <p id="reviewModalSummary" class="pdf-modal-summary">Laat weten wat beter kan of wat je goed vindt aan BUSBIB.</p>
+      </div>
+      <button id="reviewModalCloseBtn" class="settings-close-btn" type="button" aria-label="Sluiten">&times;</button>
+    </div>
+    <div class="pdf-modal-body legal-modal-body">
+      <div class="review-embed-shell">
+        <iframe id="reviewFormFrame" class="review-form-frame" data-src="https://docs.google.com/forms/d/e/1FAIpQLSeuWQPblp0uBjQ2W2EKwd3LH_qVITWjQcS2EQhHQcbubS7KRw/viewform?embedded=true" width="640" height="2843" title="BUSBIB reviewformulier" loading="lazy"></iframe>
+      </div>
+    </div>
+    <div class="pdf-modal-actions">
+      <button id="reviewModalDoneBtn" class="btn" type="button">Sluiten</button>
+    </div>
+  </div>
+</div>
+
+<div id="reportModal" class="pdf-modal" hidden role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+  <div class="pdf-modal-card legal-modal-card">
+    <div class="pdf-modal-header">
+      <div>
+        <h3 id="reportModalTitle">Voertuig melden</h3>
+        <p id="reportModalSummary" class="pdf-modal-summary">Meld een ontbrekend voertuig via het formulier hieronder.</p>
+      </div>
+      <button id="reportModalCloseBtn" class="settings-close-btn" type="button" aria-label="Sluiten">&times;</button>
+    </div>
+    <div class="pdf-modal-body legal-modal-body">
+      <div class="review-embed-shell">
+        <iframe id="reportFormFrame" class="review-form-frame" data-src="https://docs.google.com/forms/d/e/1FAIpQLScrSDIN__F9mfOxpuMd2Kvw2GbGB3djKZrao1dB-Ry2-a67TA/viewform?embedded=true" width="640" height="623" title="BUSBIB meldformulier" loading="lazy"></iframe>
+      </div>
+      <div class="review-mobile-fallback">
+        <a id="reportMobileLink" class="btn" href="https://forms.gle/DKKPFHfSAgA2jo6B7" target="_blank" rel="noopener noreferrer">Open meldformulier</a>
+      </div>
+    </div>
+    <div class="pdf-modal-actions">
+      <button id="reportModalDoneBtn" class="btn" type="button">Sluiten</button>
+    </div>
+  </div>
+</div>
+
+<div id="photoUploadModal" class="pdf-modal" hidden role="dialog" aria-modal="true" aria-labelledby="photoUploadModalTitle">
+  <div class="pdf-modal-card legal-modal-card photo-upload-card">
+    <div class="pdf-modal-header">
+      <div>
+        <h3 id="photoUploadModalTitle">Foto uploaden</h3>
+        <p id="photoUploadModalSummary" class="pdf-modal-summary">Heb jij een foto van dit voertuig? Stuur ze door via het formulier.</p>
+      </div>
+      <button id="photoUploadModalCloseBtn" class="settings-close-btn" type="button" aria-label="Sluiten">&times;</button>
+    </div>
+    <div class="pdf-modal-body legal-modal-body">
+      <div class="photo-upload-modal-copy">
+        <form id="photoUploadForm" class="photo-upload-form">
+          <label><span id="photoUploadVehicleLabel">Voertuignummer</span><input id="photoUploadVehicle" name="vehicle" required maxlength="30"></label>
+          <label><span id="photoUploadPhotographerLabel">Naam van de fotograaf</span><input name="photographer" required minlength="2" maxlength="100"></label>
+          <label><span id="photoUploadFileLabel">Foto (JPEG, PNG of WebP, maximaal 8 MB)</span><input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+          <label class="photo-upload-consent"><input name="consent" type="checkbox" value="yes" required><span id="photoUploadConsentLabel">Ik heb het recht om deze foto te delen en geef BUSBIB toestemming om ze met mijn naam te publiceren.</span></label>
+          <p id="photoUploadPrivacy">De foto wordt eerst gecontroleerd. De foto kan locatie en andere metadata bevatten; verwijder die vooraf als je ze niet wilt delen.</p>
+          <div id="photoUploadChallenge"></div>
+          <p id="photoUploadStatus" class="photo-upload-status" role="status"></p>
+          <button id="photoUploadSubmit" class="btn photo-upload-submit" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4"></path><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path></svg>
+            <span id="photoUploadSubmitText">Foto insturen</span>
+          </button>
+        </form>
+        <div id="photoUploadSuccess" class="photo-upload-success" role="status" hidden>
+          <span class="photo-upload-success-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"></path></svg></span>
+          <p id="photoUploadSuccessText"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="termsModal" class="pdf-modal" hidden role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
+  <div class="pdf-modal-card legal-modal-card">
+    <div class="pdf-modal-header">
+      <div>
+        <h3 id="termsModalTitle">Gebruiksvoorwaarden</h3>
+        <p id="termsModalSummary" class="pdf-modal-summary">Korte standaardvoorwaarden voor het gebruik van BUSBIB.</p>
+      </div>
+      <button id="termsModalCloseBtn" class="settings-close-btn" type="button" aria-label="Sluiten">&times;</button>
+    </div>
+    <div id="termsModalBody" class="pdf-modal-body legal-modal-body"></div>
+    <div class="pdf-modal-actions">
+      <button id="termsModalDoneBtn" class="btn" type="button">Sluiten</button>
+    </div>
+  </div>
+</div>
+
+<div id="weatherModal" class="pdf-modal" hidden role="dialog" aria-modal="true" aria-labelledby="weatherModalTitle">
+  <div class="pdf-modal-card weather-modal-card">
+    <div class="pdf-modal-header">
+      <div>
+        <h3 id="weatherModalTitle">Weer op locatie</h3>
+        <p id="weatherModalSummary" class="pdf-modal-summary">Weergegevens van dezelfde bron als de weerkaart.</p>
+      </div>
+      <button id="weatherModalCloseBtn" class="settings-close-btn" type="button" aria-label="Sluiten">&times;</button>
+    </div>
+    <div id="weatherModalBody" class="pdf-modal-body weather-modal-body"></div>
+    <div class="pdf-modal-actions">
+      <button id="weatherModalDoneBtn" class="btn" type="button">Sluiten</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+  (function () {
+    var assetVersion = window.BB_ASSET_VERSION || "20261119-44";
+    var siteConfig = window.BB_SITE_CONFIG || {};
+    var compatibilityCopy = {
+      nl: {
+        badge: "Browser update nodig",
+        title: "BUSBIB is niet beschikbaar op dit toestel",
+        body: "Je browser of Android-versie is te oud voor deze website. Update je browser of toestel en probeer opnieuw."
+      },
+      fr: {
+        badge: "Mise à jour du navigateur requise",
+        title: "BUSBIB n'est pas disponible sur cet appareil",
+        body: "Votre navigateur ou votre version d'Android est trop ancien pour ce site. Mettez votre navigateur ou votre appareil à jour puis réessayez."
+      },
+      en: {
+        badge: "Browser update required",
+        title: "BUSBIB is not available on this device",
+        body: "Your browser or Android version is too old for this website. Update your browser or device and try again."
+      },
+      de: {
+        badge: "Browser-Update erforderlich",
+        title: "BUSBIB ist auf diesem Gerät nicht verfügbar",
+        body: "Ihr Browser oder Ihre Android-Version ist für diese Website zu alt. Aktualisieren Sie Ihren Browser oder Ihr Gerät und versuchen Sie es erneut."
+      },
+      pl: {
+        badge: "Wymagana aktualizacja przeglądarki",
+        title: "BUSBIB nie jest dostępny na tym urządzeniu",
+        body: "Twoja przeglądarka lub wersja Androida jest zbyt stara dla tej strony. Zaktualizuj przeglądarkę lub urządzenie i spróbuj ponownie."
+      },
+      es: {
+        badge: "Se requiere actualizar el navegador",
+        title: "BUSBIB no está disponible en este dispositivo",
+        body: "Tu navegador o versión de Android es demasiado antiguo para este sitio web. Actualiza tu navegador o dispositivo e inténtalo de nuevo."
+      },
+      ru: {
+        badge: "Требуется обновление браузера",
+        title: "BUSBIB недоступен на этом устройстве",
+        body: "Ваш браузер или версия Android слишком устарели для этого сайта. Обновите браузер или устройство и попробуйте снова."
+      }
+    };
+
+    function normalizeLanguage(language) {
+      var normalized = String(language || "").toLowerCase().replace(/_/g, "-");
+      var base = normalized.split("-")[0];
+      return compatibilityCopy[base] ? base : "nl";
+    }
+
+    function getPreferredLanguage() {
+      var candidates = [];
+      if (window.navigator && window.navigator.languages && window.navigator.languages.length) {
+        candidates = candidates.concat(window.navigator.languages);
+      }
+      candidates.push(window.navigator.language, window.navigator.userLanguage, window.navigator.browserLanguage);
+      for (var i = 0; i < candidates.length; i += 1) {
+        var language = normalizeLanguage(candidates[i]);
+        if (compatibilityCopy[language]) {
+          return language;
+        }
+      }
+      return "nl";
+    }
+
+    function escapeHtml(value) {
+      return String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function supportsModernBrowser() {
+      var ua = window.navigator && window.navigator.userAgent ? window.navigator.userAgent : "";
+      var androidMatch = ua.match(/Android\s+(\d+(?:\.\d+)?)/i);
+      var androidVersion = androidMatch ? parseFloat(androidMatch[1]) : NaN;
+      if (!isNaN(androidVersion) && androidVersion < 7) {
+        return false;
+      }
+      var elementPrototype = window.Element && window.Element.prototype;
+      return !!(
+        window.Promise &&
+        window.fetch &&
+        window.Map &&
+        window.URL &&
+        window.URLSearchParams &&
+        window.matchMedia &&
+        window.requestAnimationFrame &&
+        window.CSS &&
+        typeof window.CSS.supports === "function" &&
+        elementPrototype &&
+        typeof elementPrototype.closest === "function" &&
+        "classList" in elementPrototype &&
+        Array.prototype.includes
+      );
+    }
+
+    function renderSiteDisabled() {
+      document.body.classList.add("site-disabled");
+      document.body.innerHTML = [
+        '<div class="site-disabled-shell">',
+        '  <div class="site-disabled-card" role="alert" aria-live="assertive">',
+        '    <h1>' + escapeHtml(siteConfig.disabledTitle || "BUSBIB is tijdelijk niet beschikbaar") + '</h1>',
+        '    <p>' + escapeHtml(siteConfig.disabledBody || "De website is momenteel uitgeschakeld. Zet de schakelaar terug op 1 om de site opnieuw te laden.") + '</p>',
+        '  </div>',
+        '</div>'
+      ].join("");
+    }
+
+    function renderMaintenanceMode() {
+      document.body.classList.add("site-disabled", "site-maintenance");
+      document.body.innerHTML = [
+        '<div class="site-disabled-shell">',
+        '  <div class="site-disabled-card site-maintenance-card" role="alert" aria-live="assertive">',
+        '    <span class="site-disabled-badge site-maintenance-badge">' + escapeHtml(siteConfig.maintenanceBadge || "Onderhoudsmodus") + '</span>',
+        '    <h1>' + escapeHtml(siteConfig.maintenanceTitle || "BUSBIB is in onderhoud") + '</h1>',
+        '    <p>' + escapeHtml(siteConfig.maintenanceBody || "De site is momenteel in onderhoudsmodus en is tijdelijk niet bereikbaar. Probeer het later opnieuw.") + '</p>',
+        '  </div>',
+        '</div>'
+      ].join("");
+    }
+
+    function renderCompatibilityDisabled() {
+      var language = getPreferredLanguage();
+      var copy = compatibilityCopy[language] || compatibilityCopy.nl;
+      document.documentElement.lang = language;
+      document.body.classList.add("site-disabled");
+      document.body.innerHTML = [
+        '<div class="site-disabled-shell">',
+        '  <div class="site-disabled-card" role="alert" aria-live="assertive">',
+        '    <span class="site-disabled-badge">' + escapeHtml(copy.badge) + '</span>',
+        '    <h1>' + escapeHtml(copy.title) + '</h1>',
+        '    <p>' + escapeHtml(copy.body) + '</p>',
+        '  </div>',
+        '</div>'
+      ].join("");
+    }
+
+    function loadScript(src, onload) {
+      var script = document.createElement("script");
+      script.src = src;
+      script.defer = true;
+      if (typeof onload === "function") script.onload = onload;
+      document.body.appendChild(script);
+    }
+
+    var siteEnabled = window.BB_SITE_ENABLED ?? (siteConfig.siteEnabled ?? 1);
+    if (Number(siteConfig.maintenanceModeEnabled ?? 0) === 1) {
+      renderMaintenanceMode();
+      return;
+    }
+
+    if (siteEnabled !== 1) {
+      renderSiteDisabled();
+      return;
+    }
+
+    if (!supportsModernBrowser()) {
+      renderCompatibilityDisabled();
+      return;
+    }
+
+    loadScript("translations.js?v=" + encodeURIComponent(assetVersion), function () {
+      loadScript("app.js?v=" + encodeURIComponent(assetVersion));
+    });
+  })();
+</script>
+</body>
+</html>

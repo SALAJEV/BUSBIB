@@ -1,0 +1,249 @@
+const CACHE_NAME = 'busbib-v260';
+const PHOTO_CACHE_NAME = 'busbib-photos-v4';
+const NAVIGATION_TIMEOUT_MS = 4000;
+const PHOTO_CACHE_MAX_ENTRIES = 16;
+const PHOTO_CACHE_MAX_BYTES = 2 * 1024 * 1024;
+let photoCacheWrite = Promise.resolve();
+const APP_SHELL_CACHE_KEY = '/index.html';
+const CORE_ASSETS = [
+  '/',
+  APP_SHELL_CACHE_KEY,
+  '/app.js?v=20261119-44',
+  '/manifest.json',
+  '/manifest-windows.json',
+  '/style.css?v=20261119-44',
+  '/redesign.css?v=20261119-44',
+  '/translations.js?v=20261119-44',
+  '/site-config.js?v=20261117-40',
+  '/media/logo/logo.png',
+  '/media/logo/busbib-apple-touch-icon.png',
+  '/media/logo/busbib-website-logo.svg',
+  '/media/icons/navicon.png',
+  '/media/icons/navicon_green.png',
+  '/media/icons/hansea.png',
+  '/media/logo/busbib-website-favicon.ico'
+];
+
+function isHttpCacheRequest(requestOrUrl) {
+  try {
+    const requestUrl = requestOrUrl instanceof Request
+      ? requestOrUrl.url
+      : new URL(requestOrUrl, self.location.href).href;
+    const protocol = new URL(requestUrl).protocol;
+    return protocol === 'http:' || protocol === 'https:';
+  } catch (_) {
+    return false;
+  }
+}
+
+async function putInCache(requestOrUrl, response) {
+  if (!isHttpCacheRequest(requestOrUrl)) return;
+  const cache = await caches.open(CACHE_NAME);
+  await cache.put(requestOrUrl, response);
+}
+
+function cacheInBackground(event, requestOrUrl, response) {
+  if (!isHttpCacheRequest(requestOrUrl)) return;
+  event.waitUntil(putInCache(requestOrUrl, response).catch(() => {}));
+}
+
+async function cacheVehiclePhoto(request, response) {
+  const contentLength = Number(response.headers.get('content-length'));
+  if (!Number.isFinite(contentLength) || contentLength <= 0 || contentLength > PHOTO_CACHE_MAX_BYTES) return;
+  if (!response.headers.get('content-type')?.startsWith('image/')) return;
+
+  photoCacheWrite = photoCacheWrite.catch(error => {
+    console.warn('Fotocache bijwerken mislukt', error);
+  }).then(async () => {
+    const cache = await caches.open(PHOTO_CACHE_NAME);
+    await cache.put(request, response);
+    const requests = await cache.keys();
+    const excessCount = requests.length - PHOTO_CACHE_MAX_ENTRIES;
+    if (excessCount > 0) {
+      await Promise.all(requests.slice(0, excessCount).map((cachedRequest) => cache.delete(cachedRequest)));
+    }
+  });
+  return photoCacheWrite;
+}
+
+self.addEventListener('install', event => {
+  event.waitUntil(
+    (async () => {
+      const cache = await caches.open(CACHE_NAME);
+      await cache.addAll(CORE_ASSETS);
+      await self.skipWaiting();
+    })()
+  );
+});
+
+// Activate event: clean up old caches
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys().then(cacheNames => {
+      return Promise.all(
+        cacheNames.map(cacheName => {
+          if (
+            (cacheName.startsWith('busbib-') || cacheName.startsWith('busbibliotheek-')) &&
+            cacheName !== CACHE_NAME &&
+            cacheName !== PHOTO_CACHE_NAME
+          ) {
+            return caches.delete(cacheName);
+          }
+        })
+      );
+    }).then(() => self.registration.navigationPreload?.enable().catch(() => {}))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('message', event => {
+  if (event.data === 'SKIP_WAITING') self.skipWaiting();
+});
+
+self.addEventListener('fetch', event => {
+  const { request } = event;
+  const url = new URL(request.url);
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+  const offlineTextResponse = new Response('Offline', {
+    status: 503,
+    statusText: 'Service Unavailable',
+    headers: { 'Content-Type': 'text/plain; charset=UTF-8' }
+  });
+
+  if (url.searchParams.has('network-check')) {
+    event.respondWith(
+      fetch(request, { cache: 'no-store' })
+        .then(() => new Response(null, { status: 204, statusText: 'No Content' }))
+        .catch(() => new Response(null, { status: 503, statusText: 'Offline' }))
+    );
+    return;
+  }
+
+  if (request.method !== 'GET') {
+    return;
+  }
+
+  const isVehiclePhotoRequest =
+    url.origin === self.location.origin &&
+    url.pathname.startsWith('/media/bus/');
+
+  if (isVehiclePhotoRequest) {
+    if (request.headers.has('range')) return;
+    const photoKey = request.url;
+    event.respondWith(
+      caches.open(PHOTO_CACHE_NAME).then(cache => cache.match(photoKey)).then(cached => {
+        if (cached) return cached;
+        return fetch(request).then(response => {
+          if (response && response.status === 200) {
+            event.waitUntil(cacheVehiclePhoto(photoKey, response.clone()).catch(error => console.warn('Fotocache opslaan mislukt', error)));
+          }
+          return response;
+        }).catch(() => offlineTextResponse);
+      })
+    );
+    return;
+  }
+
+  // HTML navigation: network first (with preload and timeout) and cached shell fallback
+  if (request.mode === 'navigate') {
+    event.respondWith((async () => {
+      const cachedShell = () => caches.match(APP_SHELL_CACHE_KEY, { ignoreSearch: true });
+      const networkPromise = (async () => {
+        const preload = event.preloadResponse ? await event.preloadResponse : null;
+        return preload || fetch(request, { cache: 'no-store' });
+      })();
+      networkPromise.then(response => {
+        if (response && response.ok) cacheInBackground(event, APP_SHELL_CACHE_KEY, response.clone());
+      }).catch(() => {});
+
+      try {
+        const timeout = new Promise((_, reject) =>
+          setTimeout(() => reject(new Error('timeout')), NAVIGATION_TIMEOUT_MS)
+        );
+        const response = await Promise.race([networkPromise, timeout]);
+        if (response && (response.ok || !(await cachedShell()))) return response;
+        return (await cachedShell()) || response;
+      } catch (_) {
+        // Slow or failed network: prefer the cached shell, otherwise keep waiting for the network
+        const cached = await cachedShell();
+        if (cached) return cached;
+        try { return await networkPromise; } catch (__) { return offlineTextResponse; }
+      }
+    })());
+    return;
+  }
+
+  if (url.pathname.includes('/api')) {
+    event.respondWith(
+      fetch(request, { cache: 'no-store' }).catch(() =>
+        new Response(JSON.stringify({ error: 'Realtime tijdelijk niet beschikbaar' }), {
+          status: 503,
+          statusText: 'Service Unavailable',
+          headers: { 'Content-Type': 'application/json; charset=UTF-8' }
+        })
+      )
+    );
+    return;
+  }
+
+  if (request.cache === 'no-store') {
+    event.respondWith(fetch(request).catch(() => offlineTextResponse));
+    return;
+  }
+
+  const isSameOriginStaticAsset =
+    url.origin === self.location.origin &&
+    !url.pathname.includes('/api') &&
+    !url.pathname.startsWith('/media/');
+
+  const matchLocalAsset = () =>
+    caches.match(request).then(cached => {
+      if (cached) return cached;
+      const hasExplicitVersion = url.searchParams.has('v');
+      if (isSameOriginStaticAsset && !hasExplicitVersion) {
+        return caches.match(request, { ignoreSearch: true });
+      }
+      return undefined;
+    });
+
+  // External calls: network first, fallback to cache
+  if (url.hostname !== self.location.hostname) {
+    const cacheExternalAsset =
+      url.hostname === 'unpkg.com' && url.pathname.startsWith('/leaflet/') ||
+      url.hostname === 'fonts.googleapis.com' ||
+      url.hostname === 'fonts.gstatic.com';
+    if (!cacheExternalAsset) return;
+    event.respondWith(
+      fetch(request)
+        .then(response => {
+          // Cache successful responses
+          if (response && response.status === 200) {
+            const clonedResponse = response.clone();
+            cacheInBackground(event, request, clonedResponse);
+          }
+          return response;
+        })
+        .catch(() => {
+          // Fall back to cache if network fails
+          return caches.match(request).then(cached => cached || offlineTextResponse);
+        })
+    );
+  } else { // Static assets: stale-while-revalidate
+    event.respondWith(
+      matchLocalAsset().then(cached => {
+        if (cached && url.searchParams.has('v') && CORE_ASSETS.includes(`${url.pathname}${url.search}`)) return cached;
+        const networkFetch = fetch(request)
+          .then(response => {
+            if (response && response.status === 200) {
+              const clone = response.clone();
+              cacheInBackground(event, request, clone);
+            }
+            return response;
+          })
+          .catch(() => cached || offlineTextResponse);
+
+        return cached || networkFetch;
+      })
+    );
+  }
+});
