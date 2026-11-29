@@ -79,8 +79,8 @@ test("photo cache is bounded and versions are independent cache entries", async 
 test("versioned shell assets are served without a network request", async () => {
   const worker = await createWorker();
   const cache = await worker.caches.open("busbib-v260");
-  await cache.put("https://busbib.test/app.js?v=20261119-44", new Response("cached"));
-  const response = await worker.request("https://busbib.test/app.js?v=20261119-44");
+  await cache.put("https://busbib.test/app.js?v=20261129-3", new Response("cached"));
+  const response = await worker.request("https://busbib.test/app.js?v=20261129-3");
   assert.equal(await (await response).text(), "cached");
   assert.equal(worker.fetchCount(), 0);
 });

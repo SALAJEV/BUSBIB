@@ -11,8 +11,8 @@
   "display_override": ["standalone", "minimal-ui"],
   "display": "standalone",
   "orientation": "any",
-  "theme_color": "#edf0f2",
-  "background_color": "#edf0f2",
+  "theme_color": "#0b0820",
+  "background_color": "#0b0820",
   "prefer_related_applications": false,
   "icons": [
     {

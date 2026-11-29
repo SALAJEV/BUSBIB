@@ -1,0 +1,1958 @@
+/* ==========================================================================
+   BUSBIB huisstijl – sobere versie
+   Laadt na style.css en redesign.css.
+
+   1. Kleuren (thema "Standaard", licht en donker)
+   2. Basis: pagina, lettertype, focus
+   3. Formulieren: velden, keuzelijsten, schakelaars, knoppen
+   4. Kop, zoekbalk en navigatie
+   5. Kaarten, panelen en vensters
+   6. Instellingen
+   7. Meldingen en lege toestanden
+   8. Opstartscherm en welkomstvenster
+   9. Kleine schermen en minder beweging
+
+   Andere kleurthema's (blauw, groen, GTA VI …) behouden hun eigen kleuren,
+   maar krijgen wel de nette vormen uit deel 3, 5, 6 en 7.
+   ========================================================================== */
+
+/* ---------- 1. Kleuren ---------- */
+:root:root:root[data-color-theme="classic"] {
+  --accent: #6d28d9;
+  --accent-hover: #5b21b6;
+  --accent-soft: #f1ebfe;
+  --accent-ink: #ffffff;
+  --gold: #0e9fb8;
+  --gold-soft: #e3f6f9;
+  --focus-ring: 0 0 0 3px color-mix(in srgb, #6d28d9 25%, transparent);
+  --header-surface-a: #1c1636;
+  --header-surface-b: #0b0820;
+  --page-pattern: none;
+}
+
+:root:root:root[data-color-theme="classic"]:not([data-resolved-theme="dark"]) {
+  --page: #f7f7fa;
+  --page-top: #f7f7fa;
+  --bg: var(--page);
+  --bg-gradient-top: var(--page-top);
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-soft: #f8f8fb;
+  --surface-tint: #f1f0f6;
+  --ink: #14121f;
+  --muted: #5c5a6b;
+  --faint: #6e6c7d;
+  --line: #e7e6ee;
+  --line-strong: #d4d2de;
+  --nested-card-background: var(--surface-soft);
+  --shadow-sm: 0 1px 2px rgba(20, 18, 31, 0.05);
+  --shadow-md: 0 8px 24px rgba(20, 18, 31, 0.08);
+}
+
+:root:root:root[data-color-theme="classic"][data-resolved-theme="dark"] {
+  --page: #0e0c18;
+  --page-top: #0e0c18;
+  --bg: var(--page);
+  --bg-gradient-top: var(--page-top);
+  --surface: #17151f;
+  --surface-raised: #1e1b29;
+  --surface-soft: #1b1925;
+  --surface-tint: #24212f;
+  --ink: #f2f1f7;
+  --muted: #b3b0c2;
+  --faint: #9a97aa;
+  --line: #2b2838;
+  --line-strong: #3c3850;
+  --accent: #a78bfa;
+  --accent-hover: #c4b5fd;
+  --accent-soft: #261f3d;
+  --accent-ink: #0e0c18;
+  --gold: #22d3ee;
+  --gold-soft: #12303a;
+  --nested-card-background: var(--surface-soft);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Donkere modus al vóór de app geladen is (opstartscherm) */
+@media (prefers-color-scheme: dark) {
+  :root:root:root[data-color-theme="classic"]:not([data-resolved-theme]) {
+    --page: #0e0c18;
+    --page-top: #0e0c18;
+    --surface: #17151f;
+    --ink: #f2f1f7;
+    --muted: #b3b0c2;
+    --line: #2b2838;
+    --accent: #a78bfa;
+  }
+}
+
+/* Vormen gelden voor alle kleurthema's */
+:root:root {
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --page-card-radius: 16px;
+  --nested-card-radius: 12px;
+  --control-height: 44px;
+}
+
+/* ---------- 2. Basis ---------- */
+:root[data-color-theme="classic"] body {
+  background: var(--page);
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  letter-spacing: -0.015em;
+}
+
+:root[data-color-theme="classic"] ::selection {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* ---------- 3. Formulieren ---------- */
+.suggestion-input-shell input,
+.halte-module-form input,
+.pdf-modal input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.pdf-modal select,
+.settings-card select,
+.bb-settings select,
+.first-run-settings-grid select {
+  min-height: var(--control-height);
+  padding: 9px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: 0.95rem;
+  box-shadow: none;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.pdf-modal select,
+.settings-card select,
+.bb-settings select,
+.first-run-settings-grid select {
+  appearance: none;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%236e6c7d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+  background-position: right 10px center;
+  background-repeat: no-repeat;
+  background-size: 18px 18px;
+  cursor: pointer;
+}
+
+.suggestion-input-shell input:hover,
+.halte-module-form input:hover,
+.pdf-modal select:hover,
+.settings-card select:hover,
+.bb-settings select:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line-strong));
+}
+
+.suggestion-input-shell input:focus,
+.halte-module-form input:focus,
+.pdf-modal input:focus,
+.pdf-modal select:focus,
+.settings-card select:focus,
+.bb-settings select:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Schakelaars (instellingen en welkomstvenster) */
+.settings-card--toggle input[type="checkbox"],
+.bb-switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 26px;
+  margin: 0;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  background: var(--line-strong);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.settings-card--toggle input[type="checkbox"]::before,
+.bb-switch::before {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  content: "";
+  transition: transform 150ms ease;
+}
+
+.settings-card--toggle input[type="checkbox"]:checked,
+.bb-switch:checked {
+  background: var(--accent);
+}
+
+.settings-card--toggle input[type="checkbox"]:checked::before,
+.bb-switch:checked::before {
+  transform: translateX(18px);
+  background: #ffffff;
+}
+
+/* Knoppen */
+.btn,
+.pdf-modal-actions .btn,
+.more-secondary-btn {
+  min-height: var(--control-height);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  box-shadow: none;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+:root:root[data-color-theme="classic"] .btn:not(.more-secondary-btn) {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:root:root[data-color-theme="classic"] .btn:not(.more-secondary-btn):hover {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+  color: var(--accent-ink);
+}
+
+.more-secondary-btn,
+:root:root .btn.more-secondary-btn {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.more-secondary-btn:hover,
+:root:root .btn.more-secondary-btn:hover {
+  border-color: var(--accent);
+  background: var(--surface-soft);
+  color: var(--accent);
+}
+
+.btn:disabled,
+.more-secondary-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- 4. Kop, zoekbalk en navigatie ---------- */
+:root[data-color-theme="classic"] .header-bar {
+  border: 1px solid var(--line);
+  border-radius: var(--page-card-radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+:root[data-color-theme="classic"] .search-row input {
+  min-height: 50px;
+  padding-inline: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+}
+
+:root[data-color-theme="classic"] .search-row input:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: var(--focus-ring);
+  outline: none;
+}
+
+:root:root[data-color-theme="classic"] #searchBtn {
+  flex-basis: 50px;
+  min-width: 50px;
+  min-height: 50px;
+  border-radius: var(--radius-md);
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: none;
+}
+
+:root:root[data-color-theme="classic"] #searchBtn:hover {
+  background: var(--accent-hover);
+  color: var(--accent-ink);
+}
+
+:root:root[data-color-theme="classic"] .header-visual {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+:root:root[data-color-theme="classic"] .header-visual-kicker {
+  color: var(--accent);
+}
+
+:root[data-color-theme="classic"] .header-route-art__line,
+:root[data-color-theme="classic"] .header-route-art__travel {
+  stroke: var(--accent);
+}
+
+:root[data-color-theme="classic"] .header-route-art__line--soft:nth-of-type(2) {
+  stroke: var(--gold);
+  opacity: 0.6;
+}
+
+:root[data-color-theme="classic"] .header-route-art__stop {
+  fill: var(--surface);
+  stroke: var(--accent);
+}
+
+:root:root[data-color-theme="classic"] .primary-nav {
+  border-bottom-color: var(--line);
+}
+
+:root[data-color-theme="classic"] .primary-nav__link {
+  font-weight: 600;
+}
+
+:root:root[data-color-theme="classic"] .primary-nav__link[aria-current="page"],
+:root:root[data-color-theme="classic"] .primary-nav__link[aria-current="page"]:hover {
+  color: var(--accent);
+  box-shadow: inset 0 -2px var(--accent);
+}
+
+/* ---------- 5. Kaarten, panelen en vensters ---------- */
+:root:root .card,
+:root:root .home-gtfs-map-panel,
+:root:root footer {
+  border: 1px solid var(--line);
+  border-radius: var(--page-card-radius);
+  box-shadow: var(--shadow-sm);
+}
+
+:root:root .card:hover,
+:root:root .home-gtfs-map-panel:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+:root[data-color-theme="classic"] .card h2 {
+  border-left-color: var(--accent);
+}
+
+.pdf-modal-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+.pdf-modal-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.pdf-modal-actions {
+  gap: 10px;
+}
+
+.settings-close-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 1.3rem;
+  line-height: 1;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.settings-close-btn:hover {
+  background: var(--surface-tint);
+  color: var(--ink);
+}
+
+/* ---------- 6. Instellingen ---------- */
+.bb-settings {
+  display: grid;
+  gap: 20px;
+}
+
+.bb-settings .bb-settings-intro {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.bb-settings .bb-settings-intro::before,
+.bb-settings .bb-settings-intro::after {
+  display: none;
+}
+
+.bb-settings .bb-settings-intro h4 {
+  margin: 0 0 4px;
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.bb-settings .bb-settings-intro p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.bb-set-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.bb-set-group {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.bb-set-group-title {
+  margin: 0;
+  padding: 0 4px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.bb-set-list {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.bb-set-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.bb-set-row + .bb-set-row {
+  border-top: 1px solid var(--line);
+}
+
+.bb-set-row--toggle {
+  cursor: pointer;
+}
+
+.bb-set-row--toggle:hover {
+  background: var(--surface-soft);
+}
+
+.bb-set-row--stack {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.bb-set-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.bb-set-text label,
+.bb-set-label {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.bb-set-hint {
+  color: var(--muted);
+  font-size: 0.83rem;
+  line-height: 1.4;
+}
+
+.bb-set-control {
+  flex: 0 0 auto;
+  width: min(220px, 45%);
+}
+
+.bb-set-control select,
+.bb-set-control .bb-set-btn {
+  width: 100%;
+}
+
+.bb-set-btn {
+  min-height: 40px;
+  padding: 8px 14px;
+}
+
+.bb-set-btn--danger {
+  color: var(--danger);
+}
+
+.bb-set-btn--danger:hover,
+:root:root .bb-set-btn--danger:hover {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 8%, var(--surface));
+  color: var(--danger);
+}
+
+/* Fotokeuze alleen tonen als de fotowidget aan staat */
+.bb-settings:has(#showPhotoWidgetToggle:not(:checked)) .widget-photo-settings {
+  display: none;
+}
+
+.bb-settings .widget-photo-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.bb-settings .widget-photo-choices label {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.settings-feed-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Rest van het menu ("Meer") */
+.more-panel-header h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.more-panel-section-head h4 {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.more-action-grid {
+  gap: 10px;
+}
+
+/* ---------- 7. Meldingen en lege toestanden ---------- */
+.tracking-status-banner {
+  border: 1px solid color-mix(in srgb, var(--warning) 35%, var(--line));
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--warning) 8%, var(--surface));
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.page-loading-bar {
+  background: var(--accent);
+}
+
+/* ---------- 8. Opstartscherm en welkomstvenster ---------- */
+:root[data-color-theme="classic"] #splash {
+  background: var(--page);
+}
+
+:root[data-color-theme="classic"] #splash .logo {
+  width: clamp(96px, 26vw, 128px);
+  height: clamp(96px, 26vw, 128px);
+  overflow: visible;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+:root[data-color-theme="classic"] #splash .logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+:root:root[data-color-theme="classic"] .splash-welcome {
+  color: var(--accent);
+  letter-spacing: 0.16em;
+}
+
+:root:root[data-color-theme="classic"] .splash-rule {
+  width: 40px;
+  height: 2px;
+  background: var(--accent);
+}
+
+:root:root[data-color-theme="classic"] .first-run-intro {
+  border: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  background: var(--surface-soft);
+}
+
+:root[data-color-theme="classic"] .first-run-hero-icon {
+  border: 0;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ---------- 9. Kleine schermen en minder beweging ---------- */
+@media (max-width: 640px) {
+  .bb-set-row {
+    flex-wrap: wrap;
+  }
+
+  .bb-set-row:not(.bb-set-row--toggle) .bb-set-control {
+    width: 100%;
+  }
+
+  .bb-set-row--toggle {
+    flex-wrap: nowrap;
+  }
+
+  .bb-set-groups {
+    gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-switch,
+  .bb-switch::before,
+  .settings-card--toggle input[type="checkbox"]::before {
+    transition: none;
+  }
+}
+
+:root[data-reduce-motion="true"] .bb-switch,
+:root[data-reduce-motion="true"] .bb-switch::before {
+  transition: none;
+}
+
+/* ---------- Correcties: oude instellingen-opmaak volledig neutraliseren ---------- */
+:root:root .bb-settings .settings-category.bb-set-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+:root:root .bb-settings .settings-panel-intro.bb-settings-intro {
+  margin: 0;
+  padding: 0;
+}
+
+:root:root .bb-settings .settings-categories.bb-set-groups {
+  margin: 0;
+  padding: 0;
+}
+
+:root:root .bb-settings .more-secondary-btn.bb-set-btn--danger {
+  color: var(--danger);
+}
+
+:root:root .bb-settings .more-secondary-btn.bb-set-btn--danger:hover {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 8%, var(--surface));
+  color: var(--danger);
+}
+
+/* Het menu staat op gsm in #routePageOutlet; die regels hebben een id en wegen zwaarder. */
+#routePageOutlet .bb-settings .settings-category.bb-set-group,
+#favoritesPanel .bb-settings .settings-category.bb-set-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+#routePageOutlet .bb-settings .bb-set-groups,
+#favoritesPanel .bb-settings .bb-set-groups {
+  gap: 20px;
+}
+
+#routePageOutlet .bb-settings .bb-set-row,
+#favoritesPanel .bb-settings .bb-set-row {
+  padding: 12px 16px;
+}
+
+/* ==========================================================================
+   10. Foto insturen
+   ========================================================================== */
+#photoUploadModal .bb-upload {
+  width: min(100%, 560px);
+  padding: 0;
+  overflow: hidden;
+}
+
+#photoUploadModal .bb-upload .pdf-modal-header {
+  padding: 20px 22px 16px;
+}
+
+#photoUploadModal .bb-upload-body {
+  max-height: min(72vh, 720px);
+  padding: 18px 22px 22px;
+  overflow-y: auto;
+}
+
+.bb-upload-form {
+  display: grid;
+  gap: 16px;
+}
+
+.bb-upload-form[hidden],
+.bb-upload-success[hidden] {
+  display: none;
+}
+
+.bb-upload-field {
+  display: grid;
+  gap: 6px;
+}
+
+.bb-upload-field[hidden] {
+  display: none;
+}
+
+.bb-upload-field > label,
+.bb-upload-label {
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.bb-upload-hint,
+.bb-upload-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.bb-upload-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--danger);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.bb-upload-error[hidden] {
+  display: none;
+}
+
+#photoUploadModal input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+/* Vast voertuig */
+.bb-upload-vehicle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+}
+
+.bb-upload-vehicle[hidden] {
+  display: none;
+}
+
+.bb-upload-vehicle-icon {
+  display: grid;
+  flex: 0 0 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.bb-upload-vehicle-icon svg,
+.bb-upload-lock svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bb-upload-vehicle-text {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 1px;
+}
+
+.bb-upload-kicker {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.bb-upload-vehicle-text strong {
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.bb-upload-muted {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bb-upload-muted[hidden] {
+  display: none;
+}
+
+.bb-upload-lock {
+  flex: 0 0 auto;
+  color: var(--faint);
+}
+
+.bb-upload-lock svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Wisselen tussen vast en vrij voertuig */
+.bb-upload-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  margin-top: -6px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bb-upload-switch[hidden] {
+  display: none;
+}
+
+.bb-upload-switch:hover span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bb-upload-switch svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Fotokeuze met slepen en voorbeeld */
+.bb-upload-drop {
+  position: relative;
+  display: block;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.bb-upload-drop:hover,
+.bb-upload-drop.is-dragging {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.bb-upload-drop.is-invalid {
+  border-color: var(--danger);
+}
+
+.bb-upload-drop.has-file {
+  border-style: solid;
+}
+
+.bb-upload-drop:focus-within {
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+
+.bb-upload-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  clip: rect(0 0 0 0);
+}
+
+.bb-upload-drop-empty {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 26px 16px;
+  text-align: center;
+}
+
+.bb-upload-drop-empty[hidden] {
+  display: none;
+}
+
+.bb-upload-drop-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 4px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.bb-upload-drop-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bb-upload-drop-empty strong {
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.bb-upload-drop-empty span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.bb-upload-preview {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+}
+
+.bb-upload-preview[hidden] {
+  display: none;
+}
+
+.bb-upload-preview img {
+  flex: 0 0 auto;
+  width: 96px;
+  height: 72px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  background: var(--surface-tint);
+}
+
+.bb-upload-preview-meta {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.bb-upload-preview-meta strong {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 0.9rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bb-upload-preview-meta span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.bb-upload-preview-meta .bb-upload-link-text {
+  margin-top: 4px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Toestemming */
+#photoUploadModal .bb-upload-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+#photoUploadModal .bb-upload-consent input {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--accent);
+}
+
+#photoUploadConsentError {
+  margin-top: -8px;
+}
+
+.bb-upload-challenge:empty {
+  display: none;
+}
+
+/* Verzendknop met laadindicator */
+#photoUploadModal .photo-upload-submit {
+  position: relative;
+  min-height: 48px;
+  font-size: 0.98rem;
+}
+
+.bb-upload-spinner {
+  display: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: bb-upload-spin 700ms linear infinite;
+}
+
+.photo-upload-submit.is-sending .bb-upload-spinner {
+  display: inline-block;
+}
+
+.photo-upload-submit.is-sending .bb-upload-submit-icon {
+  display: none;
+}
+
+@keyframes bb-upload-spin {
+  to { transform: rotate(360deg); }
+}
+
+.photo-upload-status[data-state="sending"] {
+  color: var(--muted);
+}
+
+.photo-upload-status[data-state="error"],
+.photo-upload-status[data-state="unavailable"] {
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, var(--line));
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--danger) 7%, var(--surface));
+  color: var(--ink);
+}
+
+/* Bevestiging */
+#photoUploadModal .bb-upload-success {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 18px 8px 6px;
+  border: 0;
+  background: none;
+  text-align: center;
+}
+
+#photoUploadModal .bb-upload-success .photo-upload-success-icon {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  margin-bottom: 6px;
+}
+
+#photoUploadModal .bb-upload-success .photo-upload-success-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.bb-upload-success h4 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.2rem;
+}
+
+#photoUploadModal .bb-upload-success p {
+  max-width: 380px;
+  margin: 0;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.bb-upload-success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+@media (max-width: 640px) {
+  #photoUploadModal .bb-upload .pdf-modal-header,
+  #photoUploadModal .bb-upload-body {
+    padding-inline: 16px;
+  }
+
+  .bb-upload-success-actions .btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* ==========================================================================
+   11. Fotowidget "Voertuigen in beeld"
+   ========================================================================== */
+.bb-photo-widget .bb-widget-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.bb-widget-head-text h2 {
+  margin: 0 0 2px;
+}
+
+.bb-widget-head-text p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.bb-widget-edit {
+  flex: 0 0 auto;
+  min-height: 38px;
+  padding: 6px 14px;
+}
+
+.bb-widget-edit[hidden] {
+  display: none;
+}
+
+#homePhotoWidgetList.home-photo-widget-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+#homePhotoWidgetList.is-empty {
+  grid-template-columns: 1fr;
+}
+
+#homePhotoWidgetList .bb-widget-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+#homePhotoWidgetList .bb-widget-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  box-shadow: var(--shadow-md);
+}
+
+.bb-widget-media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--surface-tint);
+}
+
+#homePhotoWidgetList .bb-widget-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+  object-fit: cover;
+  transition: transform 250ms ease;
+}
+
+#homePhotoWidgetList .bb-widget-card:hover .bb-widget-media img {
+  transform: scale(1.03);
+}
+
+#homePhotoWidgetList .bb-widget-copy {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: 12px 14px 14px;
+}
+
+#homePhotoWidgetList .bb-widget-copy strong {
+  font-size: 1.05rem;
+}
+
+#homePhotoWidgetList .bb-widget-copy span {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#homePhotoWidgetList .bb-widget-copy small {
+  margin-top: 4px;
+  color: var(--faint);
+  font-size: 0.78rem;
+}
+
+.bb-widget-add {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  min-height: 180px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease;
+}
+
+.bb-widget-add:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.bb-widget-add-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.bb-widget-empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 28px 16px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  text-align: center;
+}
+
+.bb-widget-empty p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.bb-widget-empty-icon,
+.bb-slot-placeholder {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.bb-widget-empty-icon svg,
+.bb-slot-placeholder svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Keuze in de instellingen */
+.bb-settings .widget-photo-choices {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.bb-settings .bb-slot {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+}
+
+.bb-slot-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bb-slot-number {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.bb-slot.is-filled .bb-slot-number {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.bb-slot-title {
+  flex: 1 1 auto;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.bb-slot-remove {
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--danger);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bb-slot-remove:hover {
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
+}
+
+.bb-slot-preview {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--surface-tint);
+}
+
+.bb-settings .bb-slot .widget-photo-preview {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+.bb-settings .bb-slot-label {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.bb-slot-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 760px) {
+  #homePhotoWidgetList.home-photo-widget-list {
+    grid-auto-columns: minmax(220px, 72%);
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scroll-snap-type: x mandatory;
+  }
+
+  #homePhotoWidgetList > * {
+    scroll-snap-align: start;
+  }
+
+  #homePhotoWidgetList.is-empty {
+    grid-auto-flow: row;
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   12. Gebruiksvoorwaarden
+   ========================================================================== */
+#termsModal .legal-modal-card {
+  width: min(100%, 720px);
+}
+
+.bb-terms {
+  display: grid;
+  gap: 20px;
+  color: var(--ink);
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+.bb-terms-intro {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+.bb-terms-section {
+  display: grid;
+  gap: 8px;
+}
+
+.bb-terms-section + .bb-terms-section {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.bb-terms h4 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.bb-terms-number {
+  display: grid;
+  flex: 0 0 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.bb-terms p {
+  max-width: 65ch;
+  margin: 0;
+  color: var(--muted);
+}
+
+.bb-terms ul {
+  display: grid;
+  gap: 6px;
+  max-width: 65ch;
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+}
+
+.bb-terms li::marker {
+  color: var(--accent);
+}
+
+.bb-terms a:not(.btn) {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.bb-terms-footer {
+  display: grid;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.bb-terms-updated {
+  font-size: 0.83rem;
+}
+
+.bb-terms-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.bb-terms-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   13. Realtime kaart: werkbalk, volgen en voertuigkaart
+   ========================================================================== */
+.bb-map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin: 14px 0 12px;
+}
+
+.bb-map-toolbar .home-map-filter {
+  flex: 1 1 260px;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.bb-map-toolbar .home-map-filter select {
+  flex: 1 1 180px;
+  min-height: 40px;
+  border-color: var(--line-strong);
+  border-radius: var(--radius-sm);
+}
+
+.bb-map-kind {
+  display: inline-flex;
+  flex: 0 0 auto;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
+}
+
+.bb-map-kind-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.bb-map-kind-btn:hover {
+  color: var(--ink);
+}
+
+.bb-map-kind-btn.is-active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.bb-map-count {
+  min-width: 22px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface-tint);
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.bb-map-kind-btn.is-active .bb-map-count {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.bb-map-find {
+  display: flex;
+  flex: 0 1 260px;
+  min-width: 200px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.bb-map-find:focus-within {
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+
+.bb-map-find input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.bb-map-find input:focus-visible {
+  outline: none;
+}
+
+.bb-map-find button {
+  display: grid;
+  flex: 0 0 40px;
+  place-items: center;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.bb-map-find button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.bb-map-find-message {
+  margin: -4px 0 10px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.bb-map-find-message[hidden],
+.bb-map-follow[hidden] {
+  display: none;
+}
+
+.bb-map-follow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  padding: 8px 8px 8px 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.bb-map-follow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent);
+  animation: bb-follow-pulse 1.6s ease-out infinite;
+}
+
+@keyframes bb-follow-pulse {
+  to { box-shadow: 0 0 0 8px transparent; }
+}
+
+.bb-map-follow span:nth-child(2) {
+  flex: 1 1 auto;
+}
+
+.bb-map-follow button {
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Voertuigkaart op de kaart */
+.home-gtfs-vehicle-card {
+  border-radius: var(--radius-lg);
+  box-shadow: 0 16px 40px rgba(10, 8, 25, 0.22);
+}
+
+.bb-vcard {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+}
+
+.bb-vcard-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bb-vcard-kind {
+  display: grid;
+  flex: 0 0 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.bb-vcard-kind svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bb-vcard-title {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.bb-vcard-title strong {
+  color: var(--ink);
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.bb-vcard-title > span {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-gtfs-vehicle-card .bb-vcard-close {
+  position: static;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.home-gtfs-vehicle-card .bb-vcard-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.bb-vcard-route {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
+}
+
+.bb-vcard-route .line-badge {
+  flex: 0 0 auto;
+}
+
+.bb-vcard-destination {
+  display: grid;
+  min-width: 0;
+}
+
+.bb-vcard-destination small {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.bb-vcard-destination strong {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 1rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bb-vcard-facts {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+
+.bb-vcard-facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+}
+
+.bb-vcard-facts > div + div {
+  border-top: 1px solid var(--line);
+}
+
+.bb-vcard-facts dt {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.bb-vcard-facts dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.bb-vcard-age {
+  color: var(--faint);
+  font-weight: 500;
+}
+
+.bb-vcard-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.bb-vcard-open {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  text-decoration: none;
+}
+
+.bb-vcard-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+}
+
+.bb-vcard-btn--icon {
+  padding: 0;
+}
+
+.bb-vcard-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bb-vcard-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.bb-vcard-btn.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.bb-vcard-btn[data-vehicle-card-favorite].is-active svg {
+  fill: currentColor;
+}
+
+@media (max-width: 640px) {
+  .bb-map-kind,
+  .bb-map-find {
+    flex: 1 1 100%;
+  }
+
+  .bb-map-kind-btn {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-map-follow-dot {
+    animation: none;
+  }
+}
+
+.bb-vcard-title > span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+}

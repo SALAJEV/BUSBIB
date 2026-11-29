@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="nl" data-color-theme="classic">
 <head>
 <meta charset="UTF-8">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="Ontdek BUSBIB: zoek bussen en trams van De Lijn, volg voertuigen live op de kaart en bekijk lijnen, haltes, foto's en voertuiggegevens.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#edf0f2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#171c20" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f4fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0820" media="(prefers-color-scheme: dark)">
 <meta name="application-name" content="BUSBIB">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -26,24 +26,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="preconnect" href="https://tile.memomaps.de" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <title>BUSBIB | Bussen en trams van De Lijn live volgen</title>
-<link rel="stylesheet" href="style.css?v=20261119-44">
-<link rel="stylesheet" href="redesign.css?v=20261119-44">
+<link rel="stylesheet" href="style.css?v=20261129-3">
+<link rel="stylesheet" href="redesign.css?v=20261129-3">
+<link rel="stylesheet" href="busbib-huisstijl.css?v=20261129-3">
 <script src="site-config.js?v=20261117-40"></script>
 <script>
   var siteConfig = window.BB_SITE_CONFIG || {};
   window.BB_SITE_ENABLED = siteConfig.siteEnabled ?? 1;
-  window.BB_ASSET_VERSION = "20261119-44";
+  window.BB_ASSET_VERSION = "20261129-3";
 </script>
 </head>
 <body>
 <div class="app-shell">
 <div id="splash" aria-hidden="true">
   <picture class="logo">
-    <source media="(prefers-color-scheme: dark)" srcset="https://pub-f525ef58a2e64b39afb594bd2815018e.r2.dev/transparant/svg/busbib-logo-horizontaal-witte-tekst.svg">
-    <img src="https://pub-f525ef58a2e64b39afb594bd2815018e.r2.dev/transparant/svg/busbib-logo-horizontaal-donkere-tekst.svg" width="730" height="211" alt="" fetchpriority="high" decoding="async">
+    <source srcset="media/brand/busbib-beeldmerk.webp" type="image/webp">
+    <img src="media/brand/busbib-beeldmerk.png" width="512" height="512" alt="" fetchpriority="high" decoding="async">
   </picture>
   <h1 id="splashTitle" class="splash-title">BUSBIB</h1>
   <p id="splashWelcome" class="splash-welcome">Welkom</p>
@@ -176,11 +177,31 @@
         </svg>
       </button>
     </div>
-    <div class="home-map-filter">
-      <label id="homeMapFilterLabel" for="homeMapModelFilter">Filter op voertuigmodel</label>
-      <select id="homeMapModelFilter">
-        <option value="">Alle bussen en trams</option>
-      </select>
+    <div class="bb-map-toolbar">
+      <div class="bb-map-kind" role="group" aria-label="Soort voertuig" id="homeMapKindGroup">
+        <button type="button" class="bb-map-kind-btn is-active" data-map-kind="" aria-pressed="true"><span data-map-kind-label="">Alles</span><span class="bb-map-count" data-map-count="">0</span></button>
+        <button type="button" class="bb-map-kind-btn" data-map-kind="bus" aria-pressed="false"><span data-map-kind-label="bus">Bussen</span><span class="bb-map-count" data-map-count="bus">0</span></button>
+        <button type="button" class="bb-map-kind-btn" data-map-kind="tram" aria-pressed="false"><span data-map-kind-label="tram">Trams</span><span class="bb-map-count" data-map-count="tram">0</span></button>
+      </div>
+      <div class="home-map-filter">
+        <label id="homeMapFilterLabel" for="homeMapModelFilter">Filter op voertuigmodel</label>
+        <select id="homeMapModelFilter">
+          <option value="">Alle bussen en trams</option>
+        </select>
+      </div>
+      <form id="homeMapFindForm" class="bb-map-find" role="search" novalidate>
+        <label class="sr-only" for="homeMapFindInput" id="homeMapFindLabel">Voertuig zoeken op de kaart</label>
+        <input id="homeMapFindInput" type="search" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Zoek op de kaart, bv. 2154">
+        <button id="homeMapFindBtn" type="submit" aria-label="Zoek op de kaart" title="Zoek op de kaart">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l5 5"></path></svg>
+        </button>
+      </form>
+    </div>
+    <p id="homeMapFindMessage" class="bb-map-find-message" role="status" hidden></p>
+    <div id="homeMapFollowBar" class="bb-map-follow" role="status" hidden>
+      <span class="bb-map-follow-dot" aria-hidden="true"></span>
+      <span id="homeMapFollowText">Je volgt voertuig</span>
+      <button id="homeMapFollowStopBtn" type="button">Stoppen</button>
     </div>
     <div id="homeGtfsVehicleCard" class="home-gtfs-vehicle-card" role="dialog" aria-live="polite" hidden></div>
     <div id="homeGtfsMap" class="home-gtfs-map" role="region" aria-label="Kaart met alle live GTFS-bussen"></div>
@@ -192,10 +213,13 @@
       <button id="homeGtfsMapRetryBtn" class="btn more-secondary-btn" type="button">Opnieuw proberen</button>
     </div>
   </section>
-  <section id="homePhotoWidget" class="home-photo-widget" aria-labelledby="homePhotoWidgetTitle" hidden>
-    <div class="home-favorites-head">
-      <h2 id="homePhotoWidgetTitle">Voertuigen in beeld</h2>
-      <p id="homePhotoWidgetSummary">Kies maximaal drie voertuigen met foto in de instellingen.</p>
+  <section id="homePhotoWidget" class="home-photo-widget bb-photo-widget" aria-labelledby="homePhotoWidgetTitle" hidden>
+    <div class="home-favorites-head bb-widget-head">
+      <div class="bb-widget-head-text">
+        <h2 id="homePhotoWidgetTitle">Voertuigen in beeld</h2>
+        <p id="homePhotoWidgetSummary">Jouw gekozen voertuigen met foto.</p>
+      </div>
+      <button id="homePhotoWidgetEditBtn" class="btn more-secondary-btn bb-widget-edit" type="button" data-widget-edit>Aanpassen</button>
     </div>
     <div id="homePhotoWidgetList" class="home-photo-widget-list"></div>
   </section>
@@ -285,6 +309,7 @@
         <button id="footerTermsBtn" class="footer-link-btn" type="button">Gebruiksvoorwaarden</button>
         <button id="footerReviewBtn" class="footer-link-btn" type="button">Feedback achterlaten</button>
         <button id="footerContactBtn" class="footer-link-btn" type="button">Contact opnemen</button>
+        <button id="footerUploadBtn" class="footer-link-btn" type="button">Foto insturen</button>
       </div>
       <nav id="footerSocials" class="footer-socials" aria-label="Sociale media">
         <a href="https://www.facebook.com/delijn.busspotter" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
@@ -339,30 +364,37 @@
       <div class="more-action-grid">
         <button id="lineSearchToggleBtn" class="btn more-secondary-btn" type="button">Lijn zoeken</button>
         <button id="halteSearchToggleBtn" class="btn more-secondary-btn" type="button" title="Halte zoeken" aria-label="Halte zoeken">Halte zoeken</button>
+        <button id="moreUploadPhotoBtn" class="btn more-secondary-btn" type="button">Foto insturen</button>
       </div>
     </section>
-    <section class="more-panel-section settings-panel-section">
-      <div class="settings-panel-intro">
+    <section class="more-panel-section settings-panel-section bb-settings">
+      <div class="settings-panel-intro bb-settings-intro">
         <h4 id="settingsTitle">Instellingen</h4>
         <p id="settingsSummary">Stem de app af op jouw voorkeuren en manier van kijken.</p>
       </div>
-      <div class="settings-categories">
-        <section class="settings-category" aria-labelledby="settingsAppearanceTitle">
-          <div class="settings-category-heading">
-            <span class="settings-category-index" aria-hidden="true">01</span>
-            <h5 id="settingsAppearanceTitle">Weergave</h5>
-          </div>
-          <div class="settings-grid">
-            <div class="settings-card">
+      <div class="settings-categories bb-set-groups">
+      <section class="settings-category bb-set-group" aria-labelledby="settingsAppearanceTitle">
+        <h5 id="settingsAppearanceTitle" class="bb-set-group-title">Weergave</h5>
+        <div class="bb-set-list">
+          <div class="bb-set-row">
+            <div class="bb-set-text">
               <label for="themeSelect" id="themeLabel">Thema</label>
+              <span class="bb-set-hint" data-i18n-hint="settingsHintTheme">Licht, donker of automatisch volgens je toestel.</span>
+            </div>
+            <div class="bb-set-control">
               <select id="themeSelect">
                 <option value="auto" id="themeAutoOpt">Automatisch</option>
                 <option value="light" id="themeLightOpt">Licht</option>
                 <option value="dark" id="themeDarkOpt">Donker</option>
               </select>
             </div>
-            <div class="settings-card">
+          </div>
+          <div class="bb-set-row">
+            <div class="bb-set-text">
               <label for="colorThemeSelect" id="colorThemeLabel">Kleurthema</label>
+              <span class="bb-set-hint" data-i18n-hint="settingsHintColorTheme">Standaard gebruikt de BUSBIB-huisstijl.</span>
+            </div>
+            <div class="bb-set-control">
               <select id="colorThemeSelect">
                 <option value="classic" id="colorClassicOpt" selected>Standaard</option>
                 <option value="blue" id="colorBlueOpt">Blauw</option>
@@ -374,8 +406,13 @@
                 <option value="gta6" id="colorGta6Opt">GTA VI</option>
               </select>
             </div>
-            <div class="settings-card">
+          </div>
+          <div class="bb-set-row">
+            <div class="bb-set-text">
               <label for="textScaleSelect" id="textScaleLabel">Tekengrootte</label>
+              <span class="bb-set-hint" data-i18n-hint="settingsHintTextScale">Maakt alle tekst op de site groter.</span>
+            </div>
+            <div class="bb-set-control">
               <select id="textScaleSelect">
                 <option value="normal" id="textScaleNormalOpt">Normaal</option>
                 <option value="large" id="textScaleLargeOpt">Groot</option>
@@ -383,30 +420,30 @@
               </select>
             </div>
           </div>
-        </section>
-        <section class="settings-category" aria-labelledby="settingsRealtimeTitle">
-          <div class="settings-category-heading">
-            <span class="settings-category-index" aria-hidden="true">02</span>
-            <h5 id="settingsRealtimeTitle">Realtime</h5>
-          </div>
-          <div class="settings-grid">
-            <div class="settings-card">
+        </div>
+      </section>
+      <section class="settings-category bb-set-group" aria-labelledby="settingsRealtimeTitle">
+        <h5 id="settingsRealtimeTitle" class="bb-set-group-title">Realtime</h5>
+        <div class="bb-set-list">
+          <div class="bb-set-row">
+            <div class="bb-set-text">
               <label for="intervalSelect" id="intervalLabel">Update-interval voertuig</label>
+              <span class="bb-set-hint" data-i18n-hint="settingsHintInterval">Hoe vaak de positie van een gevolgd voertuig wordt vernieuwd.</span>
+            </div>
+            <div class="bb-set-control">
               <select id="intervalSelect">
-                <option value="10000" selected id="intervalOpt10">10 seconden</option>
+                <option value="10000" id="intervalOpt10" selected>10 seconden</option>
                 <option value="15000" id="intervalOpt15">15 seconden</option>
                 <option value="30000" id="intervalOpt30">30 seconden</option>
               </select>
             </div>
-            <div class="settings-card">
-              <label for="timeFormatSelect" id="timeFormatLabel">Tijdnotatie</label>
-              <select id="timeFormatSelect">
-                <option value="24h" id="timeFormat24hOpt">24 uur</option>
-                <option value="12h" id="timeFormat12hOpt">12 uur</option>
-              </select>
-            </div>
-            <div class="settings-card">
+          </div>
+          <div class="bb-set-row">
+            <div class="bb-set-text">
               <label for="homeMapIntervalSelect" id="homeMapIntervalLabel">Kaart verversen</label>
+              <span class="bb-set-hint" data-i18n-hint="settingsHintHomeMap">Hoe vaak de kaart op de startpagina wordt bijgewerkt.</span>
+            </div>
+            <div class="bb-set-control">
               <select id="homeMapIntervalSelect">
                 <option value="30" id="homeMapInterval30Opt">30 seconden</option>
                 <option value="60" id="homeMapInterval60Opt">1 minuut</option>
@@ -414,55 +451,80 @@
               </select>
             </div>
           </div>
-        </section>
-        <section class="settings-category" aria-labelledby="settingsWidgetsTitle">
-          <div class="settings-category-heading">
-            <span class="settings-category-index" aria-hidden="true">03</span>
-            <h5 id="settingsWidgetsTitle">Widgets op de startpagina</h5>
-          </div>
-          <div class="settings-grid">
-            <label class="settings-card settings-card--toggle" for="showHomeRealtimeMapToggle">
-              <span id="showHomeRealtimeMapLabel">Realtime kaart op startscherm</span>
-              <input id="showHomeRealtimeMapToggle" type="checkbox" checked>
-            </label>
-            <label class="settings-card settings-card--toggle" for="showFavoriteWidgetToggle">
-              <span id="showFavoriteWidgetLabel">Favoriete voertuigen</span>
-              <input id="showFavoriteWidgetToggle" type="checkbox">
-            </label>
-            <label class="settings-card settings-card--toggle" for="showPhotoWidgetToggle">
-              <span id="showPhotoWidgetLabel">Voertuigen met foto</span>
-              <input id="showPhotoWidgetToggle" type="checkbox">
-            </label>
-            <div class="settings-card widget-photo-settings">
-              <span id="photoWidgetChoiceLabel">Kies maximaal drie voertuigen met foto</span>
-              <div id="photoWidgetChoices" class="widget-photo-choices"></div>
+          <div class="bb-set-row">
+            <div class="bb-set-text">
+              <label for="timeFormatSelect" id="timeFormatLabel">Tijdnotatie</label>
+              <span class="bb-set-hint" data-i18n-hint="settingsHintTimeFormat">Weergave van vertrek- en aankomsttijden.</span>
+            </div>
+            <div class="bb-set-control">
+              <select id="timeFormatSelect">
+                <option value="24h" id="timeFormat24hOpt">24 uur</option>
+                <option value="12h" id="timeFormat12hOpt">12 uur</option>
+              </select>
             </div>
           </div>
-        </section>
-        <section class="settings-category" aria-labelledby="settingsAccessTitle">
-          <div class="settings-category-heading">
-            <span class="settings-category-index" aria-hidden="true">04</span>
-            <h5 id="settingsAccessTitle">Toegankelijkheid</h5>
+        </div>
+      </section>
+      <section class="settings-category bb-set-group" aria-labelledby="settingsWidgetsTitle">
+        <h5 id="settingsWidgetsTitle" class="bb-set-group-title">Widgets op de startpagina</h5>
+        <div class="bb-set-list">
+          <label class="bb-set-row bb-set-row--toggle settings-card--toggle" for="showHomeRealtimeMapToggle">
+            <span class="bb-set-text">
+              <span id="showHomeRealtimeMapLabel" class="bb-set-label">Realtime kaart op startscherm</span>
+              <span class="bb-set-hint" data-i18n-hint="settingsHintHomeMapToggle">Toont alle voertuigen live op de startpagina.</span>
+            </span>
+            <input id="showHomeRealtimeMapToggle" class="bb-switch" type="checkbox" role="switch" checked>
+          </label>
+          <label class="bb-set-row bb-set-row--toggle settings-card--toggle" for="showFavoriteWidgetToggle">
+            <span class="bb-set-text">
+              <span id="showFavoriteWidgetLabel" class="bb-set-label">Favoriete voertuigen</span>
+              <span class="bb-set-hint" data-i18n-hint="settingsHintFavoritesToggle">Snelle toegang tot je opgeslagen voertuigen.</span>
+            </span>
+            <input id="showFavoriteWidgetToggle" class="bb-switch" type="checkbox" role="switch">
+          </label>
+          <label class="bb-set-row bb-set-row--toggle settings-card--toggle" for="showPhotoWidgetToggle">
+            <span class="bb-set-text">
+              <span id="showPhotoWidgetLabel" class="bb-set-label">Voertuigen met foto</span>
+              <span class="bb-set-hint" data-i18n-hint="settingsHintPhotoToggle">Toont tot drie gekozen voertuigen met hun foto.</span>
+            </span>
+            <input id="showPhotoWidgetToggle" class="bb-switch" type="checkbox" role="switch">
+          </label>
+          <div class="bb-set-row bb-set-row--stack widget-photo-settings">
+            <div class="bb-set-text">
+              <span id="photoWidgetChoiceLabel" class="bb-set-label">Kies maximaal drie voertuigen met foto</span>
+            </div>
+            <div id="photoWidgetChoices" class="widget-photo-choices"></div>
           </div>
-          <div class="settings-grid settings-grid--toggles">
-            <label class="settings-card settings-card--toggle" for="highContrastToggle">
-              <span id="highContrastLabel">Hoog contrast</span>
-              <input id="highContrastToggle" type="checkbox">
-            </label>
-            <label class="settings-card settings-card--toggle" for="reduceMotionToggle">
-              <span id="reduceMotionLabel">Minder beweging</span>
-              <input id="reduceMotionToggle" type="checkbox">
-            </label>
-          </div>
-        </section>
-        <section class="settings-category" aria-labelledby="settingsLanguageTitle">
-          <div class="settings-category-heading">
-            <span class="settings-category-index" aria-hidden="true">05</span>
-            <h5 id="settingsLanguageTitle">Taal</h5>
-          </div>
-          <div class="settings-grid settings-grid--single">
-            <div class="settings-card">
+        </div>
+      </section>
+      <section class="settings-category bb-set-group" aria-labelledby="settingsAccessTitle">
+        <h5 id="settingsAccessTitle" class="bb-set-group-title">Toegankelijkheid</h5>
+        <div class="bb-set-list">
+          <label class="bb-set-row bb-set-row--toggle settings-card--toggle" for="highContrastToggle">
+            <span class="bb-set-text">
+              <span id="highContrastLabel" class="bb-set-label">Hoog contrast</span>
+              <span class="bb-set-hint" data-i18n-hint="settingsHintContrast">Sterkere randen en donkerdere tekst.</span>
+            </span>
+            <input id="highContrastToggle" class="bb-switch" type="checkbox" role="switch">
+          </label>
+          <label class="bb-set-row bb-set-row--toggle settings-card--toggle" for="reduceMotionToggle">
+            <span class="bb-set-text">
+              <span id="reduceMotionLabel" class="bb-set-label">Minder beweging</span>
+              <span class="bb-set-hint" data-i18n-hint="settingsHintMotion">Schakelt animaties en overgangen uit.</span>
+            </span>
+            <input id="reduceMotionToggle" class="bb-switch" type="checkbox" role="switch">
+          </label>
+        </div>
+      </section>
+      <section class="settings-category bb-set-group" aria-labelledby="settingsLanguageTitle">
+        <h5 id="settingsLanguageTitle" class="bb-set-group-title">Taal</h5>
+        <div class="bb-set-list">
+          <div class="bb-set-row">
+            <div class="bb-set-text">
               <label for="languageSelect" id="languageLabel">Taal</label>
+              <span class="bb-set-hint" data-i18n-hint="settingsHintLanguage">Taal van de hele site.</span>
+            </div>
+            <div class="bb-set-control">
               <select id="languageSelect">
                 <option value="nl" id="languageOptNl">Nederlands</option>
                 <option value="fr" id="languageOptFr">Fran&ccedil;ais</option>
@@ -474,10 +536,31 @@
               </select>
             </div>
           </div>
-        </section>
-      </div>
-      <div class="settings-actions">
-        <button id="settingsInfoBtn" class="btn more-secondary-btn" type="button">Info</button>
+        </div>
+      </section>
+      <section class="settings-category bb-set-group" aria-labelledby="settingsAboutTitle">
+        <h5 id="settingsAboutTitle" class="bb-set-group-title">Over en gegevens</h5>
+        <div class="bb-set-list">
+          <div class="bb-set-row">
+            <div class="bb-set-text">
+              <span class="bb-set-label" data-i18n-label="settingsSiteInfoLabel">Versie en updates</span>
+              <span class="bb-set-hint" data-i18n-hint="settingsHintSiteInfo">Bekijk de versie en wanneer de gegevens laatst zijn bijgewerkt.</span>
+            </div>
+            <div class="bb-set-control">
+              <button id="settingsInfoBtn" class="btn more-secondary-btn bb-set-btn" type="button">Info</button>
+            </div>
+          </div>
+          <div class="bb-set-row">
+            <div class="bb-set-text">
+              <span class="bb-set-label" data-i18n-label="settingsResetLabel">Gegevens op dit toestel</span>
+              <span class="bb-set-hint" data-i18n-hint="settingsHintReset">Wist favorieten, instellingen en opgeslagen gegevens.</span>
+            </div>
+            <div class="bb-set-control">
+              <button id="settingsResetBtn" class="more-secondary-btn bb-set-btn bb-set-btn--danger" type="button" data-i18n-label="resetSiteData">Reset website</button>
+            </div>
+          </div>
+        </div>
+      </section>
       </div>
       <p id="feedStatus" class="settings-feed-status" hidden></p>
     </section>
@@ -867,32 +950,88 @@
 </div>
 
 <div id="photoUploadModal" class="pdf-modal" hidden role="dialog" aria-modal="true" aria-labelledby="photoUploadModalTitle">
-  <div class="pdf-modal-card legal-modal-card photo-upload-card">
+  <div class="pdf-modal-card photo-upload-card bb-upload">
     <div class="pdf-modal-header">
       <div>
-        <h3 id="photoUploadModalTitle">Foto uploaden</h3>
-        <p id="photoUploadModalSummary" class="pdf-modal-summary">Heb jij een foto van dit voertuig? Stuur ze door via het formulier.</p>
+        <h3 id="photoUploadModalTitle">Foto insturen</h3>
+        <p id="photoUploadModalSummary" class="pdf-modal-summary">Help BUSBIB aanvullen met jouw foto.</p>
       </div>
       <button id="photoUploadModalCloseBtn" class="settings-close-btn" type="button" aria-label="Sluiten">&times;</button>
     </div>
-    <div class="pdf-modal-body legal-modal-body">
-      <div class="photo-upload-modal-copy">
-        <form id="photoUploadForm" class="photo-upload-form">
-          <label><span id="photoUploadVehicleLabel">Voertuignummer</span><input id="photoUploadVehicle" name="vehicle" required maxlength="30"></label>
-          <label><span id="photoUploadPhotographerLabel">Naam van de fotograaf</span><input name="photographer" required minlength="2" maxlength="100"></label>
-          <label><span id="photoUploadFileLabel">Foto (JPEG, PNG of WebP, maximaal 8 MB)</span><input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label>
-          <label class="photo-upload-consent"><input name="consent" type="checkbox" value="yes" required><span id="photoUploadConsentLabel">Ik heb het recht om deze foto te delen en geef BUSBIB toestemming om ze met mijn naam te publiceren.</span></label>
-          <p id="photoUploadPrivacy">De foto wordt eerst gecontroleerd. De foto kan locatie en andere metadata bevatten; verwijder die vooraf als je ze niet wilt delen.</p>
-          <div id="photoUploadChallenge"></div>
-          <p id="photoUploadStatus" class="photo-upload-status" role="status"></p>
-          <button id="photoUploadSubmit" class="btn photo-upload-submit" type="submit">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4"></path><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path></svg>
-            <span id="photoUploadSubmitText">Foto insturen</span>
-          </button>
-        </form>
-        <div id="photoUploadSuccess" class="photo-upload-success" role="status" hidden>
-          <span class="photo-upload-success-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"></path></svg></span>
-          <p id="photoUploadSuccessText"></p>
+    <div class="pdf-modal-body bb-upload-body">
+      <form id="photoUploadForm" class="photo-upload-form bb-upload-form" novalidate>
+        <div id="photoUploadVehicleLocked" class="bb-upload-vehicle" hidden>
+          <span class="bb-upload-vehicle-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><rect x="4" y="3.5" width="16" height="14" rx="3"></rect><path d="M4 11h16M8 21v-3.5M16 21v-3.5"></path><circle cx="8" cy="14.5" r="1"></circle><circle cx="16" cy="14.5" r="1"></circle></svg>
+          </span>
+          <span class="bb-upload-vehicle-text">
+            <span id="photoUploadVehicleLockedLabel" class="bb-upload-kicker">Foto voor voertuig</span>
+            <strong id="photoUploadVehicleLockedId"></strong>
+            <span id="photoUploadVehicleLockedModel" class="bb-upload-muted"></span>
+          </span>
+          <span class="bb-upload-lock" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg>
+          </span>
+        </div>
+        <div id="photoUploadVehicleField" class="bb-upload-field">
+          <label for="photoUploadVehicle" id="photoUploadVehicleLabel">Voertuignummer</label>
+          <input id="photoUploadVehicle" name="vehicle" required maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="bv. 4452 of 689030" aria-describedby="photoUploadVehicleHint photoUploadVehicleError">
+          <span id="photoUploadVehicleHint" class="bb-upload-hint">Het nummer dat op het voertuig staat. Alleen letters, cijfers, spaties en streepjes.</span>
+          <span id="photoUploadVehicleError" class="bb-upload-error" role="alert" hidden></span>
+        </div>
+        <button id="photoUploadSwitchBtn" class="bb-upload-switch" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h11l-3-3M17 17H6l3 3"></path></svg>
+          <span id="photoUploadSwitchText">Foto van een ander voertuig insturen?</span>
+        </button>
+        <div class="bb-upload-field">
+          <label for="photoUploadPhotographer" id="photoUploadPhotographerLabel">Naam van de fotograaf</label>
+          <input id="photoUploadPhotographer" name="photographer" required minlength="2" maxlength="100" autocomplete="name" aria-describedby="photoUploadPhotographerHint photoUploadPhotographerError">
+          <span id="photoUploadPhotographerHint" class="bb-upload-hint">Wordt bij de foto vermeld, bijvoorbeeld je naam of Instagram-naam.</span>
+          <span id="photoUploadPhotographerError" class="bb-upload-error" role="alert" hidden></span>
+        </div>
+        <div class="bb-upload-field">
+          <span id="photoUploadFileLabel" class="bb-upload-label">Foto</span>
+          <label id="photoUploadDrop" class="bb-upload-drop" for="photoUploadFile">
+            <input id="photoUploadFile" class="bb-upload-file-input" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required aria-describedby="photoUploadDropHint photoUploadFileError">
+            <span class="bb-upload-drop-empty">
+              <span class="bb-upload-drop-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="M12 15V4m-4 4 4-4 4 4"></path><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"></path></svg>
+              </span>
+              <strong id="photoUploadDropTitle">Kies een foto</strong>
+              <span id="photoUploadDropHint">of sleep ze hierheen · JPEG, PNG of WebP · max. 8 MB</span>
+            </span>
+            <span id="photoUploadPreview" class="bb-upload-preview" hidden>
+              <img id="photoUploadPreviewImg" alt="">
+              <span class="bb-upload-preview-meta">
+                <strong id="photoUploadPreviewName"></strong>
+                <span id="photoUploadPreviewSize"></span>
+                <span id="photoUploadChangeText" class="bb-upload-link-text">Andere foto kiezen</span>
+              </span>
+            </span>
+          </label>
+          <span id="photoUploadFileError" class="bb-upload-error" role="alert" hidden></span>
+        </div>
+        <label class="photo-upload-consent bb-upload-consent">
+          <input id="photoUploadConsent" name="consent" type="checkbox" value="yes" required>
+          <span id="photoUploadConsentLabel">Ik heb deze foto zelf gemaakt of mag ze delen, en BUSBIB mag ze met mijn naam publiceren.</span>
+        </label>
+        <span id="photoUploadConsentError" class="bb-upload-error" role="alert" hidden></span>
+        <p id="photoUploadPrivacy" class="bb-upload-note">Elke foto wordt eerst gecontroleerd voor ze online komt. Foto's kunnen locatiegegevens bevatten; verwijder die vooraf als je ze niet wilt delen.</p>
+        <div id="photoUploadChallenge" class="bb-upload-challenge"></div>
+        <p id="photoUploadStatus" class="photo-upload-status" role="status" aria-live="polite"></p>
+        <button id="photoUploadSubmit" class="btn photo-upload-submit" type="submit">
+          <span class="bb-upload-spinner" aria-hidden="true"></span>
+          <svg class="bb-upload-submit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4m-4 4 4-4 4 4"></path><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"></path></svg>
+          <span id="photoUploadSubmitText">Foto insturen</span>
+        </button>
+      </form>
+      <div id="photoUploadSuccess" class="photo-upload-success bb-upload-success" role="status" hidden>
+        <span class="photo-upload-success-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"></path></svg></span>
+        <h4 id="photoUploadSuccessTitle">Bedankt!</h4>
+        <p id="photoUploadSuccessText">Je foto is ontvangen en wordt gecontroleerd.</p>
+        <div class="bb-upload-success-actions">
+          <button id="photoUploadAnotherBtn" class="btn more-secondary-btn" type="button">Nog een foto insturen</button>
+          <button id="photoUploadDoneBtn" class="btn" type="button">Sluiten</button>
         </div>
       </div>
     </div>
@@ -934,7 +1073,7 @@
 
 <script>
   (function () {
-    var assetVersion = window.BB_ASSET_VERSION || "20261119-44";
+    var assetVersion = window.BB_ASSET_VERSION || "20261129-3";
     var siteConfig = window.BB_SITE_CONFIG || {};
     var compatibilityCopy = {
       nl: {
