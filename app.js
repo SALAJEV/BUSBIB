@@ -10512,7 +10512,6 @@ function renderRealtimeUnavailableState(vehicleId = "", options = {}) {
       <p class="realtime-empty-text">${escapeHtml(message)}</p>
       <p class="realtime-empty-help">${escapeHtml(helperText)}</p>
       <a class="btn realtime-empty-link" href="${escapeHtml(DE_LIJN_VEHICLE_TRACKING_URL)}" target="_blank" rel="noopener noreferrer">${escapeHtml(getLabel("realtimeTrackerCta", "Zoek op vehicletracking.delijn.be"))}</a>
-      <a class="btn realtime-empty-link" href="https://businfo.be/" target="_blank" rel="noopener noreferrer">Rittenhistoriek</a>
     </div>
   `, `tracker:${visibleVehicleId}:${message}:${helperText}`);
 }
