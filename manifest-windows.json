@@ -4,49 +4,166 @@
   "id": "/",
   "lang": "nl",
   "dir": "ltr",
-  "description": "BUSBIB: zoek een bus van De Lijn op en volg die in realtime via live GPS-gegevens.",
-  "start_url": "/",
+  "description": "BUSBIB – Elk voertuig. Elk verhaal. De databank van het openbaar vervoer: zoek bussen en trams, volg ze live en bekijk gegevens, foto's en geschiedenis.",
+  "start_url": "/?source=pwa",
   "scope": "/",
-  "launch_handler": { "client_mode": "navigate-existing" },
-  "display_override": ["standalone", "minimal-ui"],
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "display": "standalone",
   "orientation": "any",
   "theme_color": "#0b0820",
   "background_color": "#0b0820",
   "prefer_related_applications": false,
-  "icons": [
-    {
-      "src": "https://pub-f525ef58a2e64b39afb594bd2815018e.r2.dev/favicon/maskable-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
+  "categories": [
+    "transportation",
+    "travel",
+    "utilities"
   ],
-  "categories": ["transportation"],
   "shortcuts": [
     {
-      "name": "Homepagina",
-      "short_name": "Home",
+      "name": "Voertuig zoeken",
+      "short_name": "Zoeken",
+      "description": "Zoek een bus of tram op voertuignummer",
+      "url": "/?action=search&source=shortcut",
+      "icons": [
+        {
+          "src": "/media/icons/shortcut-zoeken.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        },
+        {
+          "src": "/media/icons/shortcut-zoeken-96.png",
+          "sizes": "96x96",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Live kaart",
+      "short_name": "Kaart",
+      "description": "Alle voertuigen live op de kaart",
       "url": "/?source=shortcut",
-      "icons": [{ "src": "media/icons/shortcut-home.png", "sizes": "192x192", "type": "image/png", "purpose": "any" }]
+      "icons": [
+        {
+          "src": "/media/icons/shortcut-home.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        },
+        {
+          "src": "/media/icons/shortcut-home-96.png",
+          "sizes": "96x96",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
     },
     {
       "name": "Lijn zoeken",
       "short_name": "Lijn",
+      "description": "Zoek een lijn en volg de voertuigen",
       "url": "/line?source=shortcut",
-      "icons": [{ "src": "media/icons/shortcut-lijn.png", "sizes": "192x192", "type": "image/png", "purpose": "any" }]
+      "icons": [
+        {
+          "src": "/media/icons/shortcut-lijn.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        },
+        {
+          "src": "/media/icons/shortcut-lijn-96.png",
+          "sizes": "96x96",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
     },
     {
       "name": "Halte zoeken",
       "short_name": "Halte",
+      "description": "Zoek een halte en bekijk de vertrekken",
       "url": "/stop?source=shortcut",
-      "icons": [{ "src": "media/icons/shortcut-halte.png", "sizes": "192x192", "type": "image/png", "purpose": "any" }]
+      "icons": [
+        {
+          "src": "/media/icons/shortcut-halte.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        },
+        {
+          "src": "/media/icons/shortcut-halte-96.png",
+          "sizes": "96x96",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
     },
     {
-      "name": "Menu",
+      "name": "Foto insturen",
+      "short_name": "Foto",
+      "description": "Stuur een foto van een voertuig in",
+      "url": "/?action=upload&source=shortcut",
+      "icons": [
+        {
+          "src": "/media/icons/shortcut-foto.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        },
+        {
+          "src": "/media/icons/shortcut-foto-96.png",
+          "sizes": "96x96",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Menu en instellingen",
       "short_name": "Menu",
+      "description": "Instellingen, favorieten en meer",
       "url": "/menu?source=shortcut",
-      "icons": [{ "src": "media/icons/shortcut-menu.png", "sizes": "192x192", "type": "image/png", "purpose": "any" }]
+      "icons": [
+        {
+          "src": "/media/icons/shortcut-menu.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        },
+        {
+          "src": "/media/icons/shortcut-menu-96.png",
+          "sizes": "96x96",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "src": "/media/brand/icons/windows-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/media/brand/icons/windows-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/media/brand/icons/maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

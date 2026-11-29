@@ -1,17 +1,43 @@
-// Splash controls (mobile-first startup experience)
+// Opstartscherm: korte welkomst (~1 s) met geanimeerd logo
 const splash = document.getElementById("splash");
+const SPLASH_MIN_VISIBLE_MS = 1000;
 function hideSplash(ms = 260) {
   const s = splash;
   if (!s || s.dataset.hiding === "1") return;
+  const bootAt = Number(window.BB_BOOT_AT) || Date.now();
+  const reduceMotion = document.documentElement.getAttribute("data-reduce-motion") === "true"
+    || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const minVisible = reduceMotion ? 450 : SPLASH_MIN_VISIBLE_MS;
+  const wait = Math.max(0, minVisible - (Date.now() - bootAt));
   s.dataset.hiding = "1";
-  s.classList.add("hidden");
-  const cleanup = () => {
-    if (s.parentNode) s.parentNode.removeChild(s);
-  };
-  s.addEventListener("transitionend", cleanup, { once: true });
-  setTimeout(cleanup, ms + 120);
+  window.setTimeout(() => {
+    s.classList.add("hidden");
+    document.documentElement.classList.add("bb-ready");
+    if (document.activeElement?.id === "favoritesToggleBtn") document.activeElement.blur();
+    const cleanup = () => {
+      if (s.parentNode) s.parentNode.removeChild(s);
+    };
+    s.addEventListener("transitionend", cleanup, { once: true });
+    setTimeout(cleanup, ms + 160);
+  }, wait);
 }
-setTimeout(() => hideSplash(180), 2800);
+setTimeout(() => hideSplash(180), 3200);
+
+// Startactie via PWA-snelkoppeling (?action=search / ?action=upload)
+const BB_LAUNCH_ACTION = (() => {
+  try {
+    const url = new URL(window.location.href);
+    const action = url.searchParams.get("action") || "";
+    if (url.searchParams.has("action") || url.searchParams.has("source")) {
+      url.searchParams.delete("action");
+      url.searchParams.delete("source");
+      window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
+    }
+    return ["search", "upload"].includes(action) ? action : "";
+  } catch (error) {
+    return "";
+  }
+})();
 
 // Install Prompt (beter gecontroleerde PWA-installatie)
 let deferredPrompt = null;
@@ -2373,7 +2399,7 @@ const PAGE_PATHS = { home: "/", lijn: "/line", halte: "/stop", menu: "/menu" };
 
 function getRouteStateFromLocation() {
   const params = new URLSearchParams(window.location.search);
-  const bus = normalize(params.get("bus") || "");
+  const bus = normalize(params.get("vehicle") || params.get("bus") || "");
   const compare = normalize(params.get("compare") || "");
   const requestedView = params.get("view") || "";
   const pageViews = new Set(["halte", "lijn", "menu"]);
@@ -2413,12 +2439,13 @@ function buildUrlForRouteState(routeState = {}) {
   };
   const url = new URL(window.location.href);
 
+  url.searchParams.delete("bus");
   if (normalizedState.view !== "vehicle") {
-    url.searchParams.delete("bus");
+    url.searchParams.delete("vehicle");
     url.searchParams.delete("compare");
   } else {
-    if (normalizedState.bus) url.searchParams.set("bus", normalizedState.bus);
-    else url.searchParams.delete("bus");
+    if (normalizedState.bus) url.searchParams.set("vehicle", normalizedState.bus);
+    else url.searchParams.delete("vehicle");
 
     if (normalizedState.bus && normalizedState.compare) url.searchParams.set("compare", normalizedState.compare);
     else url.searchParams.delete("compare");
@@ -2883,7 +2910,7 @@ function updateCopyrightText() {
   if (currentYearEl) currentYearEl.textContent = String(year);
   const copyrightTextEl = document.getElementById("copyrightText");
   if (copyrightTextEl) {
-    copyrightTextEl.textContent = formatYearTemplate("copyrightNotice", "© Busspotter 95, 2023-{year}", year);
+    copyrightTextEl.textContent = formatYearTemplate("copyrightNoticeBrand", "© BUSBIB · Anzor Salajev, 2023-{year}", year);
   }
 }
 
@@ -4278,6 +4305,7 @@ function hideTermsModal() {
 
 function updateDocumentTitle(vehicleId = "") {
   const normalizedVehicleId = getVehicleDisplayId(vehicleId || currentVehicleId);
+  document.body.classList.toggle("bb-vehicle-open", Boolean(currentVehicleId) && currentPageView === "home");
   if (normalizedVehicleId) {
     document.title = `${getLabel("vehicleTitlePrefix", "Voertuig")} ${normalizedVehicleId}`;
     return;
@@ -4290,7 +4318,7 @@ function updateDocumentTitle(vehicleId = "") {
   const pageTitle = pageTitleByView[currentPageView]?.textContent.trim();
   document.title = pageTitle
     ? `${pageTitle} - ${getLabel("appTitle", "BUSBIB")}`
-    : getLabel("homePageTitle", "BUSBIB | Bussen en trams van De Lijn live volgen");
+    : getLabel("homePageTitleBrand", "BUSBIB – Elk voertuig. Elk verhaal.");
 }
 
 const DEFAULT_HEADER_ROUTE = "VI";
@@ -5245,7 +5273,7 @@ function getHomeGtfsMapVehicleUrl(snapshot) {
   const linkId = getHomeGtfsMapVehicleLinkId(snapshot);
   if (!linkId) return "";
   const url = new URL(BUSBIB_PUBLIC_BUS_URL);
-  url.searchParams.set("bus", linkId);
+  url.searchParams.set("vehicle", linkId);
   return url.toString();
 }
 
@@ -6662,6 +6690,8 @@ function renderActiveVehiclePhoto() {
       vehiclePhotoMetaEl.textContent = "";
     }
     updateVehiclePhotoNavigation();
+    renderVehiclePhotoThumbs();
+    vehiclePhotoFrameEl?.style.removeProperty("--bb-photo-bg");
     return;
   }
 
@@ -6684,6 +6714,8 @@ function renderActiveVehiclePhoto() {
   vehiclePhotoCaptionEl.hidden = !copy.caption;
   renderVehiclePhotoMeta(copy);
   updateVehiclePhotoNavigation();
+  renderVehiclePhotoThumbs();
+  vehiclePhotoFrameEl?.style.setProperty("--bb-photo-bg", `url("${nextPhotoUrl.replace(/"/g, "%22")}")`);
   if (vehiclePhotoViewerEl && !vehiclePhotoViewerEl.hidden) renderVehiclePhotoViewer();
   void enrichResolvedPhotoEntry(activeEntry).then(() => {
     if (renderToken !== vehiclePhotoRenderToken || currentVehiclePhotoEntries[safeIndex] !== activeEntry) return;
@@ -6720,6 +6752,83 @@ function renderActiveVehiclePhoto() {
   };
   preloadImage.src = nextPhotoUrl;
 }
+
+// Fotoweergave: wazige achtergrond, miniaturen, vegen en pijltjestoetsen
+function goToVehiclePhoto(index) {
+  const count = currentVehiclePhotoEntries.length;
+  if (count < 2) return;
+  currentVehiclePhotoIndex = ((index % count) + count) % count;
+  renderActiveVehiclePhoto();
+}
+
+function renderVehiclePhotoThumbs() {
+  const thumbsEl = document.getElementById("vehiclePhotoThumbs");
+  if (!thumbsEl) return;
+  const entries = currentVehiclePhotoEntries;
+  if (entries.length < 2) {
+    thumbsEl.hidden = true;
+    thumbsEl.textContent = "";
+    return;
+  }
+  const signature = entries.map((entry) => entry.src).join("|");
+  if (thumbsEl.dataset.signature !== signature) {
+    thumbsEl.dataset.signature = signature;
+    thumbsEl.innerHTML = entries.map((entry, index) => {
+      const url = buildVehiclePhotoRequestUrl(entry.displaySrc || entry.src);
+      const label = fillTemplate(getLabel("photoThumbLabel", "Foto {id}"), String(index + 1));
+      return `<button type="button" class="bb-photo-thumb" role="tab" data-photo-index="${index}" aria-label="${escapeHtml(label)}"><img src="${escapeHtml(url)}" alt="" loading="lazy" decoding="async"></button>`;
+    }).join("");
+  }
+  thumbsEl.hidden = false;
+  thumbsEl.querySelectorAll("[data-photo-index]").forEach((button) => {
+    const active = Number(button.getAttribute("data-photo-index")) === currentVehiclePhotoIndex;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-selected", String(active));
+    if (active && typeof button.scrollIntoView === "function" && thumbsEl.scrollWidth > thumbsEl.clientWidth) {
+      thumbsEl.scrollTo({ left: button.offsetLeft - (thumbsEl.clientWidth - button.offsetWidth) / 2, behavior: "smooth" });
+    }
+  });
+}
+
+document.addEventListener("click", (event) => {
+  const thumb = event.target.closest?.("#vehiclePhotoThumbs [data-photo-index]");
+  if (thumb) goToVehiclePhoto(Number(thumb.getAttribute("data-photo-index")) || 0);
+});
+
+(function bindVehiclePhotoSwipe() {
+  const targets = [vehiclePhotoFrameEl, document.getElementById("vehiclePhotoViewer")].filter(Boolean);
+  targets.forEach((target) => {
+    let startX = 0;
+    let startY = 0;
+    let tracking = false;
+    target.addEventListener("touchstart", (event) => {
+      if (event.touches.length !== 1) return;
+      tracking = true;
+      startX = event.touches[0].clientX;
+      startY = event.touches[0].clientY;
+    }, { passive: true });
+    target.addEventListener("touchend", (event) => {
+      if (!tracking) return;
+      tracking = false;
+      const touch = event.changedTouches[0];
+      const deltaX = touch.clientX - startX;
+      const deltaY = touch.clientY - startY;
+      if (Math.abs(deltaX) < 45 || Math.abs(deltaX) < Math.abs(deltaY) * 1.4) return;
+      goToVehiclePhoto(currentVehiclePhotoIndex + (deltaX < 0 ? 1 : -1));
+    }, { passive: true });
+  });
+})();
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  const viewerEl = document.getElementById("vehiclePhotoViewer");
+  const viewerOpen = viewerEl && !viewerEl.hidden;
+  const frameFocused = vehiclePhotoCardEl && vehiclePhotoCardEl.contains(document.activeElement);
+  if (!viewerOpen && !frameFocused) return;
+  if (document.activeElement?.matches?.("input, select, textarea")) return;
+  event.preventDefault();
+  goToVehiclePhoto(currentVehiclePhotoIndex + (event.key === "ArrowRight" ? 1 : -1));
+});
 
 function setPageLoading(active) {
   if (!pageLoadingOverlayEl || !pageLoadingTextEl) return;
@@ -7826,9 +7935,50 @@ function updateSystemUiThemeColor() {
     metaEl.setAttribute("content", nextThemeColor);
   });
   if (colorSchemeMetaEl) colorSchemeMetaEl.setAttribute("content", resolvedTheme);
+  if (typeof syncBrandAssets === "function") syncBrandAssets();
 }
 
 window.updateSystemUiThemeColor = updateSystemUiThemeColor;
+
+// Juiste logo's per kleurthema en licht/donker (GTA VI = Vice City-editie)
+const BRAND_ASSETS = {
+  default: {
+    logoLight: "media/brand/busbib-logo-horizontaal-donkere-tekst.svg",
+    logoDark: "media/brand/busbib-logo-horizontaal-witte-tekst.svg",
+    mark: "media/brand/busbib-beeldmerk.webp",
+    favicon: "media/brand/icons/favicon.svg",
+    faviconPng: "media/brand/icons/favicon-32x32.png",
+    touchIcon: "media/brand/icons/apple-touch-icon.png"
+  },
+  gta6: {
+    logoLight: "media/brand/vice/busbib-logo-horizontaal-donkere-tekst.svg",
+    logoDark: "media/brand/vice/busbib-logo-horizontaal-witte-tekst.svg",
+    mark: "media/brand/vice/busbib-beeldmerk.webp",
+    favicon: "media/brand/vice/favicon.svg",
+    faviconPng: "media/brand/vice/favicon-32.png",
+    touchIcon: "media/brand/vice/apple-touch-icon.png"
+  }
+};
+
+function setAttributeIfChanged(element, name, value) {
+  if (element && value && element.getAttribute(name) !== value) element.setAttribute(name, value);
+}
+
+function syncBrandAssets() {
+  const root = document.documentElement;
+  const colorTheme = root.getAttribute("data-color-theme");
+  const assets = BRAND_ASSETS[colorTheme] || BRAND_ASSETS.default;
+  const isDark = root.getAttribute("data-resolved-theme") === "dark";
+  document.querySelectorAll("[data-brand-logo]").forEach((img) => {
+    setAttributeIfChanged(img, "src", isDark ? assets.logoDark : assets.logoLight);
+  });
+  document.querySelectorAll("[data-brand-mark]").forEach((img) => {
+    setAttributeIfChanged(img, "src", assets.mark);
+  });
+  setAttributeIfChanged(document.getElementById("faviconSvg"), "href", assets.favicon);
+  setAttributeIfChanged(document.getElementById("faviconPng"), "href", assets.faviconPng);
+  setAttributeIfChanged(document.getElementById("appleTouchIcon"), "href", assets.touchIcon);
+}
 prefersDarkScheme.addEventListener?.("change", () => {
   if (settings.theme === "auto") {
     homeGtfsMapMarkers?.eachLayer((layer) => layer.redraw?.());
@@ -7883,11 +8033,19 @@ function applyTranslations() {
   appTitleEl.textContent = getLabel("appTitle", "BUSBIB");
   if (splashTitleEl) splashTitleEl.textContent = getLabel("appTitle", "BUSBIB");
   const splashWelcomeEl = document.getElementById("splashWelcome");
-  if (splashWelcomeEl) splashWelcomeEl.textContent = getLabel("splashWelcome", "Welkom");
-  appSubtitleEl.textContent = t("subtitle").replace(/\.\s*$/, "");
-  if (splashCreditEl) splashCreditEl.textContent = getLabel("madeBy", "Made by @delijn_busspotter");
-  if (headerVisualKickerEl) headerVisualKickerEl.textContent = getLabel("headerVisualKicker", "Realtime overzicht");
-  if (headerVisualTitleEl) headerVisualTitleEl.textContent = getLabel("headerVisualTitle", "Open meteen de juiste bus en volg de rit live.");
+  if (splashWelcomeEl) splashWelcomeEl.textContent = getLabel("splashWelcomeTo", "Welkom bij");
+  appSubtitleEl.textContent = getLabel("brandSlogan", "Elk voertuig. Elk verhaal.");
+  if (splashCreditEl) splashCreditEl.textContent = getLabel("brandSlogan", "Elk voertuig. Elk verhaal.");
+  if (headerVisualKickerEl) headerVisualKickerEl.textContent = getLabel("brandSloganDatabase", "De databank van het openbaar vervoer");
+  if (headerVisualTitleEl) headerVisualTitleEl.textContent = getLabel("brandSloganDetails", "Gegevens, foto's en geschiedenis van elk voertuig.");
+  const heroLeadEl = document.getElementById("heroLead");
+  if (heroLeadEl) heroLeadEl.textContent = getLabel("heroLead", "Zoek een bus of tram op voertuignummer, nummerplaat of intern nummer.");
+  const heroTryLabelEl = document.getElementById("heroTryLabel");
+  if (heroTryLabelEl) heroTryLabelEl.textContent = getLabel("heroTry", "Probeer");
+  const heroMapTextEl = document.getElementById("heroMapText");
+  if (heroMapTextEl) heroMapTextEl.textContent = getLabel("heroMap", "Live kaart");
+  const heroStatLiveEl = document.getElementById("heroStatLive");
+  if (heroStatLiveEl) heroStatLiveEl.textContent = getLabel("heroLive", "live");
   if (installBtn) installBtn.textContent = t("install");
   const moreLabel = getLabel("more", "Meer");
   const menuLabel = getLabel("menu", "Menu");
@@ -8057,6 +8215,8 @@ function applyTranslations() {
   updateVehiclePhotoTexts();
   if (footerSocialsEl) footerSocialsEl.setAttribute("aria-label", t("footerSocials"));
   if (footerDonationLinkEl) footerDonationLinkEl.setAttribute("aria-label", getLabel("donationLabel", "Steun BUSBIB"));
+  const footerDonationTextEl = document.getElementById("footerDonationText");
+  if (footerDonationTextEl) footerDonationTextEl.textContent = getLabel("donationLabel", "Steun BUSBIB");
   if (footerReviewBtn) footerReviewBtn.textContent = getLabel("footerReview", "Feedback achterlaten");
   if (footerTermsBtn) footerTermsBtn.textContent = getLabel("footerTerms", "Gebruiksvoorwaarden");
   if (footerContactBtn) footerContactBtn.textContent = getLabel("footerContact", "Contact opnemen");
@@ -11946,6 +12106,35 @@ async function laadStops() {
 
 initAppPreferences();
 hideSplash(180);
+
+// Homepagina: snelle voorbeelden en kaartknop
+document.addEventListener("click", (event) => {
+  const vehicleChip = event.target.closest?.("[data-hero-vehicle]");
+  if (vehicleChip) {
+    const input = document.getElementById("voertuignummer");
+    if (input) input.value = vehicleChip.getAttribute("data-hero-vehicle") || "";
+    void zoekAlles({ closeKeyboard: true });
+    return;
+  }
+  if (event.target.closest?.("[data-hero-map]")) {
+    const panel = document.getElementById("homeGtfsMapPanel");
+    if (!panel) return;
+    const reduce = document.documentElement.getAttribute("data-reduce-motion") === "true";
+    panel.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    panel.focus({ preventScroll: true });
+  }
+});
+
+if (BB_LAUNCH_ACTION) {
+  window.setTimeout(() => {
+    if (BB_LAUNCH_ACTION === "search") {
+      const input = document.getElementById("voertuignummer");
+      input?.focus();
+    } else if (BB_LAUNCH_ACTION === "upload" && typeof openPhotoUploadForm === "function") {
+      openPhotoUploadForm({});
+    }
+  }, SPLASH_MIN_VISIBLE_MS + 120);
+}
 
 function clearInitialHeaderButtonFocus() {
   if (isAndroidTvPlatform || favoritesPanelOpen) return;

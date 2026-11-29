@@ -1,4 +1,4 @@
-const CACHE_NAME = 'busbib-v260';
+const CACHE_NAME = 'busbib-v261';
 const PHOTO_CACHE_NAME = 'busbib-photos-v4';
 const NAVIGATION_TIMEOUT_MS = 4000;
 const PHOTO_CACHE_MAX_ENTRIES = 16;
@@ -8,15 +8,22 @@ const APP_SHELL_CACHE_KEY = '/index.html';
 const CORE_ASSETS = [
   '/',
   APP_SHELL_CACHE_KEY,
-  '/app.js?v=20261129-3',
+  '/app.js?v=20261130-1',
   '/manifest.json',
   '/manifest-windows.json',
-  '/style.css?v=20261129-3',
-  '/redesign.css?v=20261129-3',
-  '/busbib-huisstijl.css?v=20261129-3',
+  '/style.css?v=20261130-1',
+  '/redesign.css?v=20261130-1',
+  '/busbib-huisstijl.css?v=20261130-1',
   '/media/brand/busbib-beeldmerk.webp',
   '/media/brand/busbib-beeldmerk.png',
-  '/translations.js?v=20261129-3',
+  '/media/brand/busbib-beeldmerk.svg',
+  '/media/brand/busbib-logo-horizontaal-donkere-tekst.svg',
+  '/media/brand/busbib-logo-horizontaal-witte-tekst.svg',
+  '/media/brand/icons/favicon.svg',
+  '/media/brand/icons/favicon-32x32.png',
+  '/media/brand/icons/apple-touch-icon.png',
+  '/media/brand/icons/android-chrome-192x192.png',
+  '/translations.js?v=20261130-1',
   '/site-config.js?v=20261117-40',
   '/media/icons/navicon.png',
   '/media/icons/navicon_green.png',
