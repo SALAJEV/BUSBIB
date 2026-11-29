@@ -666,7 +666,7 @@ body:has(.container > .primary-nav) .more-extra-functions {
 .title-home-btn {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 0;
   max-width: 100%;
   padding: 0;
   border: 0;
@@ -683,8 +683,8 @@ body:has(.container > .primary-nav) .more-extra-functions {
 .title-home-logo {
   display: block;
   flex: 0 0 auto;
-  width: clamp(38px, 5vw, 52px);
-  height: clamp(38px, 5vw, 52px);
+  width: clamp(96px, 15vw, 148px);
+  height: auto;
   object-fit: contain;
 }
 
@@ -4563,8 +4563,8 @@ body.site-disabled {
   }
 
   .title-home-logo {
-    width: 42px;
-    height: 42px;
+    width: clamp(96px, 26vw, 124px);
+    height: auto;
   }
 
   .header-copy p {

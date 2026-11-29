@@ -399,12 +399,12 @@ body.map-fullscreen-open {
 }
 
 .title-home-btn {
-  gap: 12px;
+  gap: 0;
 }
 
 .title-home-logo {
-  width: 42px;
-  height: 42px;
+  width: clamp(96px, 15vw, 148px);
+  height: auto;
 }
 
 .header-copy p {
@@ -1358,8 +1358,8 @@ footer {
   }
 
   .title-home-logo {
-    width: 36px;
-    height: 36px;
+    width: clamp(96px, 26vw, 124px);
+    height: auto;
   }
 
   .search-shell {
