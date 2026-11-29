@@ -1,0 +1,113 @@
+# BUSBIB – wijzigingen huisstijl en functies (29-11-2026)
+
+## 1. Sobere huisstijl
+- `busbib-huisstijl.css` (nieuw): rustige kleuren (paars accent, nachtzwart), Inter, vlakke kaarten,
+  overal dezelfde velden, keuzelijsten, schakelaars en knoppen. Thema **Standaard** = huisstijl;
+  andere kleurthema's blijven werken.
+- Opstartscherm toont het 3D-beeldmerk (`media/brand/`).
+
+## 2. Instellingen (volledig herschreven)
+- Overzichtelijke lijst per groep: Weergave, Realtime, Widgets, Toegankelijkheid, Taal, Over en gegevens.
+- Elke instelling heeft een korte uitleg (7 talen).
+- Nieuw: knop **Reset website** rechtstreeks in de instellingen (`#settingsResetBtn`).
+- Fotokeuze voor de widget verschijnt alleen als de fotowidget aan staat.
+- Alle bestaande ID's zijn behouden, de app-logica werkt ongewijzigd.
+
+## 3. Foto insturen (nieuw formulier)
+- Vanaf een voertuigpagina: voertuignummer staat **vast** (niet aanpasbaar) met de knop
+  "Foto van een ander voertuig insturen?" → algemeen formulier. Daarna kan je terug naar het voertuig.
+- Algemeen formulier ook via **Menu › Extra functies › Foto insturen** en de **footer**.
+- Foto kiezen of slepen, voorbeeld met bestandsnaam en grootte, controle op type en 8 MB.
+- Duidelijke foutmeldingen per veld, laadindicator, bevestiging met "Nog een foto insturen".
+- Naam van de fotograaf wordt onthouden op het toestel.
+- Server (`functions/photo-upload.js`) is **niet** aangepast: zelfde velden en controles.
+
+## 4. Fotowidget "Voertuigen in beeld"
+- Drie vaste plekken: foto's als kaarten, lege plekken als "Voertuig toevoegen".
+- Knop **Aanpassen** opent de instellingen op de juiste plek.
+- In de instellingen per plek: voorbeeld, voertuig, foto en **Verwijderen** (plekken schuiven op).
+- Widget vol vanaf een voertuigfoto → vraag om in de instellingen een plek vrij te maken.
+
+## 5. Gebruiksvoorwaarden
+- Volledig herschreven in 8 genummerde onderdelen: over BUSBIB, juistheid, toegelaten gebruik,
+  foto's insturen, privacy, externe diensten, aansprakelijkheid, wijzigingen en contact.
+- Contact: flandribus@gmail.com. Datum "laatst bijgewerkt" in `TERMS_LAST_UPDATED` (app.js).
+- Vertaald in NL, EN, FR, DE (PL, ES, RU tonen de Engelse tekst).
+
+## 6. Realtime kaart
+- Nieuwe voertuigkaart: soort + model, lijn en richting, halte, eigenaar, laatste update ("14 s geleden").
+- Acties: **Voertuigfiche**, **Volgen** (kaart blijft op het voertuig gericht, ook na verversen),
+  **Favoriet** (ster) en **Delen** (deelmenu of link kopiëren).
+- Werkbalk: filter **Alles / Bussen / Trams** met aantallen, modelfilter, **zoeken op de kaart**.
+- Balk "Je volgt voertuig …" met knop Stoppen; stopt automatisch als het voertuig verdwijnt.
+
+## Overige bestanden
+- `index.html`, `app.js`, `translations.js`, `style.css`/`redesign.css` (lettertype Inter),
+  `sw.js` en manifests: versies → `20261129-3`.
+- Tests: `tests/service-worker.test.mjs` (versie) en `tests/pwa-zoom.test.mjs` (stubs voor de
+  nieuwe kaartfuncties). Alle tests slagen.
+
+## Update 30-11-2026
+
+- **Links**: voertuiglinks gebruiken nu `?vehicle=` (bv. `https://busbib.be/?vehicle=4689`). Oude links met `?bus=` blijven werken en worden automatisch omgezet.
+- **Logo's en iconen**: alles lokaal in `media/brand/` (geen R2-links meer). Favicon (SVG/PNG/ICO), volledige iOS-icoon (`apple-touch-icon`), transparante iconen voor Windows (`manifest-windows.json`), Android "any" + "maskable", deelafbeelding 1200×630.
+- **PWA-snelkoppelingen**: zes nieuwe iconen in huisstijl (zoeken, kaart, lijn, halte, foto insturen, menu). `?action=search` focust de zoekbalk, `?action=upload` opent het fotoformulier.
+- **Welkomstscherm**: ± 1 seconde met geanimeerd beeldmerk, glans, "Welkom bij BUSBIB", slogan en laadbalk. Bij "minder beweging" korter en zonder animatie.
+- **Homepagina**: nieuwe kop met slogan "Elk voertuig. Elk verhaal.", snelle voorbeelden (4452, 689030), knop naar de live kaart en een grafisch paneel met bewegende lijnen, zwevend logo en live tellers (voertuigen, bussen, trams).
+- **Kleurthema's**: alle thema's hebben neutrale achtergronden (geen groene waas meer); enkel de accentkleur verschilt. Donkere modus is bijna zwart met weinig paars; grote knoppen zijn daar neutraal.
+- **GTA VI-thema**: Vice City-kleuren (zonsondergang, neonroze, paars, cyaan) en overal het Vice Neon-logo: kop, welkomstscherm, favicon en iOS-icoon.
+- **Instellingen**: elke groep en elke instelling heeft een icoon. Menu-acties ook.
+- **Voertuigfoto's**: nieuwe weergave over de volle breedte (vaste 3:2-lijst met wazige achtergrond), miniaturen, vegen op gsm, pijltjestoetsen, gegevens als nette rij.
+- **Animaties**: één ritme voor de hele site (knoppen 140 ms, vensters 220 ms, blokken 480 ms).
+- **Vertalingen**: alle nieuwe teksten in NL, FR, EN, DE, PL, ES en RU.
+- **Sneller**: logo vooraf geladen, externe donatie-afbeelding vervangen door eigen knop, ongebruikte GIF's verwijderd, service worker bewaart de merkbestanden.
+- **Credits**: "© BUSBIB · Anzor Salajev" in plaats van Busspotter 95.
+
+## Update 30-11-2026 (2)
+
+- Kop op de homepagina compacter (lagere hoogte, kleinere slogan en zoekbalk).
+- Maar één logo meer: het grote zwevende logo in het grafische paneel is weg.
+- Grafisch paneel verdwijnt volledig op schermen smaller dan 760 px (gsm).
+- Bij het openen van de site staat de cursor meteen in het zoekveld (niet bij een voertuiglink, een andere pagina of een open venster).
+
+## Update 30-11-2026 (3)
+
+- Standaardthema sober grijs: grafiet als accentkleur (licht) en lichtgrijs (donker); zoekknop, iconen, grafisch paneel en welkomstscherm zonder paars. Het logo blijft de enige kleurrijke toets. Andere kleurthema's (blauw, groen, GTA VI …) zijn ongewijzigd.
+- Logo bovenaan groter (pc ± 150–168 px, gsm 132 px breed).
+
+## Update 30-11-2026 (4)
+
+- "Probeer"-knoppen (4452, 689030, Live kaart) onder de zoekbalk verwijderd.
+- Nieuwe favicon: vereenvoudigde, scherpe versie (witte B op het merkverloop), ook leesbaar op 16 px. GTA VI krijgt dezelfde favicon in Vice City-kleuren. Bestanden: favicon.svg, favicon.ico (16/32/48), favicon-16x16.png, favicon-32x32.png.
+
+## Update 30-11-2026 (5)
+
+- Favicon = het huisstijl-beeldmerk zonder achtergrond (GTA VI: Vice Neon-beeldmerk zonder achtergrond). Het iOS-icoon houdt wel zijn volledige achtergrond.
+- Welkomstvenster bij het eerste bezoek volledig herschreven en opnieuw ontworpen, nu in twee schermen:
+  1. Welkom: merkpaneel met logo en slogan, korte uitleg, drie functies (zoeken, live kaart, foto's en geschiedenis) en taalkeuze met knoppen. Knoppen: "Meteen starten" of "Instellen".
+  2. Maak BUSBIB van jou: thema (automatisch/licht/donker), kleurthema met kleurbolletjes, tekengrootte en drie schakelaars (live kaart, minder beweging, hoog contrast). Alles wordt meteen live getoond.
+- Op gsm schuift het venster van onderen op, met een smalle merkband bovenaan.
+- Update-interval en tijdnotatie zitten niet meer in het welkomstvenster (standaardwaarden; aan te passen in het menu).
+
+## Update 30-11-2026 (6) – opgeruimde structuur en afwerking
+
+- **Structuur:** `css/busbib.css` (was style.css + redesign.css + busbib-huisstijl.css, ongebruikte regels verwijderd), `js/` (app, vertalingen, config, opstart), `docs/`, `tools/` (was python/). Ongebruikte afbeeldingen en iconen verwijderd. Zie `docs/STRUCTUUR.md`.
+- **Standaardthema:** rustig leiblauw. **Logo-kleuren volgen nu elk kleurthema** (ook de favicon); PWA-iconen blijven vast.
+- **Homepagina:** compacte, afgewerkte kop; nieuw blok "Meer ontdekken" (lijn, halte, foto insturen); kaart met live-bolletje.
+- **Gsm:** vaste navigatiebalk onderaan (Home, Lijn, Halte, Menu); geen dubbele menu- en sluitknoppen meer.
+- **Voettekst opnieuw:** logo, slogan, sociale media, links (Ontdekken / Meedoen), © Busspotter 95, knop "Steun BUSBIB". "Contact opnemen" verwijderd.
+- **Scrollen:** geen globale touch- en scrollwiel-luisteraars meer (zorgden voor haperend/vastlopend scrollen); achtergrond scrolt niet meer mee achter vensters.
+- **Touch en muis:** hover-effecten enkel met muis, grotere tikzones op touchscreens.
+- **Vertalingen:** ontbrekende en nog Nederlandse teksten vertaald in alle 7 talen, Engels eenvormig (Amerikaans), "…" overal correct.
+- **Opslag:** service worker bewaart enkel app-bestanden en max. 10 foto's (≤ 1 MB); datasets niet meer in de cache; oude cachebestanden worden opgeruimd; realtime-momentopname begrensd.
+- **PWA-snelkoppelingen:** nog vier (Voertuig zoeken, Live kaart, Lijn zoeken, Halte zoeken) met nieuwe iconen in Windows 11-stijl: blauw, zonder achtergrond, goed leesbaar in lichte én donkere modus. "Foto insturen" en "Menu en instellingen" verwijderd.
+- **Voertuigfoto:** op pc staat de foto links en rechts een paneel met "Over deze foto" (fotograaf, datum, plaats) en acties (volledig scherm, delen, op startpagina, downloaden als het mag), met "Foto insturen" onderaan. Op gsm: foto, miniaturen, info als blokjes, vier actieknoppen in een raster en een brede knop "Foto insturen". Geen knoppen meer óp de foto.
+- **Lijn zoeken en Halte zoeken herschreven:** kop met icoon, zoekveld met vergrootglas en vaste knop, secties met icoon, nette lege toestand met uitleg ("Tik op de ster…"), "Haltes in de buurt" als kaart met locatie-icoon.
+- **Live kaart op volledig scherm:** meer ruimte rond de kaart, compacte kop, filters in één balk direct boven de kaart, afgeronde kaart.
+- Deellinks gebruiken nu https://busbib.be/?vehicle=…
+- **Aparte pagina's:** Homepagina (/), Lijn zoeken (/line), Halte zoeken (/stop), Menu (/menu), Instellingen (/settings, nieuw) en voertuig (/?vehicle=…). Elke pagina heeft een eigen tabbladnaam, bv. "Lijn zoeken – BUSBIB" of "Voertuig 4452 · VDL-Jonckheere Transit 2000 G – BUSBIB".
+- **Zelfde stijl overal:** Menu, Instellingen, Lijn, Halte en vensters (zoals Site-info) hebben dezelfde kop met icoon, dezelfde lijsten en knoppen.
+- **Site-info herschreven:** gegroepeerde rijen met iconen (versie, voertuigen, realtime, GitHub, steun), geen externe afbeelding meer.
+- **Alle toestellen:** geen inzoomen op iPhone bij invullen, dunne schuifbalken, duidelijke toetsenbordfocus, aangepaste tablet- en liggende gsm-weergave, sneller tekenen van onderdelen buiten beeld, één rustig animatieritme.
+- Alle links naar voertuigen en het Python-script verwijzen nu naar https://busbib.be (geen busbibliotheek95.pages.dev meer).
+- **Kop overal even groot:** op elke pagina (home, lijn, halte, menu, instellingen, voertuig) dezelfde kop, zodat niets verspringt. Onder 980 px (tablet/gsm) zonder grafisch paneel, compact en rustig. Zoekpagina's netjes uitgelijnd.

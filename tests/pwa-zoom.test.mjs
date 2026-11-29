@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 
 test("phone app zoom is locked while browser, tablet and map zoom remain available", async () => {
-  const source = await readFile(new URL("../app.js", import.meta.url), "utf8");
+  const source = await readFile(new URL("../js/app.js", import.meta.url), "utf8");
   const start = source.indexOf("function shouldLockPhoneAppZoom()");
   const end = source.indexOf("function supportsEnhancedDialogs()", start);
   assert.ok(start >= 0 && end > start);
@@ -61,7 +61,7 @@ test("phone app zoom is locked while browser, tablet and map zoom remain availab
 });
 
 test("vehicle card moves into fullscreen and returns to the page when fullscreen closes", async () => {
-  const source = await readFile(new URL("../app.js", import.meta.url), "utf8");
+  const source = await readFile(new URL("../js/app.js", import.meta.url), "utf8");
   const start = source.indexOf("function positionHomeGtfsVehicleCard()");
   const end = source.indexOf("function buildVehicleMapPopup(", start);
   assert.ok(start >= 0 && end > start);
@@ -114,7 +114,7 @@ test("vehicle card moves into fullscreen and returns to the page when fullscreen
 });
 
 test("map fullscreen locks page scrolling and restores it on exit", async () => {
-  const source = await readFile(new URL("../app.js", import.meta.url), "utf8");
+  const source = await readFile(new URL("../js/app.js", import.meta.url), "utf8");
   const start = source.indexOf("function syncMapFullscreenPage()");
   const end = source.indexOf("function closeMapFullscreen(", start);
   assert.ok(start >= 0 && end > start);
@@ -147,7 +147,7 @@ test("map fullscreen locks page scrolling and restores it on exit", async () => 
 });
 
 test("home map keeps its position on refresh and filter, but recenters when returning", async () => {
-  const source = await readFile(new URL("../app.js", import.meta.url), "utf8");
+  const source = await readFile(new URL("../js/app.js", import.meta.url), "utf8");
   const timers = [];
   const calls = [];
   const map = {

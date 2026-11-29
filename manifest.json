@@ -32,13 +32,13 @@
       "url": "/?action=search&source=shortcut",
       "icons": [
         {
-          "src": "/media/icons/shortcut-zoeken.png",
+          "src": "/media/icons/shortcuts/zoeken.png",
           "sizes": "192x192",
           "type": "image/png",
           "purpose": "any"
         },
         {
-          "src": "/media/icons/shortcut-zoeken-96.png",
+          "src": "/media/icons/shortcuts/zoeken-96.png",
           "sizes": "96x96",
           "type": "image/png",
           "purpose": "any"
@@ -52,13 +52,13 @@
       "url": "/?source=shortcut",
       "icons": [
         {
-          "src": "/media/icons/shortcut-home.png",
+          "src": "/media/icons/shortcuts/home.png",
           "sizes": "192x192",
           "type": "image/png",
           "purpose": "any"
         },
         {
-          "src": "/media/icons/shortcut-home-96.png",
+          "src": "/media/icons/shortcuts/home-96.png",
           "sizes": "96x96",
           "type": "image/png",
           "purpose": "any"
@@ -72,13 +72,13 @@
       "url": "/line?source=shortcut",
       "icons": [
         {
-          "src": "/media/icons/shortcut-lijn.png",
+          "src": "/media/icons/shortcuts/lijn.png",
           "sizes": "192x192",
           "type": "image/png",
           "purpose": "any"
         },
         {
-          "src": "/media/icons/shortcut-lijn-96.png",
+          "src": "/media/icons/shortcuts/lijn-96.png",
           "sizes": "96x96",
           "type": "image/png",
           "purpose": "any"
@@ -92,53 +92,13 @@
       "url": "/stop?source=shortcut",
       "icons": [
         {
-          "src": "/media/icons/shortcut-halte.png",
+          "src": "/media/icons/shortcuts/halte.png",
           "sizes": "192x192",
           "type": "image/png",
           "purpose": "any"
         },
         {
-          "src": "/media/icons/shortcut-halte-96.png",
-          "sizes": "96x96",
-          "type": "image/png",
-          "purpose": "any"
-        }
-      ]
-    },
-    {
-      "name": "Foto insturen",
-      "short_name": "Foto",
-      "description": "Stuur een foto van een voertuig in",
-      "url": "/?action=upload&source=shortcut",
-      "icons": [
-        {
-          "src": "/media/icons/shortcut-foto.png",
-          "sizes": "192x192",
-          "type": "image/png",
-          "purpose": "any"
-        },
-        {
-          "src": "/media/icons/shortcut-foto-96.png",
-          "sizes": "96x96",
-          "type": "image/png",
-          "purpose": "any"
-        }
-      ]
-    },
-    {
-      "name": "Menu en instellingen",
-      "short_name": "Menu",
-      "description": "Instellingen, favorieten en meer",
-      "url": "/menu?source=shortcut",
-      "icons": [
-        {
-          "src": "/media/icons/shortcut-menu.png",
-          "sizes": "192x192",
-          "type": "image/png",
-          "purpose": "any"
-        },
-        {
-          "src": "/media/icons/shortcut-menu-96.png",
+          "src": "/media/icons/shortcuts/halte-96.png",
           "sizes": "96x96",
           "type": "image/png",
           "purpose": "any"

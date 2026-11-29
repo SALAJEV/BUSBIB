@@ -1,30 +1,24 @@
-const CACHE_NAME = 'busbib-v261';
+const CACHE_NAME = 'busbib-v273';
 const PHOTO_CACHE_NAME = 'busbib-photos-v4';
 const NAVIGATION_TIMEOUT_MS = 4000;
-const PHOTO_CACHE_MAX_ENTRIES = 16;
-const PHOTO_CACHE_MAX_BYTES = 2 * 1024 * 1024;
+const PHOTO_CACHE_MAX_ENTRIES = 10; // max ± 10 MB aan foto's op het toestel
+const PHOTO_CACHE_MAX_BYTES = 1024 * 1024;
 let photoCacheWrite = Promise.resolve();
 const APP_SHELL_CACHE_KEY = '/index.html';
 const CORE_ASSETS = [
   '/',
   APP_SHELL_CACHE_KEY,
-  '/app.js?v=20261130-1',
+  '/css/busbib.css?v=20261130-12',
+  '/js/config.js?v=20261130-12',
+  '/js/boot.js?v=20261130-12',
+  '/js/translations.js?v=20261130-12',
+  '/js/app.js?v=20261130-12',
   '/manifest.json',
   '/manifest-windows.json',
-  '/style.css?v=20261130-1',
-  '/redesign.css?v=20261130-1',
-  '/busbib-huisstijl.css?v=20261130-1',
-  '/media/brand/busbib-beeldmerk.webp',
-  '/media/brand/busbib-beeldmerk.png',
   '/media/brand/busbib-beeldmerk.svg',
-  '/media/brand/busbib-logo-horizontaal-donkere-tekst.svg',
-  '/media/brand/busbib-logo-horizontaal-witte-tekst.svg',
-  '/media/brand/icons/favicon.svg',
-  '/media/brand/icons/favicon-32x32.png',
+  '/media/brand/icons/favicon.svg?v=3',
   '/media/brand/icons/apple-touch-icon.png',
   '/media/brand/icons/android-chrome-192x192.png',
-  '/translations.js?v=20261130-1',
-  '/site-config.js?v=20261117-40',
   '/media/icons/navicon.png',
   '/media/icons/navicon_green.png',
   '/media/icons/hansea.png',
@@ -46,6 +40,16 @@ async function putInCache(requestOrUrl, response) {
   if (!isHttpCacheRequest(requestOrUrl)) return;
   const cache = await caches.open(CACHE_NAME);
   await cache.put(requestOrUrl, response);
+}
+
+function isExternalLibraryRequest(href) {
+  try {
+    const url = new URL(href);
+    return (url.hostname === 'unpkg.com' && url.pathname.startsWith('/leaflet/')) ||
+      url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
+  } catch (_) {
+    return false;
+  }
 }
 
 function cacheInBackground(event, requestOrUrl, response) {
@@ -97,6 +101,13 @@ self.addEventListener('activate', event => {
           }
         })
       );
+    }).then(async () => {
+      // Oude losse bestanden uit vroegere versies opruimen: enkel de app-bestanden blijven.
+      const cache = await caches.open(CACHE_NAME);
+      const keep = new Set(CORE_ASSETS.map(asset => new URL(asset, self.location.origin).href));
+      keep.add(new URL(APP_SHELL_CACHE_KEY, self.location.origin).href);
+      const requests = await cache.keys();
+      await Promise.all(requests.filter(request => !keep.has(request.url) && !isExternalLibraryRequest(request.url)).map(request => cache.delete(request)));
     }).then(() => self.registration.navigationPreload?.enable().catch(() => {}))
       .then(() => self.clients.claim())
   );
@@ -202,15 +213,6 @@ self.addEventListener('fetch', event => {
     !url.pathname.includes('/api') &&
     !url.pathname.startsWith('/media/');
 
-  const matchLocalAsset = () =>
-    caches.match(request).then(cached => {
-      if (cached) return cached;
-      const hasExplicitVersion = url.searchParams.has('v');
-      if (isSameOriginStaticAsset && !hasExplicitVersion) {
-        return caches.match(request, { ignoreSearch: true });
-      }
-      return undefined;
-    });
 
   // External calls: network first, fallback to cache
   if (url.hostname !== self.location.hostname) {
@@ -234,22 +236,19 @@ self.addEventListener('fetch', event => {
           return caches.match(request).then(cached => cached || offlineTextResponse);
         })
     );
-  } else { // Static assets: stale-while-revalidate
+  } else {
+    // Eigen bestanden: enkel de vaste app-bestanden (CORE_ASSETS) staan in de
+    // cache. Gegevens (dataset, API) en andere bestanden gaan via het netwerk en
+    // de gewone browsercache, zodat de site geen megabytes op het toestel achterlaat.
+    const assetKey = `${url.pathname}${url.search}`;
+    if (!isSameOriginStaticAsset || !CORE_ASSETS.includes(assetKey)) {
+      return;
+    }
     event.respondWith(
-      matchLocalAsset().then(cached => {
-        if (cached && url.searchParams.has('v') && CORE_ASSETS.includes(`${url.pathname}${url.search}`)) return cached;
-        const networkFetch = fetch(request)
-          .then(response => {
-            if (response && response.status === 200) {
-              const clone = response.clone();
-              cacheInBackground(event, request, clone);
-            }
-            return response;
-          })
-          .catch(() => cached || offlineTextResponse);
-
-        return cached || networkFetch;
-      })
+      caches.match(request).then(cached => cached || fetch(request).then(response => {
+        if (response && response.status === 200) cacheInBackground(event, request, response.clone());
+        return response;
+      }).catch(() => offlineTextResponse))
     );
   }
 });

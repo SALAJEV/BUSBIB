@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 
 test("line search matches line codes, route IDs, numbers and destinations", async () => {
-  const source = await readFile(new URL("../app.js", import.meta.url), "utf8");
+  const source = await readFile(new URL("../js/app.js", import.meta.url), "utf8");
   const start = source.indexOf("function getLineSearchTerms(");
   const end = source.indexOf("function getLineSearchBadgeMarkup(", start);
   assert.ok(start >= 0 && end > start);

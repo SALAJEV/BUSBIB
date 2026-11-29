@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 
-spec = importlib.util.spec_from_file_location("busbib_python", Path(__file__).resolve().parents[1] / "python" / "script.py")
+spec = importlib.util.spec_from_file_location("busbib_python", Path(__file__).resolve().parents[1] / "tools" / "script.py")
 app = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(app)
 
