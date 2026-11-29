@@ -755,7 +755,7 @@ let appDialogResolve = null;
 const usesOverlayCompatibilityMode = () =>
   isAndroidWebView ||
   isAndroidTvPlatform;
-// Updated from the current contents of media/bus on 2026-11-17.
+// Updated from the current contents of media/photos on 2026-11-29.
 const PHOTO_LIBRARY_INDEX = {
     "089024": [
         "@busspotter_04/089024.jpeg"
@@ -769,42 +769,6 @@ const PHOTO_LIBRARY_INDEX = {
     ],
     "635062": [
         "@busspotter_04/635062.jpeg"
-    ],
-    "2252": [
-        "@delijn821/2252 + 669027.jpeg"
-    ],
-    "669027": [
-        "@delijn821/2252 + 669027.jpeg"
-    ],
-    "2552": [
-        "@delijn821/2552 (2).jpeg",
-        "@delijn821/2552 (3).jpeg",
-        "@delijn821/2552.jpeg"
-    ],
-    "550528": [
-        "@delijn821/550528.jpeg"
-    ],
-    "676051": [
-        "@delijn821/676051 (2).jpeg",
-        "@delijn821/676051 (3).jpeg",
-        "@delijn821/676051 (4).jpeg",
-        "@delijn821/676051 (5).jpeg",
-        "@delijn821/676051 (6).jpeg",
-        "@delijn821/676051 (7).jpeg",
-        "@delijn821/676051.jpeg"
-    ],
-    "678080": [
-        "@delijn821/678080 (2).jpeg",
-        "@delijn821/678080.jpeg"
-    ],
-    "678090": [
-        "@delijn821/678090.jpeg"
-    ],
-    "680040": [
-        "@delijn821/680040 (2).jpeg",
-        "@delijn821/680040 (3).jpeg",
-        "@delijn821/680040 (4).jpeg",
-        "@delijn821/680040.jpeg"
     ],
     "2159": [
         "@delijn_busspotter/2159.jpeg"
@@ -1614,6 +1578,42 @@ const PHOTO_LIBRARY_INDEX = {
     ],
     "7340": [
         "@delijn_spotter_mori/7340.jpeg"
+    ],
+    "2252": [
+        "@delijn821/2252 + 669027.jpeg"
+    ],
+    "669027": [
+        "@delijn821/2252 + 669027.jpeg"
+    ],
+    "2552": [
+        "@delijn821/2552 (2).jpeg",
+        "@delijn821/2552 (3).jpeg",
+        "@delijn821/2552.jpeg"
+    ],
+    "550528": [
+        "@delijn821/550528.jpeg"
+    ],
+    "676051": [
+        "@delijn821/676051 (2).jpeg",
+        "@delijn821/676051 (3).jpeg",
+        "@delijn821/676051 (4).jpeg",
+        "@delijn821/676051 (5).jpeg",
+        "@delijn821/676051 (6).jpeg",
+        "@delijn821/676051 (7).jpeg",
+        "@delijn821/676051.jpeg"
+    ],
+    "678080": [
+        "@delijn821/678080 (2).jpeg",
+        "@delijn821/678080.jpeg"
+    ],
+    "678090": [
+        "@delijn821/678090.jpeg"
+    ],
+    "680040": [
+        "@delijn821/680040 (2).jpeg",
+        "@delijn821/680040 (3).jpeg",
+        "@delijn821/680040 (4).jpeg",
+        "@delijn821/680040.jpeg"
     ],
     "331184": [
         "@delijnspotter2024/331184 (2).jpeg",
@@ -5794,7 +5794,7 @@ function buildAppAssetPath(relativePath) {
 function buildVehiclePhotoFolderPath(folderName, fileName) {
   const safeFolderName = encodeURIComponent((folderName || "").toString().trim());
   const safeFileName = encodeURIComponent((fileName || "").toString().trim());
-  const assetPath = buildAppAssetPath(`media/bus/${safeFolderName}/${safeFileName}`);
+  const assetPath = buildAppAssetPath(`media/photos/${safeFolderName}/${safeFileName}`);
   const assetVersion = (window.BB_ASSET_VERSION || "").toString().trim();
   return assetPath && assetVersion
     ? `${assetPath}?v=${encodeURIComponent(assetVersion)}`

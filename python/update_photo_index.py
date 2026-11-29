@@ -6,9 +6,9 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PHOTO_ROOT = ROOT / "media" / "bus"
+PHOTO_ROOT = ROOT / "media" / "photos"
 APP_FILE = ROOT / "app.js"
-START_MARKER = "// Updated from the current contents of media/bus on "
+START_MARKER = "// Updated from the current contents of media/photos on "
 INDEX_START = "const PHOTO_LIBRARY_INDEX = {"
 
 

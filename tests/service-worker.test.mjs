@@ -62,7 +62,7 @@ async function createWorker() {
 test("photo cache is bounded and versions are independent cache entries", async () => {
   const worker = await createWorker();
   await Promise.all(Array.from({ length: 20 }, (_, i) =>
-    worker.request(`https://busbib.test/media/bus/photo${i}.jpeg?v=1`)
+    worker.request(`https://busbib.test/media/photos/photo${i}.jpeg?v=1`)
   ));
   const cache = await worker.caches.open("busbib-photos-v4");
   const keys = await cache.keys();
@@ -88,7 +88,7 @@ test("versioned shell assets are served without a network request", async () => 
 test("external tiles and range requests bypass service-worker caching", async () => {
   const worker = await createWorker();
   assert.equal(await worker.request("https://tile.memomaps.de/tilegen/1/1/1.png"), undefined);
-  assert.equal(await worker.request("https://busbib.test/media/bus/a.jpeg", { headers: { range: "bytes=0-9" } }), undefined);
+  assert.equal(await worker.request("https://busbib.test/media/photos/a.jpeg", { headers: { range: "bytes=0-9" } }), undefined);
   assert.deepEqual(await worker.caches.keys(), []);
 });
 

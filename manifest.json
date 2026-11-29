@@ -16,14 +16,14 @@
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "media/logo/busbib-apple-touch-icon.png",
-      "sizes": "1024x1024",
+      "src": "https://pub-f525ef58a2e64b39afb594bd2815018e.r2.dev/transparant/Favicon/favicon-transparant-192.png",
+      "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "media/logo/busbib-apple-touch-icon.png",
-      "sizes": "1024x1024",
+      "src": "https://pub-f525ef58a2e64b39afb594bd2815018e.r2.dev/favicon/maskable-512x512.png",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     }

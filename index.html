@@ -13,10 +13,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="BUSBIB">
-<link rel="icon" type="image/svg+xml" href="media/logo/busbib-website-logo.svg">
-<link rel="icon" type="image/x-icon" href="media/logo/busbib-website-favicon.ico">
-<link rel="shortcut icon" href="media/logo/busbib-website-favicon.ico">
-<link rel="apple-touch-icon" href="media/logo/busbib-apple-touch-icon.png">
+<link rel="preconnect" href="https://pub-f525ef58a2e64b39afb594bd2815018e.r2.dev" crossorigin>
+<link rel="icon" type="image/svg+xml" href="https://pub-f525ef58a2e64b39afb594bd2815018e.r2.dev/transparant/Favicon/favicon-transparant.svg">
+<link rel="icon" type="image/x-icon" href="https://pub-f525ef58a2e64b39afb594bd2815018e.r2.dev/transparant/Favicon/favicon-transparant.ico">
+<link rel="shortcut icon" href="https://pub-f525ef58a2e64b39afb594bd2815018e.r2.dev/transparant/Favicon/favicon-transparant.ico">
+<link rel="apple-touch-icon" href="https://pub-f525ef58a2e64b39afb594bd2815018e.r2.dev/favicon/apple-touch-icon.png">
+<meta property="og:image" content="https://pub-f525ef58a2e64b39afb594bd2815018e.r2.dev/png/busbib-social-1200x630.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pub-f525ef58a2e64b39afb594bd2815018e.r2.dev/png/busbib-social-1200x630.png">
 <link rel="manifest" id="appManifest" href="manifest.json">
 <script>if (/Windows/i.test(navigator.userAgent) && !/Windows Phone/i.test(navigator.userAgent)) document.getElementById("appManifest").href = "manifest-windows.json";</script>
 <!-- Preload critical resources -->
@@ -40,7 +44,8 @@
 <div class="app-shell">
 <div id="splash" aria-hidden="true">
   <picture class="logo">
-    <img src="media/logo/logo.png" alt="" fetchpriority="high" decoding="async">
+    <source media="(prefers-color-scheme: dark)" srcset="https://pub-f525ef58a2e64b39afb594bd2815018e.r2.dev/transparant/SVG/busbib-logo-horizontaal-witte-tekst.svg">
+    <img src="https://pub-f525ef58a2e64b39afb594bd2815018e.r2.dev/transparant/SVG/busbib-logo-horizontaal-donkere-tekst.svg" alt="" fetchpriority="high" decoding="async">
   </picture>
   <h1 id="splashTitle" class="splash-title">BUSBIB</h1>
   <p id="splashWelcome" class="splash-welcome">Welkom</p>
@@ -58,7 +63,10 @@
     <div class="header-intro">
       <h1 class="title-home-heading">
         <button id="appTitleBtn" class="title-home-btn" type="button">
-          <img class="title-home-logo" src="media/logo/logo.png" alt="" aria-hidden="true">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="https://pub-f525ef58a2e64b39afb594bd2815018e.r2.dev/transparant/SVG/busbib-logo-horizontaal-witte-tekst.svg">
+            <img class="title-home-logo" src="https://pub-f525ef58a2e64b39afb594bd2815018e.r2.dev/transparant/SVG/busbib-logo-horizontaal-donkere-tekst.svg" alt="" aria-hidden="true">
+          </picture>
           <span id="appTitle">BUSBIB</span>
         </button>
       </h1>

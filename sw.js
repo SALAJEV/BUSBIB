@@ -15,13 +15,9 @@ const CORE_ASSETS = [
   '/redesign.css?v=20261119-44',
   '/translations.js?v=20261119-44',
   '/site-config.js?v=20261117-40',
-  '/media/logo/logo.png',
-  '/media/logo/busbib-apple-touch-icon.png',
-  '/media/logo/busbib-website-logo.svg',
   '/media/icons/navicon.png',
   '/media/icons/navicon_green.png',
   '/media/icons/hansea.png',
-  '/media/logo/busbib-website-favicon.ico'
 ];
 
 function isHttpCacheRequest(requestOrUrl) {
@@ -125,7 +121,7 @@ self.addEventListener('fetch', event => {
 
   const isVehiclePhotoRequest =
     url.origin === self.location.origin &&
-    url.pathname.startsWith('/media/bus/');
+    url.pathname.startsWith('/media/photos/');
 
   if (isVehiclePhotoRequest) {
     if (request.headers.has('range')) return;

@@ -16,7 +16,7 @@
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "media/logo/logo.png",
+      "src": "https://pub-f525ef58a2e64b39afb594bd2815018e.r2.dev/transparant/Favicon/favicon-transparant-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
