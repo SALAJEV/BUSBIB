@@ -7219,14 +7219,15 @@ footer {
 }
 
 :root:root:root[data-color-theme="purple"] {
-  --accent: #9333ea;
-  --brand-1: #7e22ce;
-  --brand-2: #a855f7;
-  --brand-3: #e879f9;
+  /* Paars = de originele BUSBIB-merkkleuren (huisstijl) */
+  --accent: #7c3aed;
+  --brand-1: #7c3aed;
+  --brand-2: #8b5cf6;
+  --brand-3: #60a5fa;
 }
 
 :root:root:root[data-color-theme="purple"][data-resolved-theme="dark"] {
-  --accent: #c084fc;
+  --accent: #a78bfa;
 }
 
 :root:root:root[data-color-theme="gta6"] {

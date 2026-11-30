@@ -16,8 +16,8 @@
   ],
   "display": "standalone",
   "orientation": "any",
-  "theme_color": "#0b0820",
-  "background_color": "#0b0820",
+  "theme_color": "#0c0e13",
+  "background_color": "#0c0e13",
   "prefer_related_applications": false,
   "categories": [
     "transportation",

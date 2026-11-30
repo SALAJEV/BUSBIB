@@ -123,3 +123,4 @@
 - 20261130-21: voertuig- en realtimegegevens als lijst onder elkaar (geen blokjes), links onderaan de realtimekaart, kaart opgeschoond (vaste hoogte, nette knoppen, kleinere bronvermelding).
 - 20261130-22: restcode van menutegels Lijn/Halte zoeken verwijderd.
 - 20261130-23: lijntraject met alle haltes op lijnkaart + haltelijst per richting; 'In de buurt' op realtime kaart (voertuigen binnen 1,5 km); meldknop 'Gegevens kloppen niet?' op voertuigfiche. Alle 7 talen.
+- 20261130-24: website afgestemd op huisstijl 2.0: app-iconen en favicon in Standaard (grijsblauw), nieuwe deelafbeelding, theme-color, thema Paars = originele merkkleuren (#7C3AED).
