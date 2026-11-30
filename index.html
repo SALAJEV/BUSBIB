@@ -55,12 +55,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <title>BUSBIB – Elk voertuig. Elk verhaal.</title>
-<link rel="stylesheet" href="css/busbib.css?v=20261130-12">
-<script src="js/config.js?v=20261130-12"></script>
+<link rel="stylesheet" href="css/busbib.css?v=20261130-23">
+<script src="js/config.js?v=20261130-23"></script>
 <script>
   var siteConfig = window.BB_SITE_CONFIG || {};
   window.BB_SITE_ENABLED = siteConfig.siteEnabled ?? 1;
-  window.BB_ASSET_VERSION = "20261130-12";
+  window.BB_ASSET_VERSION = "20261130-23";
 </script>
 </head>
 <body>
@@ -70,7 +70,7 @@
   <div class="bb-splash-stage">
     <div class="bb-splash-mark">
       <span class="bb-splash-glow"></span>
-      <svg class="bb-mark" viewBox="93 90 331 343" aria-hidden="true" focusable="false"><use href="#bb-mark"></use></svg><img class="bb-mark-vice" src="media/brand/vice/busbib-beeldmerk.webp" width="512" height="464" alt="" decoding="async">
+      <svg class="bb-mark" viewBox="0 0 331 343" aria-hidden="true" focusable="false"><use href="#bb-mark"></use></svg><img class="bb-mark-vice" src="media/brand/vice/busbib-beeldmerk.webp" width="512" height="464" alt="" decoding="async">
       <span class="bb-splash-shine"></span>
     </div>
     <p id="splashWelcome" class="splash-welcome">Welkom bij</p>
@@ -90,7 +90,7 @@
     <div class="header-intro">
       <h1 class="title-home-heading">
         <button id="appTitleBtn" class="title-home-btn" type="button">
-          <span class="bb-logo" aria-hidden="true"><svg class="bb-mark" viewBox="93 90 331 343" aria-hidden="true" focusable="false"><use href="#bb-mark"></use></svg><img class="bb-mark-vice" src="media/brand/vice/busbib-beeldmerk.webp" width="512" height="464" alt="" loading="lazy" decoding="async"><span class="bb-logo-word">BUSBIB</span></span>
+          <span class="bb-logo" aria-hidden="true"><svg class="bb-mark" viewBox="0 0 331 343" aria-hidden="true" focusable="false"><use href="#bb-mark"></use></svg><img class="bb-mark-vice" src="media/brand/vice/busbib-beeldmerk.webp" width="512" height="464" alt="" loading="lazy" decoding="async"><span class="bb-logo-word">BUSBIB</span></span>
           <span id="appTitle" class="sr-only">BUSBIB</span>
         </button>
       </h1>
@@ -103,7 +103,7 @@
           <input id="voertuignummer" placeholder="Zoek op voertuignummer, nummerplaat of intern nummer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" inputmode="search" maxlength="10">
           <button id="searchBtn" type="button" title="Zoeken" aria-label="Zoeken">
             <svg class="search-btn-icon" aria-hidden="true" viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="6.5"></circle>
+              <circle class="fi" cx="11" cy="11" r="6.5"></circle>
               <path d="M16 16l5 5"></path>
             </svg>
           </button>
@@ -124,28 +124,23 @@
           </button>
         </div>
       </div>
-      <div class="header-visual bb-hero-art" aria-hidden="true">
-        <svg class="bb-hero-lines" viewBox="0 0 400 300" fill="none" preserveAspectRatio="xMidYMid slice" focusable="false">
-          <path class="bb-hero-line bb-hero-line--a" d="M-20 236H70c34 0 34-62 68-62h64c36 0 36-88 72-88h146"></path>
-          <path class="bb-hero-line bb-hero-line--b" d="M-20 92h58c32 0 32 70 64 70h96c34 0 34 70 68 70h154"></path>
-          <path class="bb-hero-line bb-hero-line--c" d="M-20 286h120c40 0 40-40 80-40h240"></path>
-          <path class="bb-hero-run bb-hero-run--a" d="M-20 236H70c34 0 34-62 68-62h64c36 0 36-88 72-88h146"></path>
-          <path class="bb-hero-run bb-hero-run--b" d="M-20 92h58c32 0 32 70 64 70h96c34 0 34 70 68 70h154"></path>
-          <circle class="bb-hero-stop" cx="70" cy="236" r="5"></circle>
-          <circle class="bb-hero-stop" cx="202" cy="174" r="5"></circle>
-          <circle class="bb-hero-stop" cx="274" cy="86" r="5"></circle>
-          <circle class="bb-hero-stop" cx="122" cy="162" r="5"></circle>
-          <circle class="bb-hero-stop" cx="286" cy="232" r="5"></circle>
-        </svg>
-        <div class="header-visual-copy">
-          <span id="headerVisualKicker" class="header-visual-kicker">De databank van het openbaar vervoer</span>
-          <strong id="headerVisualTitle">Gegevens, foto's en geschiedenis van elk voertuig.</strong>
+      <div class="header-visual bb-hero-art bb-live-card" aria-hidden="true">
+        <div class="bb-live-head">
+          <span class="bb-hero-live-dot"></span>
+          <span id="headerVisualKicker" class="header-visual-kicker">Nu live onderweg</span>
         </div>
-        <div class="bb-hero-stats">
-          <span class="bb-hero-stat"><span class="bb-hero-live-dot"></span><strong data-map-count="">0</strong> <span id="heroStatLive">live</span></span>
-          <span class="bb-hero-stat"><strong data-map-count="bus">0</strong> <span data-map-kind-label="bus">Bussen</span></span>
-          <span class="bb-hero-stat"><strong data-map-count="tram">0</strong> <span data-map-kind-label="tram">Trams</span></span>
+        <div class="bb-live-total"><strong data-map-count="">0</strong><span id="heroStatLive">voertuigen</span></div>
+        <div class="bb-live-rows">
+          <div class="bb-live-row">
+            <span data-map-kind-label="bus">Bussen</span><strong data-map-count="bus">0</strong>
+            <span class="bb-live-bar"><span data-live-bar="bus"></span></span>
+          </div>
+          <div class="bb-live-row">
+            <span data-map-kind-label="tram">Trams</span><strong data-map-count="tram">0</strong>
+            <span class="bb-live-bar"><span data-live-bar="tram"></span></span>
+          </div>
         </div>
+        <span id="headerVisualTitle" class="bb-live-foot">Gegevens, foto's en geschiedenis van elk voertuig.</span>
       </div>
     </div>
   </div>
@@ -155,11 +150,11 @@
       <span id="navHomeText">Homepagina</span>
     </a>
     <a id="navLineBtn" class="primary-nav__link" href="/line">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="18" r="2.2"></circle><circle cx="18" cy="6" r="2.2"></circle><path d="M8 18h3a3 3 0 0 0 3-3v-3a3 3 0 0 1 3-3"></path></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="fi" cx="6" cy="18" r="2.2"></circle><circle class="fi" cx="18" cy="6" r="2.2"></circle><path d="M8 18h3a3 3 0 0 0 3-3v-3a3 3 0 0 1 3-3"></path></svg>
       <span id="navLineText">Lijn zoeken</span>
     </a>
     <a id="navHalteBtn" class="primary-nav__link" href="/stop">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 10.2c0 5.2-7 11-7 11s-7-5.8-7-11a7 7 0 1 1 14 0Z"></path><circle cx="12" cy="10" r="2.3"></circle></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="fi" d="M19 10.2c0 5.2-7 11-7 11s-7-5.8-7-11a7 7 0 1 1 14 0Z"></path><circle class="fi" cx="12" cy="10" r="2.3"></circle></svg>
       <span id="navHalteText">Halte zoeken</span>
     </a>
     <a id="navMoreBtn" class="primary-nav__link" href="/menu" aria-label="Menu" aria-controls="favoritesPanel" aria-expanded="false">
@@ -221,10 +216,24 @@
         <label class="sr-only" for="homeMapFindInput" id="homeMapFindLabel">Voertuig zoeken op de kaart</label>
         <input id="homeMapFindInput" type="search" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Zoek op de kaart, bv. 2154">
         <button id="homeMapFindBtn" type="submit" aria-label="Zoek op de kaart" title="Zoek op de kaart">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l5 5"></path></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="fi" cx="11" cy="11" r="6.5"></circle><path d="M16 16l5 5"></path></svg>
         </button>
       </form>
+      <button id="homeNearbyBtn" class="bb-nearby-btn" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="fi" d="m20.5 3.5-17 7 7.2 2.3 2.3 7.2Z"/></svg>
+        <span id="homeNearbyBtnText">In de buurt</span>
+      </button>
     </div>
+    <section id="homeNearbyPanel" class="bb-nearby-panel" aria-labelledby="homeNearbyTitle" hidden>
+      <div class="bb-nearby-head">
+        <div>
+          <h3 id="homeNearbyTitle">In de buurt</h3>
+          <p id="homeNearbyStatus" role="status"></p>
+        </div>
+        <button id="homeNearbyCloseBtn" class="settings-close-btn" type="button" aria-label="Sluiten">&times;</button>
+      </div>
+      <ul id="homeNearbyList" class="bb-nearby-list"></ul>
+    </section>
     <p id="homeMapFindMessage" class="bb-map-find-message" role="status" hidden></p>
     <div id="homeMapFollowBar" class="bb-map-follow" role="status" hidden>
       <span class="bb-map-follow-dot" aria-hidden="true"></span>
@@ -251,26 +260,7 @@
     </div>
     <div id="homePhotoWidgetList" class="home-photo-widget-list"></div>
   </section>
-  <section id="homeQuickLinks" class="bb-quick" aria-labelledby="homeQuickTitle">
-    <h2 id="homeQuickTitle" class="bb-quick-title">Meer ontdekken</h2>
-    <div class="bb-quick-grid">
-      <button class="bb-quick-card" type="button" data-footer-nav="lijn">
-        <span class="bb-quick-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="19" r="2.4"/><circle cx="18" cy="5" r="2.4"/><path d="M8.4 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.6"/></svg></span>
-        <span class="bb-quick-text"><strong id="quickLineTitle">Lijn zoeken</strong><span id="quickLineText">Bekijk een lijn en de voertuigen die er nu rijden.</span></span>
-        <span class="bb-quick-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span>
-      </button>
-      <button class="bb-quick-card" type="button" data-footer-nav="halte">
-        <span class="bb-quick-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 21h8M12 21V12"/><rect x="5" y="2.5" width="14" height="9.5" rx="2.5"/><path d="M9 7.2h6"/></svg></span>
-        <span class="bb-quick-text"><strong id="quickStopTitle">Halte zoeken</strong><span id="quickStopText">Vind een halte en zie welke voertuigen eraan komen.</span></span>
-        <span class="bb-quick-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span>
-      </button>
-      <button class="bb-quick-card" type="button" data-quick-upload>
-        <span class="bb-quick-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 4h-5L7.5 6.5H5A2 2 0 0 0 3 8.5V18a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a2 2 0 0 0-2-2h-2.5z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
-        <span class="bb-quick-text"><strong id="quickPhotoTitle">Foto insturen</strong><span id="quickPhotoText">Help de databank aanvullen met jouw foto's.</span></span>
-        <span class="bb-quick-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span>
-      </button>
-    </div>
-  </section>
+
   <div class="results-wrap">
     <div class="results-toolbar">
       <button class="close-btn" id="closeBtn" title="Terug" aria-label="Terug">
@@ -293,6 +283,19 @@
         <div id="weatherBlock" class="weather-block" hidden></div>
         <div id="map"></div>
         <div id="lastUpdate" hidden>Laatste update: -</div>
+        <div class="bb-external-links" aria-labelledby="externalLinksTitle">
+          <span id="externalLinksTitle" class="bb-photo-side-title">Meer over dit voertuig</span>
+          <a id="officialTrackerLink" class="bb-ext-link" href="https://vehicletracking.delijn.be/" target="_blank" rel="noopener noreferrer">
+            <span class="bb-set-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 10.2c0 5.2-7 11-7 11s-7-5.8-7-11a7 7 0 1 1 14 0Z" class="fi"/><circle cx="12" cy="10" r="2.3"/></svg></span>
+            <span class="bb-ext-text"><strong id="officialTrackerTitle">Bekijk in officiële tracker</strong><span id="officialTrackerText">Live positie op vehicletracking.delijn.be</span></span>
+            <span class="bb-menu-row-end"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          </a>
+          <a id="tripHistoryLink" class="bb-ext-link" href="https://businfo.be/" target="_blank" rel="noopener noreferrer">
+            <span class="bb-set-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" class="fi"/><path d="M12 7v5l3 2"/><path d="M3.5 12H2M22 12h-1.5"/></svg></span>
+            <span class="bb-ext-text"><strong id="tripHistoryTitle">Rittenhistoriek</strong><span id="tripHistoryText">Eerdere ritten op businfo.be</span></span>
+            <span class="bb-menu-row-end"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          </a>
+        </div>
       </div>
 
       <div id="vehiclePhotoCard" class="card photo-card" hidden>
@@ -317,7 +320,7 @@
                       <span data-photo-action-label="download">Foto downloaden</span>
                     </button>
                     <button class="vehicle-photo-action" type="button" role="menuitem" data-photo-action="widget">
-                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><path d="M16.5 13v7m-3.5-3.5h7"></path></svg>
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="fi" x="4" y="4" width="7" height="7" rx="1.5"></rect><rect class="fi" x="13" y="4" width="7" height="7" rx="1.5"></rect><rect class="fi" x="4" y="13" width="7" height="7" rx="1.5"></rect><path d="M16.5 13v7m-3.5-3.5h7"></path></svg>
                       <span data-photo-action-label="widget">Aan startpagina toevoegen</span>
                     </button>
                   </div>
@@ -330,7 +333,7 @@
                 </button>
                 <div id="vehiclePhotoEmptyState" class="vehicle-photo-empty" hidden>
                   <span class="vehicle-photo-empty-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" focusable="false"><path d="M4 7.5h3l1.4-2h7.2l1.4 2h3A1.5 1.5 0 0 1 21.5 9v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"/><circle cx="12" cy="13" r="3.5"/></svg>
+                    <svg viewBox="0 0 24 24" focusable="false"><path class="fi" d="M4 7.5h3l1.4-2h7.2l1.4 2h3A1.5 1.5 0 0 1 21.5 9v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"/><circle class="fi" cx="12" cy="13" r="3.5"/></svg>
                   </span>
                   <strong id="vehiclePhotoEmptyTitle" class="vehicle-photo-empty-title">Foto niet beschikbaar</strong>
                   <p id="vehiclePhotoEmptyText" class="vehicle-photo-empty-text">Heb je een foto van deze bus? Deel ze met BUSBIB.</p>
@@ -347,8 +350,8 @@
                 <div class="bb-photo-tools" role="group" aria-labelledby="photoToolsTitle">
                   <h3 id="photoToolsTitle" class="bb-photo-side-title">Acties</h3>
                   <button type="button" class="bb-photo-tool" data-photo-tool="fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg><span data-photo-tool-label="fullscreen">Volledig scherm</span></button>
-                  <button type="button" class="bb-photo-tool" data-photo-tool="share"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/></svg><span data-photo-tool-label="share">Delen</span></button>
-                  <button type="button" class="bb-photo-tool" data-photo-tool="widget"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M16.5 13v7M13 16.5h7"/></svg><span data-photo-tool-label="widget">Op startpagina</span></button>
+                  <button type="button" class="bb-photo-tool" data-photo-tool="share"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="fi" cx="18" cy="5" r="2.5"/><circle class="fi" cx="6" cy="12" r="2.5"/><circle class="fi" cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/></svg><span data-photo-tool-label="share">Delen</span></button>
+                  <button type="button" class="bb-photo-tool" data-photo-tool="widget"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="fi" x="4" y="4" width="7" height="7" rx="1.5"/><rect class="fi" x="13" y="4" width="7" height="7" rx="1.5"/><rect class="fi" x="4" y="13" width="7" height="7" rx="1.5"/><path d="M16.5 13v7M13 16.5h7"/></svg><span data-photo-tool-label="widget">Op startpagina</span></button>
                   <button type="button" class="bb-photo-tool" data-photo-tool="download"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg><span data-photo-tool-label="download">Downloaden</span></button>
                 </div>
                 <button id="vehiclePhotoAddBtn" class="btn bb-photo-upload" type="button">Foto insturen</button>
@@ -364,32 +367,24 @@
     <div class="bb-footer-top">
       <div class="bb-footer-brand">
         <button class="bb-footer-logo" type="button" data-footer-nav="home" aria-label="BUSBIB">
-          <svg class="bb-mark" viewBox="93 90 331 343" aria-hidden="true" focusable="false"><use href="#bb-mark"></use></svg>
+          <svg class="bb-mark" viewBox="0 0 331 343" aria-hidden="true" focusable="false"><use href="#bb-mark"></use></svg>
           <img class="bb-mark-vice" src="media/brand/vice/busbib-beeldmerk.webp" width="512" height="464" alt="" loading="lazy" decoding="async">
           <span>BUSBIB</span>
         </button>
         <p id="footerSlogan" class="bb-footer-slogan">Samen houden we elk voertuig in beeld.</p>
         <nav id="footerSocials" class="bb-footer-socials" aria-label="Sociale media">
-          <a class="bb-footer-social" href="https://www.instagram.com/delijn_busspotter" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor"/></svg></a>
-          <a class="bb-footer-social" href="https://www.facebook.com/delijn.busspotter" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="is-fill"><path d="M14.5 8.5H16V5.2h-2.2c-2.4 0-3.8 1.4-3.8 3.9v1.9H8v3.1h2V20h3.2v-5.9h2.4l.4-3.1h-2.8V9.5c0-.6.4-1 1.3-1z"/></svg></a>
+          <a class="bb-footer-social" href="https://www.instagram.com/delijn_busspotter" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="fi" x="3.5" y="3.5" width="17" height="17" rx="5"/><circle class="fi" cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor"/></svg></a>
+          <a class="bb-footer-social" href="https://www.facebook.com/delijn.busspotter" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="is-fill"><path class="fi" d="M14.5 8.5H16V5.2h-2.2c-2.4 0-3.8 1.4-3.8 3.9v1.9H8v3.1h2V20h3.2v-5.9h2.4l.4-3.1h-2.8V9.5c0-.6.4-1 1.3-1z"/></svg></a>
           <a class="bb-footer-social" href="https://www.tiktok.com/@delijn_busspotter" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.4 2.4 2 4 4.5 4.3"/></svg></a>
-          <a class="bb-footer-social" href="https://www.youtube.com/@delijn_busspotter" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.8" y="5.5" width="18.4" height="13" rx="4"/><path d="m10.3 9.3 4.6 2.7-4.6 2.7z" fill="currentColor"/></svg></a>
+          <a class="bb-footer-social" href="https://www.youtube.com/@delijn_busspotter" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="fi" x="2.8" y="5.5" width="18.4" height="13" rx="4"/><path d="m10.3 9.3 4.6 2.7-4.6 2.7z" fill="currentColor"/></svg></a>
           <a class="bb-footer-social" href="https://discord.com/invite/5v3tZybutj" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.5 7.2c3-1.3 6-1.3 9 0 1.6 2.3 2.4 4.9 2.3 8.2-1.3 1.1-2.7 1.8-4.2 2.2l-.9-1.5M7.5 7.2C5.9 9.5 5.1 12.1 5.2 15.4c1.3 1.1 2.7 1.8 4.2 2.2l.9-1.5M8 15.3c2.6 1.1 5.4 1.1 8 0"/><circle cx="9.6" cy="12.2" r="1.1" fill="currentColor"/><circle cx="14.4" cy="12.2" r="1.1" fill="currentColor"/></svg></a>
-          <a class="bb-footer-social" href="mailto:flandribus@gmail.com" aria-label="E-mail" title="E-mail"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a>
+          <a class="bb-footer-social" href="mailto:flandribus@gmail.com" aria-label="E-mail" title="E-mail"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="fi" x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a>
         </nav>
       </div>
       <nav class="bb-footer-nav" aria-label="Voettekst">
         <div class="bb-footer-col">
-          <h2 id="footerColExplore" class="bb-footer-heading">Ontdekken</h2>
-          <button type="button" data-footer-nav="home" data-footer-label="navHomeText">Homepagina</button>
-          <button type="button" data-footer-nav="lijn" data-footer-label="navLineText">Lijn zoeken</button>
-          <button type="button" data-footer-nav="halte" data-footer-label="navHalteText">Halte zoeken</button>
-          <button type="button" data-footer-nav="menu" data-footer-label="navMoreText">Menu</button>
-          <button type="button" data-footer-nav="settings" data-footer-label="settingsTitle">Instellingen</button>
-        </div>
-        <div class="bb-footer-col">
           <h2 id="footerColHelp" class="bb-footer-heading">Meedoen</h2>
-          <button id="footerUploadBtn" type="button">Foto insturen</button>
+          <button id="footerUploadBtn" type="button" hidden>Foto insturen</button>
           <button id="footerReviewBtn" type="button">Feedback achterlaten</button>
           <button id="footerTermsBtn" type="button">Gebruiksvoorwaarden</button>
         </div>
@@ -398,7 +393,7 @@
     <div class="bb-footer-bottom">
       <p id="copyrightText" class="bb-footer-copy">&copy; Busspotter 95, 2023–<span id="currentYear"></span></p>
       <a id="footerDonationLink" class="bb-footer-support" href="https://www.buymeacoffee.com/anzor" target="_blank" rel="noopener noreferrer" aria-label="Steun BUSBIB">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10.5h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3.5v2.5M12 3.5v2.5"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="fi" d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10.5h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3.5v2.5M12 3.5v2.5"/></svg>
         <span id="footerDonationText">Steun BUSBIB</span>
       </a>
     </div>
@@ -416,32 +411,34 @@
       </div>
       <button id="favoritesPanelCloseBtn" class="settings-close-btn menu-close-btn" type="button" aria-label="Menu sluiten">&times;</button>
     </div>
-    <section class="more-panel-section">
-      <div class="more-panel-section-head">
-        <h4 id="favoritesTitle">Favoriete voertuigen</h4>
+    <section class="more-panel-section bb-menu-block" aria-labelledby="menuQuickTitle">
+      <h4 id="menuQuickTitle" class="bb-photo-side-title">Snel naar</h4>
+      <div class="bb-menu-tiles">
+        <button class="bb-menu-tile" type="button" data-quick-upload>
+          <span class="bb-menu-tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="fi" d="M14.5 4h-5L7.5 6.5H5A2 2 0 0 0 3 8.5V18a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a2 2 0 0 0-2-2h-2.5z"/><circle class="fi" cx="12" cy="13" r="3.5"/></svg></span>
+          <strong id="menuTilePhoto">Foto insturen</strong>
+          <span id="menuTilePhotoText">Help de databank</span>
+        </button>
+        <button class="bb-menu-tile" type="button" data-footer-nav="settings">
+          <span class="bb-menu-tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="fi" cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M4.2 7.5l2.1 1.2M17.7 15.3l2.1 1.2M4.2 16.5l2.1-1.2M17.7 8.7l2.1-1.2"/><circle class="fi" cx="12" cy="12" r="6.6"/></svg></span>
+          <strong id="menuTileSettings">Instellingen</strong>
+          <span id="menuTileSettingsText">Thema, kaart en taal</span>
+        </button>
       </div>
-      <div id="favoritesList" class="chip-row"></div>
     </section>
-    <section class="more-panel-section more-extra-functions">
-      <div class="more-panel-section-head">
-        <h4 id="moreFunctionsTitle">Extra functies</h4>
-      </div>
-      <div class="more-action-grid">
-        <button id="lineSearchToggleBtn" class="btn more-secondary-btn" type="button">Lijn zoeken</button>
-        <button id="halteSearchToggleBtn" class="btn more-secondary-btn" type="button" title="Halte zoeken" aria-label="Halte zoeken">Halte zoeken</button>
-        <button id="moreUploadPhotoBtn" class="btn more-secondary-btn" type="button">Foto insturen</button>
-      </div>
+    <section class="more-panel-section bb-menu-block" aria-labelledby="favoritesTitle">
+      <h4 class="bb-section-title"><span class="bb-section-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="fi" d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg></span><span id="favoritesTitle">Favoriete voertuigen</span></h4>
+      <div id="favoritesList" class="chip-row bb-menu-favorites"></div>
     </section>
-    <section class="more-panel-section bb-menu-settings-link">
-      <button class="bb-quick-card" type="button" data-footer-nav="settings">
-        <span class="bb-quick-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
-        <span class="bb-quick-text"><strong id="menuSettingsLinkTitle">Instellingen</strong><span id="menuSettingsLinkText">Thema, kleuren, kaart, taal en toegankelijkheid.</span></span>
-        <span class="bb-quick-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span>
-      </button>
-    </section>
+    <div class="more-extra-functions" hidden>
+      <span id="moreFunctionsTitle"></span>
+      <button id="lineSearchToggleBtn" type="button" hidden></button>
+      <button id="halteSearchToggleBtn" type="button" hidden></button>
+      <button id="moreUploadPhotoBtn" type="button" hidden></button>
+    </div>
     <section class="more-panel-section settings-panel-section bb-settings">
       <div class="settings-panel-intro bb-settings-intro bb-page-head">
-        <span class="bb-page-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+        <span class="bb-page-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="fi" cx="12" cy="12" r="3"/><path class="fi" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
         <div>
           <h4 id="settingsTitle">Instellingen</h4>
           <p id="settingsSummary">Stem de app af op jouw voorkeuren en manier van kijken.</p>
@@ -449,10 +446,10 @@
       </div>
       <div class="settings-categories bb-set-groups">
       <section class="settings-category bb-set-group" aria-labelledby="settingsAppearanceTitle">
-        <div class="bb-set-group-head"><span class="bb-set-group-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="13.5" cy="6.5" r="1.2"/><circle cx="17.5" cy="10.5" r="1.2"/><circle cx="8.5" cy="7.5" r="1.2"/><circle cx="6.5" cy="12.5" r="1.2"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A5.7 5.7 0 0 0 22 9.7C22 5.4 17.5 2 12 2z"/></svg></span><h5 id="settingsAppearanceTitle" class="bb-set-group-title">Weergave</h5></div>
+        <div class="bb-set-group-head"><span class="bb-set-group-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="13.5" cy="6.5" r="1.2"/><circle cx="17.5" cy="10.5" r="1.2"/><circle cx="8.5" cy="7.5" r="1.2"/><circle cx="6.5" cy="12.5" r="1.2"/><path class="fi" d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A5.7 5.7 0 0 0 22 9.7C22 5.4 17.5 2 12 2z"/></svg></span><h5 id="settingsAppearanceTitle" class="bb-set-group-title">Weergave</h5></div>
         <div class="bb-set-list">
           <div class="bb-set-row">
-            <span class="bb-set-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+            <span class="bb-set-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="fi" cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
             <div class="bb-set-text">
               <label for="themeSelect" id="themeLabel">Thema</label>
               <span class="bb-set-hint" data-i18n-hint="settingsHintTheme">Licht, donker of automatisch volgens je toestel.</span>
@@ -466,7 +463,7 @@
             </div>
           </div>
           <div class="bb-set-row">
-            <span class="bb-set-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 9.7 12 2.7 12 2.7z"/><path d="M9 14.5a3 3 0 0 0 3 3"/></svg></span>
+            <span class="bb-set-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="fi" d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 9.7 12 2.7 12 2.7z"/><path d="M9 14.5a3 3 0 0 0 3 3"/></svg></span>
             <div class="bb-set-text">
               <label for="colorThemeSelect" id="colorThemeLabel">Kleurthema</label>
               <span class="bb-set-hint" data-i18n-hint="settingsHintColorTheme">Standaard gebruikt de BUSBIB-huisstijl.</span>
@@ -518,7 +515,7 @@
             </div>
           </div>
           <div class="bb-set-row">
-            <span class="bb-set-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></span>
+            <span class="bb-set-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="fi" d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></span>
             <div class="bb-set-text">
               <label for="homeMapIntervalSelect" id="homeMapIntervalLabel">Kaart verversen</label>
               <span class="bb-set-hint" data-i18n-hint="settingsHintHomeMap">Hoe vaak de kaart op de startpagina wordt bijgewerkt.</span>
@@ -532,7 +529,7 @@
             </div>
           </div>
           <div class="bb-set-row">
-            <span class="bb-set-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <span class="bb-set-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="fi" cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
             <div class="bb-set-text">
               <label for="timeFormatSelect" id="timeFormatLabel">Tijdnotatie</label>
               <span class="bb-set-hint" data-i18n-hint="settingsHintTimeFormat">Weergave van vertrek- en aankomsttijden.</span>
@@ -547,10 +544,10 @@
         </div>
       </section>
       <section class="settings-category bb-set-group" aria-labelledby="settingsWidgetsTitle">
-        <div class="bb-set-group-head"><span class="bb-set-group-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><h5 id="settingsWidgetsTitle" class="bb-set-group-title">Widgets op de startpagina</h5></div>
+        <div class="bb-set-group-head"><span class="bb-set-group-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="fi" x="3" y="3" width="7" height="7" rx="1.5"/><rect class="fi" x="14" y="3" width="7" height="7" rx="1.5"/><rect class="fi" x="3" y="14" width="7" height="7" rx="1.5"/><rect class="fi" x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><h5 id="settingsWidgetsTitle" class="bb-set-group-title">Widgets op de startpagina</h5></div>
         <div class="bb-set-list">
           <label class="bb-set-row bb-set-row--toggle settings-card--toggle" for="showHomeRealtimeMapToggle">
-            <span class="bb-set-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></span>
+            <span class="bb-set-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="fi" d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></span>
             <span class="bb-set-text">
               <span id="showHomeRealtimeMapLabel" class="bb-set-label">Realtime kaart op startscherm</span>
               <span class="bb-set-hint" data-i18n-hint="settingsHintHomeMapToggle">Toont alle voertuigen live op de startpagina.</span>
@@ -558,7 +555,7 @@
             <input id="showHomeRealtimeMapToggle" class="bb-switch" type="checkbox" role="switch" checked>
           </label>
           <label class="bb-set-row bb-set-row--toggle settings-card--toggle" for="showFavoriteWidgetToggle">
-            <span class="bb-set-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg></span>
+            <span class="bb-set-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="fi" d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg></span>
             <span class="bb-set-text">
               <span id="showFavoriteWidgetLabel" class="bb-set-label">Favoriete voertuigen</span>
               <span class="bb-set-hint" data-i18n-hint="settingsHintFavoritesToggle">Snelle toegang tot je opgeslagen voertuigen.</span>
@@ -566,7 +563,7 @@
             <input id="showFavoriteWidgetToggle" class="bb-switch" type="checkbox" role="switch">
           </label>
           <label class="bb-set-row bb-set-row--toggle settings-card--toggle" for="showPhotoWidgetToggle">
-            <span class="bb-set-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/></svg></span>
+            <span class="bb-set-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="fi" x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/></svg></span>
             <span class="bb-set-text">
               <span id="showPhotoWidgetLabel" class="bb-set-label">Voertuigen met foto</span>
               <span class="bb-set-hint" data-i18n-hint="settingsHintPhotoToggle">Toont tot drie gekozen voertuigen met hun foto.</span>
@@ -585,7 +582,7 @@
         <div class="bb-set-group-head"><span class="bb-set-group-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M9 21l3-6.5 3 6.5"/></svg></span><h5 id="settingsAccessTitle" class="bb-set-group-title">Toegankelijkheid</h5></div>
         <div class="bb-set-list">
           <label class="bb-set-row bb-set-row--toggle settings-card--toggle" for="highContrastToggle">
-            <span class="bb-set-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg></span>
+            <span class="bb-set-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="fi" cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg></span>
             <span class="bb-set-text">
               <span id="highContrastLabel" class="bb-set-label">Hoog contrast</span>
               <span class="bb-set-hint" data-i18n-hint="settingsHintContrast">Sterkere randen en donkerdere tekst.</span>
@@ -603,10 +600,10 @@
         </div>
       </section>
       <section class="settings-category bb-set-group" aria-labelledby="settingsLanguageTitle">
-        <div class="bb-set-group-head"><span class="bb-set-group-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><h5 id="settingsLanguageTitle" class="bb-set-group-title">Taal</h5></div>
+        <div class="bb-set-group-head"><span class="bb-set-group-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="fi" cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><h5 id="settingsLanguageTitle" class="bb-set-group-title">Taal</h5></div>
         <div class="bb-set-list">
           <div class="bb-set-row">
-            <span class="bb-set-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+            <span class="bb-set-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="fi" cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
             <div class="bb-set-text">
               <label for="languageSelect" id="languageLabel">Taal</label>
               <span class="bb-set-hint" data-i18n-hint="settingsHintLanguage">Taal van de hele site.</span>
@@ -626,10 +623,10 @@
         </div>
       </section>
       <section class="settings-category bb-set-group" aria-labelledby="settingsAboutTitle">
-        <div class="bb-set-group-head"><span class="bb-set-group-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.5"/></svg></span><h5 id="settingsAboutTitle" class="bb-set-group-title">Over en gegevens</h5></div>
+        <div class="bb-set-group-head"><span class="bb-set-group-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="fi" cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.5"/></svg></span><h5 id="settingsAboutTitle" class="bb-set-group-title">Over en gegevens</h5></div>
         <div class="bb-set-list">
           <div class="bb-set-row">
-            <span class="bb-set-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.5"/></svg></span>
+            <span class="bb-set-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="fi" cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.5"/></svg></span>
             <div class="bb-set-text">
               <span class="bb-set-label" data-i18n-label="settingsSiteInfoLabel">Versie en updates</span>
               <span class="bb-set-hint" data-i18n-hint="settingsHintSiteInfo">Bekijk de versie en wanneer de gegevens laatst zijn bijgewerkt.</span>
@@ -685,7 +682,7 @@
           <span data-photo-action-label="download">Foto downloaden</span>
         </button>
         <button class="vehicle-photo-action" type="button" role="menuitem" data-photo-action="widget">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><path d="M16.5 13v7m-3.5-3.5h7"></path></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="fi" x="4" y="4" width="7" height="7" rx="1.5"></rect><rect class="fi" x="13" y="4" width="7" height="7" rx="1.5"></rect><rect class="fi" x="4" y="13" width="7" height="7" rx="1.5"></rect><path d="M16.5 13v7m-3.5-3.5h7"></path></svg>
           <span data-photo-action-label="widget">Aan startpagina toevoegen</span>
         </button>
       </div>
@@ -753,7 +750,7 @@
 <div id="infoModal" class="pdf-modal" hidden role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
   <div class="pdf-modal-card bb-info-card">
     <div class="pdf-modal-header bb-modal-head">
-      <span class="bb-page-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.5"/></svg></span>
+      <span class="bb-page-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="fi" cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.5"/></svg></span>
       <div>
         <h3 id="infoModalTitle">Site-info</h3>
         <p id="infoModalSummary" class="pdf-modal-summary">Versie en laatste updates van de databronnen.</p>
@@ -762,7 +759,7 @@
     </div>
     <div id="infoModalBody" class="pdf-modal-body info-modal-body"></div>
     <div class="pdf-modal-actions">
-      <button id="resetSiteDataBtn" class="more-secondary-btn bb-set-btn--danger" type="button">Reset website</button>
+      <button id="resetSiteDataBtn" type="button" hidden></button>
       <button id="infoModalOkBtn" class="btn" type="button">Sluiten</button>
     </div>
   </div>
@@ -794,7 +791,7 @@
         <path class="bb-ob-run bb-ob-run--b" d="M-20 140h50c30 0 30 80 60 80h70c30 0 30 90 60 90h120"></path>
         <circle cx="60" cy="380" r="5"></circle><circle cx="160" cy="320" r="5"></circle><circle cx="220" cy="210" r="5"></circle><circle cx="80" cy="220" r="5"></circle><circle cx="210" cy="310" r="5"></circle>
       </svg>
-      <span class="bb-ob-mark"><svg class="bb-mark" viewBox="93 90 331 343" aria-hidden="true" focusable="false"><use href="#bb-mark"></use></svg><img class="bb-mark-vice" src="media/brand/vice/busbib-beeldmerk.webp" width="512" height="464" alt="" loading="lazy" decoding="async"></span>
+      <span class="bb-ob-mark"><svg class="bb-mark" viewBox="0 0 331 343" aria-hidden="true" focusable="false"><use href="#bb-mark"></use></svg><img class="bb-mark-vice" src="media/brand/vice/busbib-beeldmerk.webp" width="512" height="464" alt="" loading="lazy" decoding="async"></span>
       <div class="bb-ob-visual-copy">
         <span id="obVisualKicker">De databank van het openbaar vervoer</span>
         <strong id="obVisualSlogan">Elk voertuig. Elk verhaal.</strong>
@@ -808,9 +805,9 @@
         <h3 id="obTitle" class="bb-ob-title">BUSBIB</h3>
         <p id="obIntro" class="bb-ob-intro">Zoek bussen en trams op, volg ze live en ontdek hun verhaal.</p>
         <ul class="bb-ob-features">
-          <li><span class="bb-ob-feat-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span><span><strong id="obFeat1Title">Zoek elk voertuig</strong><span id="obFeat1Text">Op voertuignummer, nummerplaat of intern nummer.</span></span></li>
-          <li><span class="bb-ob-feat-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></span><span><strong id="obFeat2Title">Live op de kaart</strong><span id="obFeat2Text">Zie waar bussen en trams nu rijden.</span></span></li>
-          <li><span class="bb-ob-feat-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/></svg></span><span><strong id="obFeat3Title">Foto's en geschiedenis</strong><span id="obFeat3Text">Gegevens, foto's en vroegere nummers per voertuig.</span></span></li>
+          <li><span class="bb-ob-feat-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="fi" cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span><span><strong id="obFeat1Title">Zoek elk voertuig</strong><span id="obFeat1Text">Op voertuignummer, nummerplaat of intern nummer.</span></span></li>
+          <li><span class="bb-ob-feat-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="fi" d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></span><span><strong id="obFeat2Title">Live op de kaart</strong><span id="obFeat2Text">Zie waar bussen en trams nu rijden.</span></span></li>
+          <li><span class="bb-ob-feat-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="fi" x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/></svg></span><span><strong id="obFeat3Title">Foto's en geschiedenis</strong><span id="obFeat3Text">Gegevens, foto's en vroegere nummers per voertuig.</span></span></li>
         </ul>
         <div class="bb-ob-field">
           <span id="obLanguageLabel" class="bb-ob-label">Taal</span>
@@ -824,9 +821,9 @@
         <div class="bb-ob-field">
           <span id="obThemeLabel" class="bb-ob-label">Thema</span>
           <div class="bb-ob-segment" role="group" aria-labelledby="obThemeLabel">
-            <button type="button" data-ob-theme="auto" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span id="obThemeAuto">Automatisch</span></button>
-            <button type="button" data-ob-theme="light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span id="obThemeLight">Licht</span></button>
-            <button type="button" data-ob-theme="dark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span id="obThemeDark">Donker</span></button>
+            <button type="button" data-ob-theme="auto" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="fi" x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span id="obThemeAuto">Automatisch</span></button>
+            <button type="button" data-ob-theme="light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="fi" cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span id="obThemeLight">Licht</span></button>
+            <button type="button" data-ob-theme="dark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="fi" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span id="obThemeDark">Donker</span></button>
           </div>
         </div>
         <div class="bb-ob-field">
@@ -876,7 +873,7 @@
 <section id="halteSearchModal" class="pdf-modal app-route-page" data-route-view="halte" aria-labelledby="haltModuleTitle" hidden>
   <div class="pdf-modal-card halte-search-modal-card bb-search-page">
     <div class="pdf-modal-header bb-page-head">
-      <span class="bb-page-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 21h8M12 21V12"/><rect x="5" y="2.5" width="14" height="9.5" rx="2.5"/><path d="M9 7.2h6"/></svg></span>
+      <span class="bb-page-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 21h8M12 21V12"/><rect class="fi" x="5" y="2.5" width="14" height="9.5" rx="2.5"/><path d="M9 7.2h6"/></svg></span>
       <div>
         <h3 id="haltModuleTitle">Halte zoeken</h3>
         <p id="haltModuleDescription" class="pdf-modal-summary">Voer een haltecode of haltenaam in om een halte van De Lijn te zoeken.</p>
@@ -886,7 +883,7 @@
     <div class="pdf-modal-body halte-module">
       <div class="halte-module-form">
         <div class="suggestion-input-shell bb-field">
-          <span class="bb-field-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span>
+          <span class="bb-field-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="fi" cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span>
           <input type="text" id="haltecodeInput" inputmode="search" autocomplete="off" placeholder="Haltecode of naam">
           <ul id="haltSearchResultsList" class="inline-suggestion-list halte-suggestion-list" hidden></ul>
         </div>
@@ -895,12 +892,12 @@
       <p id="haltSearchHelp" class="halte-module-help">Als je op zoeken drukt, kom je op de site van De Lijn terecht.</p>
       <p id="haltecodeError" class="halte-module-error" hidden>Voer een haltecode of haltenaam in.</p>
       <section class="transit-favorites-section" aria-labelledby="homeFavoriteStopsTitle">
-        <h4 class="bb-section-title"><span class="bb-section-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg></span><span id="homeFavoriteStopsTitle">Favoriete haltes</span></h4>
+        <h4 class="bb-section-title"><span class="bb-section-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="fi" d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg></span><span id="homeFavoriteStopsTitle">Favoriete haltes</span></h4>
         <div id="homeFavoriteStops" class="home-favorites-list"></div>
       </section>
       <section class="halte-nearby" aria-labelledby="halteNearbyTitle">
         <div class="halte-nearby-heading">
-          <span class="bb-section-icon bb-section-icon--lg"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg></span>
+          <span class="bb-section-icon bb-section-icon--lg"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="fi" cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle class="fi" cx="12" cy="12" r="7"/></svg></span>
           <div>
             <h4 id="halteNearbyTitle">Haltes in de buurt</h4>
             <p id="halteNearbyDescription">Deel je locatie alleen wanneer je nabije haltes wilt zoeken.</p>
@@ -917,7 +914,7 @@
 <section id="lineSearchModal" class="pdf-modal app-route-page" data-route-view="lijn" aria-labelledby="lineSearchTitle" hidden>
   <div class="pdf-modal-card line-search-modal-card bb-search-page">
     <div class="pdf-modal-header bb-page-head">
-      <span class="bb-page-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="19" r="2.4"/><circle cx="18" cy="5" r="2.4"/><path d="M8.4 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.6"/></svg></span>
+      <span class="bb-page-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="fi" cx="6" cy="19" r="2.4"/><circle class="fi" cx="18" cy="5" r="2.4"/><path d="M8.4 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.6"/></svg></span>
       <div>
         <h3 id="lineSearchTitle">Lijn zoeken</h3>
         <p id="lineSearchSummary" class="pdf-modal-summary">Zoek op lijnnummer, bestemming of lijncode.</p>
@@ -928,7 +925,7 @@
       <form id="lineSearchForm" class="line-search-form">
         <label for="lineSearchInput" id="lineSearchInputLabel" class="sr-only">Lijnnummer, bestemming of lijncode</label>
         <div class="line-search-controls">
-          <span class="bb-field bb-field--line"><span class="bb-field-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span>
+          <span class="bb-field bb-field--line"><span class="bb-field-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="fi" cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span>
           <input id="lineSearchInput" type="search" autocomplete="off" spellcheck="false" placeholder="Bijvoorbeeld 95 of Brussel"></span>
           <button id="lineSearchSubmitBtn" class="btn" type="submit">Zoek lijn</button>
         </div>
@@ -937,7 +934,7 @@
       <p id="lineSearchStatus" class="line-search-status" role="status" aria-live="polite"></p>
       <div id="lineSearchResults" class="line-search-results"></div>
       <section class="transit-favorites-section" aria-labelledby="homeFavoriteLinesTitle">
-        <h4 class="bb-section-title"><span class="bb-section-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg></span><span id="homeFavoriteLinesTitle">Favoriete lijnen</span></h4>
+        <h4 class="bb-section-title"><span class="bb-section-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="fi" d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg></span><span id="homeFavoriteLinesTitle">Favoriete lijnen</span></h4>
         <div id="homeFavoriteLines" class="home-favorites-list"></div>
       </section>
     </div>
@@ -1000,7 +997,7 @@
       <form id="photoUploadForm" class="photo-upload-form bb-upload-form" novalidate>
         <div id="photoUploadVehicleLocked" class="bb-upload-vehicle" hidden>
           <span class="bb-upload-vehicle-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" focusable="false"><rect x="4" y="3.5" width="16" height="14" rx="3"></rect><path d="M4 11h16M8 21v-3.5M16 21v-3.5"></path><circle cx="8" cy="14.5" r="1"></circle><circle cx="16" cy="14.5" r="1"></circle></svg>
+            <svg viewBox="0 0 24 24" focusable="false"><rect class="fi" x="4" y="3.5" width="16" height="14" rx="3"></rect><path d="M4 11h16M8 21v-3.5M16 21v-3.5"></path><circle cx="8" cy="14.5" r="1"></circle><circle cx="16" cy="14.5" r="1"></circle></svg>
           </span>
           <span class="bb-upload-vehicle-text">
             <span id="photoUploadVehicleLockedLabel" class="bb-upload-kicker">Foto voor voertuig</span>
@@ -1008,7 +1005,7 @@
             <span id="photoUploadVehicleLockedModel" class="bb-upload-muted"></span>
           </span>
           <span class="bb-upload-lock" aria-hidden="true">
-            <svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg>
+            <svg viewBox="0 0 24 24" focusable="false"><rect class="fi" x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg>
           </span>
         </div>
         <div id="photoUploadVehicleField" class="bb-upload-field">
@@ -1093,22 +1090,19 @@
 </div>
 
 <div id="weatherModal" class="pdf-modal" hidden role="dialog" aria-modal="true" aria-labelledby="weatherModalTitle">
-  <div class="pdf-modal-card weather-modal-card">
+  <div class="pdf-modal-card weather-modal-card bb-wx-card">
     <div class="pdf-modal-header">
       <div>
         <h3 id="weatherModalTitle">Weer op locatie</h3>
-        <p id="weatherModalSummary" class="pdf-modal-summary">Weergegevens van dezelfde bron als de weerkaart.</p>
+        <p id="weatherModalSummary" class="pdf-modal-summary">Actueel weer op de positie van het voertuig.</p>
       </div>
       <button id="weatherModalCloseBtn" class="settings-close-btn" type="button" aria-label="Sluiten">&times;</button>
     </div>
     <div id="weatherModalBody" class="pdf-modal-body weather-modal-body"></div>
-    <div class="pdf-modal-actions">
-      <button id="weatherModalDoneBtn" class="btn" type="button">Sluiten</button>
-    </div>
   </div>
 </div>
 </div>
 
-<script src="js/boot.js?v=20261130-12"></script>
+<script src="js/boot.js?v=20261130-23"></script>
 </body>
 </html>

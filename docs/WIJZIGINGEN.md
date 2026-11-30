@@ -111,3 +111,15 @@
 - **Alle toestellen:** geen inzoomen op iPhone bij invullen, dunne schuifbalken, duidelijke toetsenbordfocus, aangepaste tablet- en liggende gsm-weergave, sneller tekenen van onderdelen buiten beeld, één rustig animatieritme.
 - Alle links naar voertuigen en het Python-script verwijzen nu naar https://busbib.be (geen busbibliotheek95.pages.dev meer).
 - **Kop overal even groot:** op elke pagina (home, lijn, halte, menu, instellingen, voertuig) dezelfde kop, zodat niets verspringt. Onder 980 px (tablet/gsm) zonder grafisch paneel, compact en rustig. Zoekpagina's netjes uitgelijnd.
+- **Logo recht:** het beeldmerk (kop, welkomstscherm, welkomstvenster, voettekst) stond verschoven/scheef door een verkeerde SVG-uitsnede; nu identiek aan het origineel in alle kleurthema's.
+- **Instellingen herschreven:** alle keuzes zoals in het welkomstvenster: thema met icoonknoppen, kleurthema met kleurbolletjes, tekengrootte met "Aa"-knoppen, intervallen en tijdnotatie als knoppen, taal als chips. Werkt met muis, touch en pijltjestoetsen.
+- **Menu herschreven:** "Snel naar"-tegels (Lijn, Halte, Foto insturen, Instellingen), favoriete voertuigen met uitleg als de lijst leeg is, en een lijst "Meer" (Site-info, Feedback, Gebruiksvoorwaarden, Steun BUSBIB).
+- **Iconen in Fluent/iOS-stijl:** alle iconen op de site hebben dezelfde dunne lijn (1,6), afgeronde uiteinden en een zachte duotoon-vulling; icoonvlakken zijn zacht afgerond met een lichte verloopkleur in de themakleur.
+- **Kop opnieuw:** logo recht en mooi uitgelijnd; rechts een rustig live-overzicht (aantal voertuigen nu onderweg, bussen en trams met balkjes) in de themakleur, in plaats van de lijnentekening.
+- Lijn zoeken en Halte zoeken: minder lege ruimte bovenaan, nu dezelfde opbouw en afstanden als Menu en Instellingen.
+- **Minder dubbel:** blok 'Meer ontdekken' op de homepagina weg (zit al in de navigatie); Menu enkel nog Foto insturen en Instellingen + favorieten; voettekst zonder 'Ontdekken'-kolom en zonder 'Foto insturen'; 'Reset website' alleen nog in Instellingen (niet meer in Site-info).
+- 20261130-19: realtimekaart toont altijd knoppen naar officiële tracker (vehicletracking.delijn.be) en rittenhistoriek (businfo.be); rittenhistoriek ook op voertuigkaart op de kaart; weer-modal herschreven. Alle 7 talen.
+- 20261130-20: voertuigkaart en realtimekaart herschreven (hero met nummer en favorietknop, infovakjes, knoppen met iconen, lijnkop met vertragingslabel).
+- 20261130-21: voertuig- en realtimegegevens als lijst onder elkaar (geen blokjes), links onderaan de realtimekaart, kaart opgeschoond (vaste hoogte, nette knoppen, kleinere bronvermelding).
+- 20261130-22: restcode van menutegels Lijn/Halte zoeken verwijderd.
+- 20261130-23: lijntraject met alle haltes op lijnkaart + haltelijst per richting; 'In de buurt' op realtime kaart (voertuigen binnen 1,5 km); meldknop 'Gegevens kloppen niet?' op voertuigfiche. Alle 7 talen.
