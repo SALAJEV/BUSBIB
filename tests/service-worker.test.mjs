@@ -78,9 +78,9 @@ test("photo cache is bounded and versions are independent cache entries", async 
 
 test("versioned shell assets are served without a network request", async () => {
   const worker = await createWorker();
-  const cache = await worker.caches.open("busbib-v298");
-  await cache.put("https://busbib.test/js/app.js?v=20261201-04", new Response("cached"));
-  const response = await worker.request("https://busbib.test/js/app.js?v=20261201-04");
+  const cache = await worker.caches.open("busbib-v299");
+  await cache.put("https://busbib.test/js/app.js?v=20261201-05", new Response("cached"));
+  const response = await worker.request("https://busbib.test/js/app.js?v=20261201-05");
   assert.equal(await (await response).text(), "cached");
   assert.equal(worker.fetchCount(), 0);
 });
@@ -94,11 +94,11 @@ test("external tiles and range requests bypass service-worker caching", async ()
 
 test("activation removes old BUSBIB caches without touching other applications", async () => {
   const worker = await createWorker();
-  for (const name of ["busbib-v258", "busbib-v259", "busbib-photos-v3", "busbib-v260", "busbib-v261", "busbib-v262", "busbib-v263", "busbib-v264", "busbib-v265", "busbib-v279", "busbib-v280", "busbib-v281", "busbib-v282", "busbib-v283", "busbib-v284", "busbib-v285", "busbib-v286", "busbib-v287", "busbib-v288", "busbib-v289", "busbib-v290", "busbib-v291", "busbib-v292", "busbib-v293", "busbib-v294", "busbib-v295", "busbib-v296", "busbib-v297", "busbib-v298", "busbib-photos-v4", "other-app"]) {
+  for (const name of ["busbib-v258", "busbib-v259", "busbib-photos-v3", "busbib-v260", "busbib-v261", "busbib-v262", "busbib-v263", "busbib-v264", "busbib-v265", "busbib-v279", "busbib-v280", "busbib-v281", "busbib-v282", "busbib-v283", "busbib-v284", "busbib-v285", "busbib-v286", "busbib-v287", "busbib-v288", "busbib-v289", "busbib-v290", "busbib-v291", "busbib-v292", "busbib-v293", "busbib-v294", "busbib-v295", "busbib-v296", "busbib-v297", "busbib-v298", "busbib-v299", "busbib-photos-v4", "other-app"]) {
     await worker.caches.open(name);
   }
   let activation;
   worker.handlers.activate({ waitUntil(value) { activation = value; } });
   await activation;
-  assert.deepEqual((await worker.caches.keys()).sort(), ["busbib-photos-v4", "busbib-v298", "other-app"].sort());
+  assert.deepEqual((await worker.caches.keys()).sort(), ["busbib-photos-v4", "busbib-v299", "other-app"].sort());
 });

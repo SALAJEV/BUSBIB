@@ -58,12 +58,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <title>BUSBIB – Elk voertuig. Elk verhaal.</title>
-<link rel="stylesheet" href="css/busbib.css?v=20261201-04">
-<script src="js/config.js?v=20261201-04"></script>
+<link rel="stylesheet" href="css/busbib.css?v=20261201-05">
+<script src="js/config.js?v=20261201-05"></script>
 <script>
   var siteConfig = window.BB_SITE_CONFIG || {};
   window.BB_SITE_ENABLED = siteConfig.siteEnabled ?? 1;
-  window.BB_ASSET_VERSION = "20261201-04";
+  window.BB_ASSET_VERSION = "20261201-05";
 </script>
 </head>
 <body>
@@ -131,11 +131,17 @@
         </div>
       </div>
       <div class="header-visual bb-hero-art bb-live-card" aria-hidden="true">
-        <div class="bb-live-head">
-          <span class="bb-hero-live-dot"></span>
-          <span id="headerVisualKicker" class="header-visual-kicker">Nu live onderweg</span>
-          <span id="liveCardUpdated" class="bb-live-updated"></span>
+        <div class="bb-live-top">
+          <div class="bb-live-clock">
+            <time id="liveClock" class="bb-live-clock__time"><span data-clock="h">--</span><span class="bb-live-clock__colon">:</span><span data-clock="m">--</span></time>
+            <span id="liveClockDate" class="bb-live-clock__date"></span>
+          </div>
+          <div class="bb-live-head">
+            <span class="bb-hero-live-dot"></span>
+            <span id="headerVisualKicker" class="header-visual-kicker">Nu live onderweg</span>
+          </div>
         </div>
+        <span id="liveCardUpdated" class="bb-live-updated"></span>
         <div class="bb-live-total"><strong data-map-count="">0</strong><span id="heroStatLive">voertuigen</span></div>
         <div class="bb-live-stack" role="presentation"><span data-live-bar="bus"></span><span data-live-bar="tram"></span></div>
         <div class="bb-live-legend">
@@ -1165,6 +1171,6 @@
 </div>
 </div>
 
-<script src="js/boot.js?v=20261201-04"></script>
+<script src="js/boot.js?v=20261201-05"></script>
 </body>
 </html>

@@ -311,8 +311,9 @@ function buildUpstreamUrl(requestUrl, resource) {
       "current",
       "temperature_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m"
     );
+    upstreamUrl.searchParams.set("hourly", "temperature_2m,precipitation_probability,weather_code,is_day");
     upstreamUrl.searchParams.set("timezone", "auto");
-    upstreamUrl.searchParams.set("forecast_days", "1");
+    upstreamUrl.searchParams.set("forecast_days", "2");
     return upstreamUrl.toString();
   }
 

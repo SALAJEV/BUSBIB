@@ -1,4 +1,4 @@
-const CACHE_NAME = 'busbib-v298';
+const CACHE_NAME = 'busbib-v299';
 const PHOTO_CACHE_NAME = 'busbib-photos-v4';
 const NAVIGATION_TIMEOUT_MS = 4000;
 const PHOTO_CACHE_MAX_ENTRIES = 6; // max ± 4 MB aan foto's op het toestel
@@ -8,11 +8,11 @@ const APP_SHELL_CACHE_KEY = '/index.html';
 const CORE_ASSETS = [
   '/',
   APP_SHELL_CACHE_KEY,
-  '/css/busbib.css?v=20261201-04',
-  '/js/config.js?v=20261201-04',
-  '/js/boot.js?v=20261201-04',
-  '/js/translations.js?v=20261201-04',
-  '/js/app.js?v=20261201-04',
+  '/css/busbib.css?v=20261201-05',
+  '/js/config.js?v=20261201-05',
+  '/js/boot.js?v=20261201-05',
+  '/js/translations.js?v=20261201-05',
+  '/js/app.js?v=20261201-05',
   '/manifest.json',
   '/manifest-windows.json',
   '/media/brand/busbib-beeldmerk.svg',

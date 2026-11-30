@@ -5075,7 +5075,7 @@ function updateHomeMapKindCounts() {
   const updatedEl = document.getElementById("liveCardUpdated");
   if (updatedEl) {
     updatedEl.textContent = hasData
-      ? new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit" }).format(new Date())
+      ? getLabel("liveUpdatedAt", "Bijgewerkt om {time}").replace("{time}", new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(new Date()))
       : "";
   }
   const labels = { "": getLabel("mapKindAll", "Alles"), bus: getLabel("mapBuses", "Bussen"), tram: getLabel("mapTrams", "Trams"), other: getLabel("mapOtherVehicles", "Overig") };
@@ -7634,8 +7634,8 @@ function getWeatherPresentation(weatherCode, isDay = 1) {
     55: { iconKey: "rain", label: getLabel("weatherDrizzleHeavy", "Stevige motregen") },
     56: { iconKey: "snow", label: getLabel("weatherFreezingDrizzle", "Aanhoudende ijzel") },
     57: { iconKey: "snow", label: getLabel("weatherFreezingDrizzle", "Aanhoudende ijzel") },
-    61: { iconKey: "rain", label: getLabel("weatherRain", "Regen") },
-    63: { iconKey: "rain", label: getLabel("weatherRain", "Regen") },
+    61: { iconKey: "rain", label: getLabel("weatherRainCondition", "Regen") },
+    63: { iconKey: "rain", label: getLabel("weatherRainCondition", "Regen") },
     65: { iconKey: "rain", label: getLabel("weatherHeavyRain", "Stevige regen") },
     66: { iconKey: "snow", label: getLabel("weatherFreezingRain", "IJzel") },
     67: { iconKey: "snow", label: getLabel("weatherFreezingRain", "IJzel") },
@@ -7717,6 +7717,15 @@ function renderWeatherModal(weatherData, latitude, longitude) {
         </li>
       `).join("")}
     </ul>
+    ${(() => {
+      const hours = getWeatherHourlyForecast(weatherData, current, 12);
+      return hours.length ? `
+    <h3 class="bb-wx-hours-title">${escapeHtml(getLabel("weatherHoursLabel", "Komende uren"))}</h3>
+    <ol class="bb-wx-hours">
+      ${hours.map((hour, index) => `<li><span>${escapeHtml(index === 0 ? getLabel("weatherNow", "Nu") : hour.time)}</span>${getWeatherIconMarkup(hour.presentation.iconKey)}<strong>${escapeHtml(formatWeatherMetric(hour.temperature, "°"))}</strong><em>${hour.rain == null ? "" : `${hour.rain}%`}</em></li>`).join("")}
+    </ol>
+    <p class="bb-wx-outlook">${escapeHtml(getWeatherOutlookText(hours))}</p>` : "";
+    })()}
     <p class="bb-wx-source">${escapeHtml(getWeatherSourceText())}</p>
   `;
 }
@@ -7729,6 +7738,33 @@ function showWeatherModal() {
 
 function hideWeatherModal() {
   closeOverlayModal(weatherModalEl);
+}
+
+var weatherSelectedHour = 0;
+function getWeatherHourlyForecast(weatherData, current, limit = 8) {
+  const hourly = weatherData?.hourly;
+  if (!hourly || !Array.isArray(hourly.time)) return [];
+  const nowKey = String(current?.time || "").slice(0, 13);
+  let startIndex = nowKey ? hourly.time.findIndex((time) => String(time).slice(0, 13) >= nowKey) : 0;
+  if (startIndex < 0) startIndex = 0;
+  const result = [];
+  for (let index = startIndex; index < hourly.time.length && result.length < limit; index += 1) {
+    const rainValue = hourly.precipitation_probability?.[index];
+    result.push({
+      time: String(hourly.time[index]).slice(11, 16),
+      temperature: hourly.temperature_2m?.[index],
+      rain: typeof rainValue === "number" ? Math.round(rainValue) : null,
+      presentation: getWeatherPresentation(hourly.weather_code?.[index], hourly.is_day?.[index] ?? 1)
+    });
+  }
+  return result;
+}
+function getWeatherOutlookText(hours) {
+  if (!hours.length) return getLabel("weatherHere", "Weer waar het voertuig nu rijdt");
+  const wet = hours.slice(1).find((hour) => (hour.rain ?? 0) >= 50);
+  if ((hours[0].rain ?? 0) >= 50) return getLabel("weatherRainNow", "Neem je paraplu mee: het blijft nat.");
+  if (wet) return getLabel("weatherRainExpected", "Kans op regen rond {time}").replace("{time}", wet.time);
+  return getLabel("weatherDryAhead", "Droog de komende uren");
 }
 
 function renderWeatherBlock(weatherData, latitude, longitude) {
@@ -7759,25 +7795,83 @@ function renderWeatherBlock(weatherData, latitude, longitude) {
     return;
   }
 
+  const hours = getWeatherHourlyForecast(weatherData, current, 8);
+  const sky = presentation.iconKey;
+  const particles = (count, cls) => Array.from({ length: count }, (_, index) => `<i class="${cls}" style="--i:${index}"></i>`).join("");
+  const skyMarkup = sky === "rain" || sky === "drizzle" || sky === "storm"
+    ? particles(sky === "drizzle" ? 10 : 16, "bb-wxc__drop")
+    : sky === "snow"
+      ? particles(14, "bb-wxc__flake")
+      : sky === "moon" || (Number(current.is_day) !== 1 && sky !== "fog")
+        ? particles(10, "bb-wxc__star")
+        : particles(3, "bb-wxc__cloud");
   weatherBlockEl.innerHTML = `
-    <button class="weather-card weather-card-link" type="button" aria-label="${escapeHtml(getLabel("weatherOpenForecast", "Open weerdetails"))}">
-      <div class="weather-card-main">
-        <span class="weather-icon" aria-hidden="true">${getWeatherIconMarkup(presentation.iconKey)}</span>
-        <div class="weather-copy">
-          <div class="weather-headline-row">
-            <strong class="weather-title">${escapeHtml(presentation.label)}</strong>
-          </div>
-          <span class="weather-source">${escapeHtml(getLabel("weatherSource", "Tik voor meer weerinfo"))}</span>
-        </div>
-        <div class="weather-card-side" aria-hidden="true">
-          <span class="weather-temperature weather-temperature--inline">${escapeHtml(temperature)}</span>
-          <span class="weather-card-chevron">${getWeatherIconMarkup("arrow", "weather-svg--arrow")}</span>
-        </div>
+    <div class="bb-wxc" data-wx="${escapeHtml(sky)}" data-day="${Number(current.is_day) === 1 ? "1" : "0"}">
+      <div class="bb-wxc__sky" aria-hidden="true">${sky === "sun" || sky === "partly" ? '<i class="bb-wxc__sunglow"></i>' : ""}${skyMarkup}</div>
+      <button class="bb-wxc__now" type="button" aria-label="${escapeHtml(getLabel("weatherOpenForecast", "Open weerdetails"))}">
+        <span class="bb-wxc__icon" aria-hidden="true">${getWeatherIconMarkup(sky)}</span>
+        <span class="bb-wxc__copy">
+          <span class="bb-wxc__when"></span>
+          <strong class="bb-wxc__label"></strong>
+          <span class="bb-wxc__meta"></span>
+        </span>
+        <span class="bb-wxc__temp"></span>
+      </button>
+      ${hours.length ? `
+      <div class="bb-wxc__hours" role="listbox" aria-label="${escapeHtml(getLabel("weatherHoursLabel", "Komende uren"))}">
+        ${hours.map((hour, index) => `
+          <button class="bb-wxc__hour" type="button" role="option" data-hour="${index}" aria-selected="${index === 0 ? "true" : "false"}">
+            <span class="bb-wxc__hour-time">${escapeHtml(index === 0 ? getLabel("weatherNow", "Nu") : hour.time)}</span>
+            <span class="bb-wxc__hour-icon" aria-hidden="true">${getWeatherIconMarkup(hour.presentation.iconKey)}</span>
+            <strong class="bb-wxc__hour-temp">${escapeHtml(formatWeatherMetric(hour.temperature, "°"))}</strong>
+            <span class="bb-wxc__hour-rain" style="--p:${Math.max(0, Math.min(100, hour.rain ?? 0))}%"><span>${hour.rain == null ? "" : `${hour.rain}%`}</span></span>
+          </button>`).join("")}
+      </div>` : ""}
+      <div class="bb-wxc__foot">
+        <span class="bb-wxc__outlook">${escapeHtml(getWeatherOutlookText(hours))}</span>
+        <button class="bb-wxc__more" type="button">${escapeHtml(getLabel("weatherMore", "Meer weer"))}${getWeatherIconMarkup("arrow", "weather-svg--arrow")}</button>
       </div>
-    </button>
+    </div>
   `;
   lastWeatherRenderKey = renderKey;
-  weatherBlockEl.querySelector(".weather-card-link")?.addEventListener("click", showWeatherModal);
+  const card = weatherBlockEl.querySelector(".bb-wxc");
+  const showSlot = (index) => {
+    const hour = hours[index];
+    const isNow = !hour || index === 0;
+    const pres = isNow ? presentation : hour.presentation;
+    const temp = isNow ? current.temperature_2m : hour.temperature;
+    card.querySelector(".bb-wxc__when").textContent = isNow ? getLabel("weatherNow", "Nu") : getLabel("weatherAt", "Om {time}").replace("{time}", hour.time);
+    card.querySelector(".bb-wxc__label").textContent = pres.label;
+    card.querySelector(".bb-wxc__temp").textContent = formatWeatherMetric(temp, "°");
+    card.querySelector(".bb-wxc__icon").innerHTML = getWeatherIconMarkup(pres.iconKey);
+    const meta = isNow
+      ? [
+          typeof current.apparent_temperature === "number" ? getLabel("weatherFeelsShort", "Voelt als {temp}").replace("{temp}", formatWeatherMetric(current.apparent_temperature, "°")) : "",
+          typeof current.wind_speed_10m === "number" ? `${getLabel("weatherWind", "Wind")}\u00a0${formatWeatherMetric(current.wind_speed_10m, "\u00a0km/u")}` : ""
+        ]
+      : [hour.rain == null ? "" : getLabel("weatherRainChance", "{value} kans op neerslag").replace("{value}", `${hour.rain}%`)];
+    card.querySelector(".bb-wxc__meta").textContent = meta.filter(Boolean).join(" · ");
+    card.querySelectorAll(".bb-wxc__hour").forEach((button) => button.setAttribute("aria-selected", Number(button.dataset.hour) === index ? "true" : "false"));
+    card.querySelector(".bb-wxc__now").classList.remove("is-swap");
+    void card.offsetWidth;
+    card.querySelector(".bb-wxc__now").classList.add("is-swap");
+  };
+  showSlot(Math.min(weatherSelectedHour, Math.max(0, hours.length - 1)));
+  card.querySelectorAll(".bb-wxc__hour").forEach((button) => {
+    button.addEventListener("click", () => {
+      weatherSelectedHour = Number(button.dataset.hour) || 0;
+      showSlot(weatherSelectedHour);
+    });
+  });
+  card.querySelector(".bb-wxc__now")?.addEventListener("click", showWeatherModal);
+  card.querySelector(".bb-wxc__more")?.addEventListener("click", showWeatherModal);
+  // Zachte lichtvlek die de muis volgt (alleen met muis, niet bij verminderde beweging).
+  card.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse" || settings.reduceMotion) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${((event.clientX - rect.left) / rect.width) * 100}%`);
+    card.style.setProperty("--my", `${((event.clientY - rect.top) / rect.height) * 100}%`);
+  });
   weatherBlockEl.hidden = false;
   weatherBlockEl.setAttribute("aria-hidden", "false");
 }
@@ -14113,3 +14207,34 @@ function updateCanonicalLink() {
 });
 window.addEventListener("popstate", updateCanonicalLink);
 updateCanonicalLink();
+
+
+// ===== Klok in de live-kaart bovenaan =====
+function tickLiveClock() {
+  const clock = document.getElementById("liveClock");
+  if (!clock) return;
+  const now = new Date();
+  const locale = localeForLanguage(settings.language);
+  const pad = (value) => String(value).padStart(2, "0");
+  const hourEl = clock.querySelector('[data-clock="h"]');
+  const minuteEl = clock.querySelector('[data-clock="m"]');
+  const hour = pad(now.getHours());
+  const minute = pad(now.getMinutes());
+  if (hourEl && hourEl.textContent !== hour) hourEl.textContent = hour;
+  if (minuteEl && minuteEl.textContent !== minute) {
+    minuteEl.textContent = minute;
+    minuteEl.classList.remove("is-flip");
+    void minuteEl.offsetWidth;
+    minuteEl.classList.add("is-flip");
+  }
+  clock.setAttribute("datetime", now.toISOString());
+  const dateEl = document.getElementById("liveClockDate");
+  if (dateEl) {
+    let text = "";
+    try { text = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long" }).format(now); } catch (_) { text = now.toDateString(); }
+    if (dateEl.textContent !== text) dateEl.textContent = text;
+  }
+}
+tickLiveClock();
+setInterval(() => { if (!document.hidden) tickLiveClock(); }, 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) tickLiveClock(); });
