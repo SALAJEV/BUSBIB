@@ -13,12 +13,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="BUSBIB">
-<link rel="icon" id="faviconSvg" type="image/svg+xml" href="media/brand/icons/favicon.svg?v=4">
-<link rel="alternate icon" href="media/brand/icons/favicon.ico?v=4">
+<link rel="icon" id="faviconSvg" type="image/svg+xml" href="media/brand/icons/favicon.svg?v=5">
+<link rel="alternate icon" href="media/brand/icons/favicon.ico?v=5" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="media/brand/icons/favicon-32x32.png?v=5">
+<link rel="icon" type="image/png" sizes="16x16" href="media/brand/icons/favicon-16x16.png?v=5">
 <link rel="apple-touch-icon" id="appleTouchIcon" sizes="180x180" href="media/brand/icons/apple-touch-icon.png">
 <link rel="mask-icon" href="media/brand/icons/safari-pinned-tab.svg" color="#3d5a80">
 <meta name="msapplication-TileColor" content="#0c0e13">
-<meta name="msapplication-TileImage" content="media/brand/icons/windows-192.png">
+<meta name="msapplication-TileImage" content="media/brand/icons/tiles/square150.png">
+<meta name="msapplication-config" content="/browserconfig.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BUSBIB">
 <meta property="og:title" content="BUSBIB – Elk voertuig. Elk verhaal.">
@@ -55,12 +58,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <title>BUSBIB – Elk voertuig. Elk verhaal.</title>
-<link rel="stylesheet" href="css/busbib.css?v=20261130-24">
-<script src="js/config.js?v=20261130-24"></script>
+<link rel="stylesheet" href="css/busbib.css?v=20261130-26">
+<script src="js/config.js?v=20261130-26"></script>
 <script>
   var siteConfig = window.BB_SITE_CONFIG || {};
   window.BB_SITE_ENABLED = siteConfig.siteEnabled ?? 1;
-  window.BB_ASSET_VERSION = "20261130-24";
+  window.BB_ASSET_VERSION = "20261130-26";
 </script>
 </head>
 <body>
@@ -387,6 +390,7 @@
           <button id="footerUploadBtn" type="button" hidden>Foto insturen</button>
           <button id="footerReviewBtn" type="button">Feedback achterlaten</button>
           <button id="footerTermsBtn" type="button">Gebruiksvoorwaarden</button>
+          <a id="footerPrivacyLink" class="bb-footer-link" href="/privacy">Privacybeleid</a>
         </div>
       </nav>
     </div>
@@ -1103,6 +1107,6 @@
 </div>
 </div>
 
-<script src="js/boot.js?v=20261130-24"></script>
+<script src="js/boot.js?v=20261130-26"></script>
 </body>
 </html>

@@ -2379,9 +2379,32 @@ function isMenuLikeView(view) {
   return view === "menu" || view === "settings";
 }
 
+// Gedeelde tekst/links (share target, web+busbib:-links) omzetten naar een voertuignummer.
+const narrowSearchQuery = typeof window !== "undefined" && window.matchMedia ? window.matchMedia("(max-width: 640px)") : null;
+function applyVehicleSearchPlaceholder() {
+  if (typeof voertuigInput === "undefined" || !voertuigInput) return;
+  voertuigInput.placeholder = narrowSearchQuery?.matches
+    ? getLabel("vehiclePlaceholderShort", "Nummer of plaat")
+    : t("vehiclePlaceholder");
+}
+narrowSearchQuery?.addEventListener?.("change", applyVehicleSearchPlaceholder);
+
+function getSharedVehicleId(params) {
+  const shared = [params.get("shared"), params.get("shared_url"), params.get("shared_title")].filter(Boolean).join(" ");
+  if (!shared) return "";
+  let text = shared;
+  try { text = decodeURIComponent(shared); } catch {}
+  const fromLink = text.match(/[?&](?:vehicle|bus)=([A-Za-z0-9-]+)/i);
+  if (fromLink) return fromLink[1];
+  const fromProtocol = text.match(/web\+busbib:\/*(?:vehicle\/)?([A-Za-z0-9-]+)/i);
+  if (fromProtocol) return fromProtocol[1];
+  const number = text.match(/\b\d{3,6}\b/);
+  return number ? number[0] : "";
+}
+
 function getRouteStateFromLocation() {
   const params = new URLSearchParams(window.location.search);
-  const bus = normalize(params.get("vehicle") || params.get("bus") || "");
+  const bus = normalize(params.get("vehicle") || params.get("bus") || getSharedVehicleId(params) || "");
   const compare = normalize(params.get("compare") || "");
   const requestedView = params.get("view") || "";
   const pageViews = new Set(["halte", "lijn", "menu", "settings"]);
@@ -8263,7 +8286,8 @@ function applyStaticTranslations() {
     ["tripHistoryTitle", "tripHistoryTitle", "Rittenhistoriek"],
     ["tripHistoryText", "tripHistoryText", "Eerdere ritten op businfo.be"],
     ["homeNearbyBtnText", "nearbyTitle", "In de buurt"],
-    ["homeNearbyTitle", "nearbyTitle", "In de buurt"]
+    ["homeNearbyTitle", "nearbyTitle", "In de buurt"],
+    ["footerPrivacyLink", "footerPrivacy", "Privacybeleid"]
   ].forEach(([id, key, fallback]) => {
     const element = document.getElementById(id);
     if (element) element.textContent = getLabel(key, fallback);
@@ -8390,7 +8414,7 @@ function applyTranslations() {
   if (moreFunctionsTitleEl) moreFunctionsTitleEl.textContent = getLabel("moreFunctions", "Extra functies");
   searchBtn.title = t("search");
   searchBtn.setAttribute("aria-label", t("search"));
-  voertuigInput.placeholder = t("vehiclePlaceholder");
+  applyVehicleSearchPlaceholder();
   favoritesTitleEl.textContent = getLabel("widgetFavorites", "Favoriete voertuigen");
   settingsTitleEl.textContent = t("settings");
   if (settingsSummaryEl) settingsSummaryEl.textContent = getLabel("settingsSummary", "Stem de app af op jouw voorkeuren en manier van kijken.");

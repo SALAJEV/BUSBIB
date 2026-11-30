@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<browserconfig>
+  <msapplication>
+    <tile>
+      <square70x70logo src="/media/brand/icons/tiles/square70.png"/>
+      <square150x150logo src="/media/brand/icons/tiles/square150.png"/>
+      <wide310x150logo src="/media/brand/icons/tiles/wide310.png"/>
+      <square310x310logo src="/media/brand/icons/tiles/square310.png"/>
+      <TileColor>#0c0e13</TileColor>
+    </tile>
+    <notification>
+      <polling-uri src="/tiles/tile-1.xml"/>
+      <polling-uri2 src="/tiles/tile-2.xml"/>
+      <polling-uri3 src="/tiles/tile-3.xml"/>
+      <polling-uri4 src="/tiles/tile-4.xml"/>
+      <polling-uri5 src="/tiles/tile-5.xml"/>
+      <frequency>30</frequency>
+      <cycle>1</cycle>
+    </notification>
+  </msapplication>
+</browserconfig>

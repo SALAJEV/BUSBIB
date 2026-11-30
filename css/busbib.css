@@ -12565,3 +12565,60 @@ svg[viewBox="0 0 24 24"] .fi { fill-opacity: 0.2; }
 .bb-report-link svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 .bb-report-link svg .fi{fill:currentColor;fill-opacity:.18}
 .bb-report-link:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
+.bb-footer-col .bb-footer-link{justify-self:start;display:inline-flex;align-items:center;min-height:34px;padding:4px 0;color:var(--muted);text-decoration:none;font:500 0.92rem/1.3 "Inter",system-ui,sans-serif;transition:color 140ms ease}
+.bb-footer-col .bb-footer-link:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
+/* ===== Polish v287: geen overlappende tekst, compacter op gsm ===== */
+.bb-quick-card > *, .bb-set-text, .bb-page-head > div, .bb-vhero-copy, .bb-fact, .bb-rt-fact { min-width: 0; }
+.bb-quick-card strong, .bb-quick-card h4, .bb-quick-card span, .bb-page-head h3, .bb-page-head p,
+.bb-set-text label, .bb-set-hint, .bb-fact dd, .bb-rt-fact dd { overflow-wrap: anywhere; hyphens: auto; }
+.bb-choice--segment button { min-width: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  /* header compacter: slogan blijft, uitleg verdwijnt */
+  :root:root:root .header-bar.bb-hero { padding: 16px 16px 16px; gap: 12px; border-radius: 22px; }
+  :root:root:root .bb-hero .header-copy .bb-hero-lead { display: none; }
+  :root:root:root .bb-hero .bb-hero-slogan { font-size: 1.3rem; line-height: 1.15; margin: 10px 0 12px; }
+  :root:root:root .bb-hero .bb-logo .bb-mark, :root:root:root .bb-hero .bb-logo .bb-mark-vice { width: 38px; height: auto; }
+  :root:root:root .bb-hero .bb-logo-word { font-size: 1.3rem; }
+  :root:root:root .bb-hero input[type="search"], :root:root:root .bb-hero input[type="text"] { height: 46px; font-size: 1rem; }
+
+  /* paginakop: icoon en tekst netjes naast elkaar */
+  :root:root:root .bb-page-head { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding-bottom: 14px; margin-bottom: 12px; }
+  :root:root:root .bb-page-head .bb-page-icon { width: 44px; height: 44px; flex-basis: 44px; border-radius: 13px; margin: 0; align-self: center; }
+  :root:root:root .bb-page-head h3, :root:root:root .bb-page-head h2 { font-size: 1.3rem; line-height: 1.2; margin: 0; }
+  :root:root:root .bb-page-head p { font-size: .88rem; line-height: 1.35; margin: 2px 0 0; }
+
+  /* snelle tegels onder elkaar */
+  :root:root:root .bb-quick-grid, :root:root:root .bb-menu-quick { grid-template-columns: 1fr; gap: 8px; }
+  :root:root:root .bb-quick-card { min-height: 64px; padding: 12px 14px; gap: 12px; }
+  :root:root:root .bb-quick-icon { width: 40px; height: 40px; }
+
+  /* kaarten minder lucht */
+  :root:root:root .card { padding: 16px; border-radius: 20px; }
+  :root:root:root .card > h2 { font-size: 1.15rem; padding-bottom: 12px; margin-bottom: 12px; }
+  .bb-vhero { gap: 12px; margin: 0 0 6px; }
+  .bb-vhero .voertuignummer-display { font-size: 2rem; }
+  .bb-vhero .vehicle-id-display svg { width: 26px; height: 26px; padding: 7px; }
+  .bb-vhero .vehicle-type { font-size: .95rem; }
+  .bb-fact, .bb-rt-fact { padding: 8px 0; }
+  .bb-fact dd, .bb-rt-fact dd { font-size: .95rem; }
+
+  /* instellingen compacter */
+  :root:root:root .bb-set-row { padding: 10px 12px; gap: 10px; min-height: 0; }
+  :root:root:root .bb-set-hint { font-size: .8rem; }
+  :root:root:root .bb-set-icon { width: 34px; height: 34px; }
+  :root:root:root .bb-choice--segment button { font-size: .82rem; padding: 8px 4px; }
+  :root:root:root .bb-choice--segment button:has(svg) { min-height: 54px; }
+}
+@media (max-width: 640px) {
+  :root:root:root .bb-menu-tiles { grid-template-columns: 1fr; gap: 8px; }
+  :root:root:root .bb-menu-tile { min-height: 0; padding: 12px 14px; column-gap: 12px; }
+  :root:root:root .bb-menu-tile strong, :root:root:root .bb-menu-tile span:not(.bb-menu-tile-icon) { min-width: 0; overflow-wrap: anywhere; }
+}
+
+/* Geen foto: geen lege zijkolom, gewoon één compact vak */
+:root:root:root .vehicle-photo-layout:has(#vehiclePhotoEmptyState:not([hidden])) { display: block; }
+:root:root:root .vehicle-photo-layout:has(#vehiclePhotoEmptyState:not([hidden])) .vehicle-photo-side-panel { display: none; }
+:root:root:root .vehicle-photo-layout:has(#vehiclePhotoEmptyState:not([hidden])) .vehicle-photo-empty { min-height: 0; padding: 28px 20px; }

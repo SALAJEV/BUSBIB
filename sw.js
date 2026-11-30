@@ -1,4 +1,4 @@
-const CACHE_NAME = 'busbib-v285';
+const CACHE_NAME = 'busbib-v287';
 const PHOTO_CACHE_NAME = 'busbib-photos-v4';
 const NAVIGATION_TIMEOUT_MS = 4000;
 const PHOTO_CACHE_MAX_ENTRIES = 10; // max ± 10 MB aan foto's op het toestel
@@ -8,15 +8,15 @@ const APP_SHELL_CACHE_KEY = '/index.html';
 const CORE_ASSETS = [
   '/',
   APP_SHELL_CACHE_KEY,
-  '/css/busbib.css?v=20261130-24',
-  '/js/config.js?v=20261130-24',
-  '/js/boot.js?v=20261130-24',
-  '/js/translations.js?v=20261130-24',
-  '/js/app.js?v=20261130-24',
+  '/css/busbib.css?v=20261130-26',
+  '/js/config.js?v=20261130-26',
+  '/js/boot.js?v=20261130-26',
+  '/js/translations.js?v=20261130-26',
+  '/js/app.js?v=20261130-26',
   '/manifest.json',
   '/manifest-windows.json',
   '/media/brand/busbib-beeldmerk.svg',
-  '/media/brand/icons/favicon.svg?v=4',
+  '/media/brand/icons/favicon.svg?v=5',
   '/media/brand/icons/apple-touch-icon.png',
   '/media/brand/icons/android-chrome-192x192.png',
   '/media/icons/navicon.png',
@@ -158,6 +158,12 @@ self.addEventListener('fetch', event => {
         }).catch(() => offlineTextResponse);
       })
     );
+    return;
+  }
+
+  // Losse pagina's (zoals /privacy) zijn geen app-shell: gewoon van het netwerk halen
+  if (request.mode === 'navigate' && /^\/privacy(?:\.html)?\/?$/.test(new URL(request.url).pathname)) {
+    event.respondWith(fetch(request).catch(() => caches.match(APP_SHELL_CACHE_KEY, { ignoreSearch: true })));
     return;
   }
 

@@ -124,3 +124,5 @@
 - 20261130-22: restcode van menutegels Lijn/Halte zoeken verwijderd.
 - 20261130-23: lijntraject met alle haltes op lijnkaart + haltelijst per richting; 'In de buurt' op realtime kaart (voertuigen binnen 1,5 km); meldknop 'Gegevens kloppen niet?' op voertuigfiche. Alle 7 talen.
 - 20261130-24: website afgestemd op huisstijl 2.0: app-iconen en favicon in Standaard (grijsblauw), nieuwe deelafbeelding, theme-color, thema Paars = originele merkkleuren (#7C3AED).
+- 20261130-25: PWA klaar voor Microsoft Store: transparante Windows-iconen (16–512) en favicon.ico, uitgebreide manifests (screenshots, share target, web+busbib-links, side panel, handle_links), privacybeleid op /privacy (+ link in footer, 7 talen), Store-teksten en -afbeeldingen in docs/microsoft-store.
+- 20261130-26: grafische fixes (gsm-header compacter, kortere zoektekst, paginakoppen, menutegels onder elkaar, geen lege fotokolom, minder witruimte), Windows-tegels (browserconfig + live tegels met wisselende slogans), nieuwe Store-screenshots met echte gegevens (3103, lijn 59).

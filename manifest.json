@@ -1,20 +1,17 @@
 {
-  "name": "BUSBIB",
+  "name": "BUSBIB – Bussen en trams live",
   "short_name": "BUSBIB",
   "id": "/",
-  "lang": "nl",
+  "lang": "nl-BE",
   "dir": "ltr",
-  "description": "BUSBIB – Elk voertuig. Elk verhaal. De databank van het openbaar vervoer: zoek bussen en trams, volg ze live en bekijk gegevens, foto's en geschiedenis.",
+  "description": "Elk voertuig. Elk verhaal. BUSBIB is de databank van het openbaar vervoer in België: zoek elke bus of tram op nummer of nummerplaat, volg voertuigen live op de kaart, bekijk vertrekken per halte, het volledige traject van een lijn en de geschiedenis, foto's en gegevens van elk voertuig.",
   "start_url": "/?source=pwa",
   "scope": "/",
-  "launch_handler": {
-    "client_mode": "navigate-existing"
-  },
+  "display": "standalone",
   "display_override": [
     "standalone",
     "minimal-ui"
   ],
-  "display": "standalone",
   "orientation": "any",
   "theme_color": "#0c0e13",
   "background_color": "#0c0e13",
@@ -22,13 +19,39 @@
   "categories": [
     "transportation",
     "travel",
+    "navigation",
     "utilities"
+  ],
+  "launch_handler": {
+    "client_mode": [
+      "navigate-existing",
+      "auto"
+    ]
+  },
+  "handle_links": "preferred",
+  "edge_side_panel": {
+    "preferred_width": 480
+  },
+  "share_target": {
+    "action": "/",
+    "method": "GET",
+    "params": {
+      "title": "shared_title",
+      "text": "shared",
+      "url": "shared_url"
+    }
+  },
+  "protocol_handlers": [
+    {
+      "protocol": "web+busbib",
+      "url": "/?shared=%s"
+    }
   ],
   "shortcuts": [
     {
       "name": "Voertuig zoeken",
       "short_name": "Zoeken",
-      "description": "Zoek een bus of tram op voertuignummer",
+      "description": "Zoek een bus of tram op voertuignummer of nummerplaat",
       "url": "/?action=search&source=shortcut",
       "icons": [
         {
@@ -68,7 +91,7 @@
     {
       "name": "Lijn zoeken",
       "short_name": "Lijn",
-      "description": "Zoek een lijn en volg de voertuigen",
+      "description": "Zoek een lijn, bekijk het traject en volg de voertuigen",
       "url": "/line?source=shortcut",
       "icons": [
         {
@@ -106,6 +129,50 @@
       ]
     }
   ],
+  "screenshots": [
+    {
+      "src": "/media/brand/screenshots/wide-voertuig-dark.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Voertuigfiche met gegevens en realtime rit"
+    },
+    {
+      "src": "/media/brand/screenshots/wide-menu-dark.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Menu met favorieten en snelle acties"
+    },
+    {
+      "src": "/media/brand/screenshots/wide-instellingen-dark.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Instellingen: thema, kleur, taal en realtime"
+    },
+    {
+      "src": "/media/brand/screenshots/narrow-voertuig-dark.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Voertuigfiche op je gsm"
+    },
+    {
+      "src": "/media/brand/screenshots/narrow-menu-dark.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Menu met favorieten"
+    },
+    {
+      "src": "/media/brand/screenshots/narrow-instellingen-dark.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Instellingen"
+    }
+  ],
   "icons": [
     {
       "src": "/media/brand/icons/android-chrome-192x192.png",
@@ -126,9 +193,9 @@
       "purpose": "maskable"
     },
     {
-      "src": "/media/brand/icons/apple-touch-icon.png",
-      "sizes": "180x180",
-      "type": "image/png",
+      "src": "/media/brand/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any"
     }
   ]

@@ -3474,3 +3474,27 @@ Object.assign(window.BB_TRANSLATIONS.i18n.en, { settingsRealtime: "Real-time" })
   Object.assign(i18n.es || (i18n.es = {}), {"nearbyTitle": "Cerca", "nearbyCount": "{count} vehículos a menos de {radius}", "nearbyNone": "No hay vehículos a menos de {radius} de tu ubicación.", "nearbyUnsupported": "Tu dispositivo no puede compartir tu ubicación.", "nearbyLocating": "Buscando tu ubicación…", "nearbyDenied": "Sin acceso a tu ubicación. Permite la ubicación en el navegador.", "unknownDestination": "Destino desconocido", "lineRouteUnavailable": "El recorrido aparece cuando un vehículo circula por esta línea.", "lineRouteTowards": "Dirección {destination}", "lineRouteStops": "{count} paradas", "lineRouteDepartures": "Ver salidas", "reportWrongData": "¿Datos incorrectos? Informa de un error"});
   Object.assign(i18n.ru || (i18n.ru = {}), {"nearbyTitle": "Рядом", "nearbyCount": "{count} транспортных средств в радиусе {radius}", "nearbyNone": "В радиусе {radius} нет транспорта.", "nearbyUnsupported": "Ваше устройство не может передать местоположение.", "nearbyLocating": "Определяем ваше местоположение…", "nearbyDenied": "Нет доступа к местоположению. Разрешите его в браузере.", "unknownDestination": "Неизвестное направление", "lineRouteUnavailable": "Маршрут появится, когда по линии поедет транспорт.", "lineRouteTowards": "Направление {destination}", "lineRouteStops": "{count} остановок", "lineRouteDepartures": "Смотреть отправления", "reportWrongData": "Данные неверны? Сообщите об ошибке"});
 })();
+
+(function(){
+  const i18n = window.BB_TRANSLATIONS && window.BB_TRANSLATIONS.i18n;
+  if (!i18n) return;
+  Object.assign(i18n.nl || (i18n.nl = {}), {"footerPrivacy": "Privacybeleid"});
+  Object.assign(i18n.fr || (i18n.fr = {}), {"footerPrivacy": "Politique de confidentialité"});
+  Object.assign(i18n.en || (i18n.en = {}), {"footerPrivacy": "Privacy policy"});
+  Object.assign(i18n.de || (i18n.de = {}), {"footerPrivacy": "Datenschutz"});
+  Object.assign(i18n.pl || (i18n.pl = {}), {"footerPrivacy": "Polityka prywatności"});
+  Object.assign(i18n.es || (i18n.es = {}), {"footerPrivacy": "Política de privacidad"});
+  Object.assign(i18n.ru || (i18n.ru = {}), {"footerPrivacy": "Политика конфиденциальности"});
+})();
+
+(function(){
+  const i18n = window.BB_TRANSLATIONS && window.BB_TRANSLATIONS.i18n;
+  if (!i18n) return;
+  Object.assign(i18n.nl || (i18n.nl = {}), {"vehiclePlaceholderShort": "Nummer of plaat"});
+  Object.assign(i18n.fr || (i18n.fr = {}), {"vehiclePlaceholderShort": "Numéro ou plaque"});
+  Object.assign(i18n.en || (i18n.en = {}), {"vehiclePlaceholderShort": "Number or plate"});
+  Object.assign(i18n.de || (i18n.de = {}), {"vehiclePlaceholderShort": "Nummer/Kennzeichen"});
+  Object.assign(i18n.pl || (i18n.pl = {}), {"vehiclePlaceholderShort": "Numer lub tablica"});
+  Object.assign(i18n.es || (i18n.es = {}), {"vehiclePlaceholderShort": "Número o matrícula"});
+  Object.assign(i18n.ru || (i18n.ru = {}), {"vehiclePlaceholderShort": "Номер или госномер"});
+})();
