@@ -1,5 +1,5 @@
 {
-  "name": "BUSBIB – Bussen en trams live",
+  "name": "BUSBIB",
   "short_name": "BUSBIB",
   "id": "/",
   "lang": "nl-BE",
@@ -72,7 +72,7 @@
       "name": "Live kaart",
       "short_name": "Kaart",
       "description": "Alle voertuigen live op de kaart",
-      "url": "/?source=shortcut",
+      "url": "/map?source=shortcut",
       "icons": [
         {
           "src": "/media/icons/shortcuts/home.png",
@@ -233,6 +233,33 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    }
+  ],
+  "widgets": [
+    {
+      "name": "BUSBIB Live",
+      "short_name": "BUSBIB",
+      "description": "Hoeveel bussen en trams nu live rijden, hoeveel er op tijd zijn en elke 10 minuten een nieuwe slogan.",
+      "tag": "busbib-live",
+      "template": "busbib-live",
+      "ms_ac_template": "/widgets/busbib-live.json",
+      "data": "/api/widget",
+      "type": "application/json",
+      "screenshots": [
+        {
+          "src": "/widgets/voorbeeld-medium.png",
+          "sizes": "600x624",
+          "label": "BUSBIB Live-widget"
+        }
+      ],
+      "icons": [
+        {
+          "src": "/media/brand/icons/windows/icon-256.png",
+          "sizes": "256x256"
+        }
+      ],
+      "auth": false,
+      "update": 600
     }
   ]
 }

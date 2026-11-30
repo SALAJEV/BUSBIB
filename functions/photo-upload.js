@@ -42,9 +42,23 @@ function detectImageType(bytes) {
 }
 
 export async function onRequest({ request, env }) {
-  if (request.method !== "POST") return respond("method", 405);
   const missingBindings = ["PHOTO_UPLOADS", "TURNSTILE_SECRET", "PHOTO_UPLOAD_QUOTA", "PHOTO_UPLOAD_QUOTA_SECRET"]
     .filter(name => !env[name]);
+  // Diagnose: open https://busbib.be/photo-upload in de browser om te zien of alles ingesteld is.
+  // Toont alleen de namen van ontbrekende instellingen, nooit hun waarden.
+  if (request.method === "GET") {
+    let quotaTable = "niet gecontroleerd";
+    if (env.PHOTO_UPLOAD_QUOTA) {
+      try {
+        await env.PHOTO_UPLOAD_QUOTA.prepare("SELECT 1 FROM photo_upload_quota LIMIT 1").all();
+        quotaTable = "ok";
+      } catch (error) {
+        quotaTable = "ontbreekt: voer functions/photo-upload-quota.sql uit op de D1-database";
+      }
+    }
+    return new Response(JSON.stringify({ ready: !missingBindings.length && quotaTable === "ok", missing: missingBindings, quotaTable }, null, 2), { headers: HEADERS });
+  }
+  if (request.method !== "POST") return respond("method", 405);
   if (missingBindings.length) {
     console.error("Foto insturen niet beschikbaar: ontbrekende configuratie", missingBindings.join(", "));
     return respond("unavailable", 503);
@@ -81,7 +95,8 @@ export async function onRequest({ request, env }) {
   }
   const bytes = new Uint8Array(await photo.slice(0, 12).arrayBuffer());
   const imageType = detectImageType(bytes);
-  if (!imageType || photo.type !== imageType) return respond("image", 400);
+  // Het bestandstype zelf telt, niet wat de browser opgeeft (sommige toestellen sturen "image/jpg" of niets).
+  if (!imageType) return respond("image", 400);
 
   try {
     const verify = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {

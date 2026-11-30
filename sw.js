@@ -1,18 +1,18 @@
-const CACHE_NAME = 'busbib-v287';
+const CACHE_NAME = 'busbib-v298';
 const PHOTO_CACHE_NAME = 'busbib-photos-v4';
 const NAVIGATION_TIMEOUT_MS = 4000;
-const PHOTO_CACHE_MAX_ENTRIES = 10; // max ± 10 MB aan foto's op het toestel
-const PHOTO_CACHE_MAX_BYTES = 1024 * 1024;
+const PHOTO_CACHE_MAX_ENTRIES = 6; // max ± 4 MB aan foto's op het toestel
+const PHOTO_CACHE_MAX_BYTES = 700 * 1024;
 let photoCacheWrite = Promise.resolve();
 const APP_SHELL_CACHE_KEY = '/index.html';
 const CORE_ASSETS = [
   '/',
   APP_SHELL_CACHE_KEY,
-  '/css/busbib.css?v=20261130-26',
-  '/js/config.js?v=20261130-26',
-  '/js/boot.js?v=20261130-26',
-  '/js/translations.js?v=20261130-26',
-  '/js/app.js?v=20261130-26',
+  '/css/busbib.css?v=20261201-04',
+  '/js/config.js?v=20261201-04',
+  '/js/boot.js?v=20261201-04',
+  '/js/translations.js?v=20261201-04',
+  '/js/app.js?v=20261201-04',
   '/manifest.json',
   '/manifest-windows.json',
   '/media/brand/busbib-beeldmerk.svg',
@@ -110,6 +110,7 @@ self.addEventListener('activate', event => {
       await Promise.all(requests.filter(request => !keep.has(request.url) && !isExternalLibraryRequest(request.url)).map(request => cache.delete(request)));
     }).then(() => self.registration.navigationPreload?.enable().catch(() => {}))
       .then(() => self.clients.claim())
+      .then(() => refreshAllWidgets().catch(() => {}))
   );
 });
 
@@ -257,4 +258,103 @@ self.addEventListener('fetch', event => {
       }).catch(() => offlineTextResponse))
     );
   }
+});
+
+// ===== Windows 11-widget "BUSBIB Live" =====
+const WIDGET_TAG = 'busbib-live';
+const WIDGET_UPDATE_MS = 10 * 60 * 1000;
+
+async function renderWidget(widget) {
+  if (!self.widgets || !widget?.definition) return;
+  const { tag, msAcTemplate, data } = widget.definition;
+  const [template, payload] = await Promise.all([
+    fetch(msAcTemplate, { cache: 'no-store' }).then(r => r.text()),
+    fetch(data, { cache: 'no-store' }).then(r => r.text())
+  ]);
+  await self.widgets.updateByTag(tag, { template, data: payload });
+}
+
+async function refreshAllWidgets() {
+  if (!self.widgets) return;
+  const widget = await self.widgets.getByTag(WIDGET_TAG).catch(() => null);
+  if (widget) await renderWidget(widget);
+}
+
+self.addEventListener('widgetinstall', event => {
+  event.waitUntil((async () => {
+    await renderWidget(event.widget);
+    try {
+      if (self.registration.periodicSync) {
+        await self.registration.periodicSync.register(WIDGET_TAG, { minInterval: WIDGET_UPDATE_MS });
+      }
+    } catch (_) {}
+  })());
+});
+
+self.addEventListener('widgetresume', event => {
+  event.waitUntil(renderWidget(event.widget));
+});
+
+self.addEventListener('widgetuninstall', event => {
+  event.waitUntil((async () => {
+    try {
+      const remaining = await self.widgets.getByTag(WIDGET_TAG);
+      if ((!remaining || !remaining.instances?.length) && self.registration.periodicSync) {
+        await self.registration.periodicSync.unregister(WIDGET_TAG);
+      }
+    } catch (_) {}
+  })());
+});
+
+self.addEventListener('widgetclick', event => {
+  const urls = { open: '/?source=widget', search: '/?action=search&source=widget' };
+  if (event.action === 'refresh') {
+    event.waitUntil(refreshAllWidgets());
+    return;
+  }
+  const target = urls[event.action] || urls.open;
+  event.waitUntil((async () => {
+    const windows = await clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const existing = windows.find(c => new URL(c.url).origin === self.location.origin);
+    if (existing) {
+      await existing.focus();
+      if ('navigate' in existing) await existing.navigate(target);
+    } else {
+      await clients.openWindow(target);
+    }
+  })());
+});
+
+self.addEventListener('periodicsync', event => {
+  if (event.tag === WIDGET_TAG) event.waitUntil(refreshAllWidgets());
+});
+
+// ===== Achtergrond: badge met meldingen voor favoriete lijnen =====
+async function refreshAlertBadge() {
+  if (!self.navigator || !('setAppBadge' in self.navigator)) return;
+  const state = await caches.open('bbstate-v1');
+  const stored = await state.match('/__bb/favorite-lines.json');
+  const ids = stored ? await stored.json().catch(() => []) : [];
+  if (!ids.length) { await self.navigator.clearAppBadge().catch(() => {}); return; }
+  const norm = (v) => String(v || '').trim().toLowerCase();
+  const wanted = new Set(ids.map(norm));
+  const response = await fetch('/api?resource=gtfsalerts&format=json', { cache: 'no-store' });
+  if (!response.ok) return;
+  const data = await response.json();
+  const entities = Array.isArray(data?.entity) ? data.entity : Array.isArray(data?.entities) ? data.entities : [];
+  const now = Date.now() / 1000;
+  const count = entities.filter((entity) => {
+    const alert = entity?.alert;
+    if (!alert) return false;
+    const periods = alert.activePeriod || alert.active_period || [];
+    if (periods.length && !periods.some((p) => (!p.start || Number(p.start) <= now) && (!p.end || Number(p.end) >= now))) return false;
+    const selectors = alert.informedEntity || alert.informed_entity || [];
+    return selectors.some((s) => wanted.has(norm(s.routeId || s.route_id || s.trip?.routeId || s.trip?.route_id)));
+  }).length;
+  if (count > 0) await self.navigator.setAppBadge(count).catch(() => {});
+  else await self.navigator.clearAppBadge().catch(() => {});
+}
+
+self.addEventListener('periodicsync', (event) => {
+  if (event.tag === 'busbib-alerts') event.waitUntil(refreshAlertBadge().catch(() => {}));
 });

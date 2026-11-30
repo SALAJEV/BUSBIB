@@ -56,7 +56,10 @@ test("photo uploads require valid input, consent and verified Turnstile", async 
   let verification = { success: true, hostname: "busbib.be" };
   globalThis.fetch = async () => Response.json(verification);
   try {
-    assert.equal((await onRequest({ request: new Request(`${origin}/photo-upload`), env })).status, 405);
+    const diagnose = await onRequest({ request: new Request(`${origin}/photo-upload`), env });
+    assert.equal(diagnose.status, 200);
+    assert.deepEqual((await diagnose.json()).missing, []);
+    assert.equal((await onRequest({ request: new Request(`${origin}/photo-upload`, { method: "PUT", body: "x" }), env })).status, 405);
     assert.equal((await onRequest({ request: makeRequest(), env: {} })).status, 503);
     assert.equal((await onRequest({ request: makeRequest({ origin: "https://example.com" }), env })).status, 403);
     assert.equal((await onRequest({ request: makeRequest({ noConsent: true }), env })).status, 400);

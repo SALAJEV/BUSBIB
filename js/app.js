@@ -200,7 +200,6 @@ const homeFavoriteLinesEl = document.getElementById("homeFavoriteLines");
 const homeFavoriteStopsEl = document.getElementById("homeFavoriteStops");
 const homePhotoWidgetEl = document.getElementById("homePhotoWidget");
 const homePhotoWidgetListEl = document.getElementById("homePhotoWidgetList");
-const photoWidgetChoicesEl = document.getElementById("photoWidgetChoices");
 const showFavoriteWidgetToggle = document.getElementById("showFavoriteWidgetToggle");
 const showPhotoWidgetToggle = document.getElementById("showPhotoWidgetToggle");
 const favoriteAlertsPanelEl = document.getElementById("favoriteAlertsPanel");
@@ -2157,8 +2156,9 @@ function registerOverlayModal(modalEl) {
   vehiclePhotoViewerEl,
   termsModalEl,
   weatherModalEl,
-  funnyModalEl
-].forEach(registerOverlayModal);
+  funnyModalEl,
+  document.getElementById("photoWidgetModal")
+].filter(Boolean).forEach(registerOverlayModal);
 
 if ("inert" in favoritesPanelEl) {
   if (usesOverlayCompatibilityMode()) {
@@ -2372,7 +2372,7 @@ function closeTransientOverlays() {
   hideFunnyModal();
 }
 
-const PAGE_PATHS = { home: "/", lijn: "/line", halte: "/stop", menu: "/menu", settings: "/settings" };
+const PAGE_PATHS = { home: "/", kaart: "/map", lijn: "/line", halte: "/stop", menu: "/menu", settings: "/settings" };
 
 // Menu en Instellingen delen één paneel, maar zijn aparte pagina's met een eigen adres.
 function isMenuLikeView(view) {
@@ -2387,7 +2387,15 @@ function applyVehicleSearchPlaceholder() {
     ? getLabel("vehiclePlaceholderShort", "Nummer of plaat")
     : t("vehiclePlaceholder");
 }
-narrowSearchQuery?.addEventListener?.("change", applyVehicleSearchPlaceholder);
+narrowSearchQuery?.addEventListener?.("change", () => {
+  applyVehicleSearchPlaceholder();
+  const pwSearchEl = document.getElementById("photoWidgetSearch");
+  if (pwSearchEl) pwSearchEl.placeholder = getLabel("widgetSearchPlaceholder", "Nummer of model, bv. 4452 of Citaro");
+  const randomBtnEl = document.getElementById("randomVehicleBtn");
+  if (randomBtnEl) { const label = getLabel("randomVehicle", "Verras me: willekeurig voertuig"); randomBtnEl.title = label; randomBtnEl.setAttribute("aria-label", label); }
+  const findInput = document.getElementById("homeMapFindInput");
+  if (findInput) findInput.placeholder = narrowSearchQuery.matches ? getLabel("mapFindPlaceholderShort", "Bv. 2154") : getLabel("mapFindPlaceholder", "Zoek op de kaart, bv. 2154");
+});
 
 function getSharedVehicleId(params) {
   const shared = [params.get("shared"), params.get("shared_url"), params.get("shared_title")].filter(Boolean).join(" ");
@@ -2404,10 +2412,11 @@ function getSharedVehicleId(params) {
 
 function getRouteStateFromLocation() {
   const params = new URLSearchParams(window.location.search);
-  const bus = normalize(params.get("vehicle") || params.get("bus") || getSharedVehicleId(params) || "");
+  const seoVehicleMatch = /^\/(?:bus|tram)\/([^/]+)\/?$/i.exec(window.location.pathname);
+  const bus = normalize(params.get("vehicle") || params.get("bus") || getSharedVehicleId(params) || (seoVehicleMatch ? decodeURIComponent(seoVehicleMatch[1]) : "") || "");
   const compare = normalize(params.get("compare") || "");
   const requestedView = params.get("view") || "";
-  const pageViews = new Set(["halte", "lijn", "menu", "settings"]);
+  const pageViews = new Set(["kaart", "halte", "lijn", "menu", "settings"]);
   const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
   const pathView = Object.keys(PAGE_PATHS).find((view) => PAGE_PATHS[view] === pathname);
   const view = bus
@@ -2436,7 +2445,7 @@ function getCurrentRouteState() {
 }
 
 function buildUrlForRouteState(routeState = {}) {
-  const pageViews = new Set(["halte", "lijn", "menu", "settings"]);
+  const pageViews = new Set(["kaart", "halte", "lijn", "menu", "settings"]);
   const normalizedState = {
     view: pageViews.has(routeState.view) ? routeState.view : routeState.bus ? "vehicle" : "home",
     bus: normalize(routeState.bus || ""),
@@ -2457,6 +2466,13 @@ function buildUrlForRouteState(routeState = {}) {
   }
 
   url.pathname = PAGE_PATHS[normalizedState.view] || PAGE_PATHS.home;
+  if (normalizedState.view === "vehicle" && normalizedState.bus) {
+    // Vindbare adressen: /bus/689030 en /tram/6002 (oude ?vehicle=-links blijven werken).
+    const seoVehicle = typeof findVehicleFromGtfsVehicleId === "function" ? findVehicleFromGtfsVehicleId(normalizedState.bus) : null;
+    const seoId = cleanText(seoVehicle?.Voertuignummer) || normalizedState.bus;
+    url.pathname = `/${seoVehicle?.Voertuigsoort === "tram" ? "tram" : "bus"}/${encodeURIComponent(seoId)}`;
+    url.searchParams.delete("vehicle");
+  }
   url.searchParams.delete("view");
   if (normalizedState.view !== "lijn") url.searchParams.delete("route");
   if (normalizedState.view !== "halte") url.searchParams.delete("stop");
@@ -2488,7 +2504,7 @@ function updateUrlState(mode = "replace") {
 }
 
 function navigateToPage(view) {
-  const pageViews = new Set(["home", "halte", "lijn", "menu", "settings"]);
+  const pageViews = new Set(["home", "kaart", "halte", "lijn", "menu", "settings"]);
   if (!pageViews.has(view)) return;
   const nextState = { view, bus: "", compare: "" };
   const currentState = getCurrentRouteState();
@@ -2550,6 +2566,7 @@ function setCurrentPageView(view) {
   });
   const navButtonsByView = {
     home: navHomeBtn,
+    kaart: document.getElementById("navMapBtn"),
     halte: navHalteBtn,
     lijn: navLineBtn,
     menu: navMoreBtn
@@ -4058,9 +4075,58 @@ function formatPhotoUploadSize(bytes) {
 
 function getPhotoUploadFileProblem(file) {
   if (!(file instanceof File) || !file.size) return getLabel("uploadChooseFile", "Kies een foto om in te sturen.");
-  if (!PHOTO_UPLOAD_TYPES.includes(file.type)) return getLabel("uploadWrongType", "Dit bestandstype wordt niet ondersteund. Kies een JPEG-, PNG- of WebP-foto.");
-  if (file.size > PHOTO_UPLOAD_MAX_BYTES) return getLabel("uploadTooLarge", "Deze foto is groter dan 8 MB. Kies een kleinere versie.");
+  // Grote foto's en iPhone-foto's (HEIC) worden voor het versturen automatisch omgezet naar JPEG.
+  const looksLikeImage = /^image\//i.test(file.type) || /\.(jpe?g|png|webp|heic|heif|avif|gif|bmp)$/i.test(file.name || "");
+  if (!looksLikeImage) return getLabel("uploadWrongType", "Dit bestandstype wordt niet ondersteund. Kies een JPEG-, PNG- of WebP-foto.");
+  if (file.size > PHOTO_UPLOAD_SOURCE_MAX_BYTES) return getLabel("uploadTooLarge", "Deze foto is groter dan 8 MB. Kies een kleinere versie.");
   return "";
+}
+
+const PHOTO_UPLOAD_SOURCE_MAX_BYTES = 60 * 1024 * 1024;
+const PHOTO_UPLOAD_MAX_SIDE = 4000;
+async function decodePhotoForUpload(file) {
+  if (typeof createImageBitmap === "function") {
+    try { return await createImageBitmap(file, { imageOrientation: "from-image" }); } catch (_) { /* terugvallen op <img> */ }
+  }
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.decoding = "async";
+    await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = url; });
+    return img;
+  } finally {
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+  }
+}
+// Zorgt dat de foto altijd een JPEG/PNG/WebP onder 8 MB is, zodat de server ze aanvaardt.
+async function preparePhotoForUpload(file) {
+  if (PHOTO_UPLOAD_TYPES.includes(file.type) && file.size <= PHOTO_UPLOAD_MAX_BYTES) return file;
+  let source;
+  try { source = await decodePhotoForUpload(file); } catch (_) { const error = new Error("decode"); error.photoUploadError = "image"; throw error; }
+  const width = source.naturalWidth || source.width;
+  const height = source.naturalHeight || source.height;
+  if (!width || !height) { const error = new Error("decode"); error.photoUploadError = "image"; throw error; }
+  let scale = Math.min(1, PHOTO_UPLOAD_MAX_SIDE / Math.max(width, height));
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(width * scale));
+    canvas.height = Math.max(1, Math.round(height * scale));
+    const context = canvas.getContext("2d");
+    context.fillStyle = "#ffffff";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(source, 0, 0, canvas.width, canvas.height);
+    const quality = attempt === 0 ? 0.9 : 0.85;
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", quality));
+    if (blob && blob.size <= PHOTO_UPLOAD_MAX_BYTES) {
+      try { source.close?.(); } catch (_) {}
+      const baseName = String(file.name || "foto").replace(/\.[^.]+$/, "") || "foto";
+      return new File([blob], `${baseName}.jpg`, { type: "image/jpeg", lastModified: Date.now() });
+    }
+    scale *= 0.75;
+  }
+  const error = new Error("too-large");
+  error.photoUploadError = "size";
+  throw error;
 }
 
 function renderPhotoUploadPreview() {
@@ -4427,6 +4493,7 @@ function updateDocumentTitle(vehicleId = "") {
     return;
   }
   const pageTitleByView = {
+    kaart: document.getElementById("navMapText"),
     halte: haltModuleTitleEl,
     lijn: lineSearchTitleEl,
     menu: morePanelTitleEl,
@@ -4742,7 +4809,8 @@ async function applyRouteStateFromLocation() {
     }
 
     setCurrentPageView(routeState.view === "vehicle" ? "home" : routeState.view);
-    setHomeGtfsMapVisible(routeState.view === "home" || isMobileMenuOverlay());
+    if (routeState.view === "home") resetHomeMapFiltersForWidget();
+    setHomeGtfsMapVisible(routeState.view === "home" || routeState.view === "kaart" || isMobileMenuOverlay(), routeState.view === "kaart");
     if (routeState.view === "halte") prepareHalteSearchPage();
     if (routeState.view === "lijn") prepareLineSearchPage();
     if (linkedRoute) {
@@ -4821,7 +4889,8 @@ function positionHomeGtfsVehicleCard() {
 const homeMapViewState = { kind: "", followId: "" };
 
 function getHomeMapSnapshotKind(snapshot) {
-  return snapshot?.vehicle ? getVehicleKind(snapshot.vehicle) : "unknown";
+  // Alle trams staan in de tramlijst; elk voertuig dat daar niet in staat, is een bus.
+  return snapshot?.vehicle ? getVehicleKind(snapshot.vehicle) : "bus";
 }
 
 function getHomeMapFavoriteId(snapshot) {
@@ -4853,7 +4922,7 @@ function buildVehicleMapPopup(snapshot) {
   const updatedText = formatRealtimeTimestampForUi(snapshot.updatedAt);
   const ageText = formatRealtimeAge(snapshot.updatedAt);
   const kind = getHomeMapSnapshotKind(snapshot);
-  const kindLabel = kind === "tram" ? getLabel("mapTram", "Tram") : kind === "bus" ? getLabel("mapBus", "Bus") : getLabel("mapUnknownKind", "Onbekend voertuig");
+  const kindLabel = kind === "tram" ? getLabel("mapTram", "Tram") : getLabel("mapBus", "Bus");
   const isFollowing = homeMapViewState.followId && normalizeLookup(homeMapViewState.followId) === normalizeLookup(vehicleLinkId);
   const isFavorite = favorites.includes(getHomeMapFavoriteId(snapshot));
   const closeLabel = getLabel("close", "Sluiten");
@@ -4861,9 +4930,9 @@ function buildVehicleMapPopup(snapshot) {
   return `
     <div class="bb-vcard" data-card-vehicle-id="${escapeHtml(vehicleLinkId)}">
       <div class="bb-vcard-head">
-        <span class="bb-vcard-kind" title="${escapeHtml(kindLabel)}">${snapshot.vehicle ? buildVehicleKindIconMarkup(snapshot.vehicle) : icon('<rect class="fi" x="5" y="3.5" width="14" height="14" rx="3"/><path d="M5 11h14M8.5 21v-3.5m7 3.5v-3.5"/>')}</span>
+        <span class="bb-vcard-kind" title="${escapeHtml(kindLabel)}">${buildVehicleKindIconMarkup(snapshot.vehicle || snapshot.vehicleId)}</span>
         <span class="bb-vcard-title">
-          <strong>${buildVehicleIdMarkup(snapshot.vehicle || snapshot.vehicleId, snapshot.displayVehicleId || snapshot.vehicleId)}</strong>
+          <strong>${escapeHtml(snapshot.displayVehicleId || getVehicleDisplayId(snapshot.vehicle || snapshot.vehicleId) || snapshot.vehicleId)}</strong>
           <span>${escapeHtml(kindLabel)} · ${escapeHtml(modelText)}</span>
         </span>
         <button type="button" class="vehicle-card-close bb-vcard-close" data-vehicle-card-close aria-label="${escapeHtml(closeLabel)}" title="${escapeHtml(closeLabel)}">
@@ -4961,24 +5030,55 @@ function syncHomeMapKindButtons() {
   });
 }
 
+let liveCardShownTotal = 0;
+function animateLiveCardNumber(element, target) {
+  const start = liveCardShownTotal;
+  liveCardShownTotal = target;
+  const locale = document.documentElement.lang || "nl";
+  if (settings.reduceMotion || !start || start === target || typeof requestAnimationFrame !== "function") {
+    element.textContent = target.toLocaleString(locale);
+    return;
+  }
+  const began = performance.now();
+  const step = (now) => {
+    const t = Math.min(1, (now - began) / 700);
+    const eased = 1 - Math.pow(1 - t, 3);
+    element.textContent = Math.round(start + (target - start) * eased).toLocaleString(locale);
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
 function updateHomeMapKindCounts() {
-  const counts = { "": homeGtfsMapSnapshots.length, bus: 0, tram: 0 };
+  const counts = { "": homeGtfsMapSnapshots.length, bus: 0, tram: 0, other: 0 };
   homeGtfsMapSnapshots.forEach((snapshot) => {
     const kind = getHomeMapSnapshotKind(snapshot);
-    if (kind in counts) counts[kind] += 1;
+    counts[kind === "tram" ? "tram" : "bus"] += 1;
   });
+  const hasData = counts[""] > 0;
+  const locale = document.documentElement.lang || "nl";
   document.querySelectorAll("[data-map-count]").forEach((element) => {
     const kind = element.getAttribute("data-map-count") || "";
     const value = counts[kind] ?? 0;
-    // In de kop een streepje zolang er nog geen live gegevens zijn
-    element.textContent = !counts[""] && element.closest(".bb-live-card") ? "–" : value.toLocaleString(document.documentElement.lang || "nl");
+    const inLiveCard = Boolean(element.closest(".bb-live-card"));
+    if (inLiveCard && !hasData) { element.textContent = "–"; return; }
+    if (inLiveCard && kind === "") { animateLiveCardNumber(element, value); return; }
+    element.textContent = value.toLocaleString(locale);
   });
   document.querySelectorAll("[data-live-bar]").forEach((bar) => {
     const kind = bar.getAttribute("data-live-bar");
-    const share = counts[""] ? Math.round((counts[kind] / counts[""]) * 100) : 0;
+    const share = hasData ? (counts[kind] / counts[""]) * 100 : 0;
     bar.style.width = `${share}%`;
   });
-  const labels = { "": getLabel("mapKindAll", "Alles"), bus: getLabel("mapBuses", "Bussen"), tram: getLabel("mapTrams", "Trams") };
+  const card = document.querySelector(".bb-live-card");
+  card?.classList.toggle("is-waiting", !hasData);
+  const updatedEl = document.getElementById("liveCardUpdated");
+  if (updatedEl) {
+    updatedEl.textContent = hasData
+      ? new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit" }).format(new Date())
+      : "";
+  }
+  const labels = { "": getLabel("mapKindAll", "Alles"), bus: getLabel("mapBuses", "Bussen"), tram: getLabel("mapTrams", "Trams"), other: getLabel("mapOtherVehicles", "Overig") };
   document.querySelectorAll("[data-map-kind-label]").forEach((element) => {
     element.textContent = labels[element.getAttribute("data-map-kind-label") || ""];
   });
@@ -4996,6 +5096,7 @@ function updateHomeMapFollowBar() {
 
 function setHomeMapFollow(vehicleLinkId) {
   homeMapViewState.followId = vehicleLinkId || "";
+  void setScreenWakeLock(Boolean(homeMapViewState.followId));
   updateHomeMapFollowBar();
   const cardEl = document.getElementById("homeGtfsVehicleCard");
   const snapshot = homeMapViewState.followId ? findHomeMapSnapshot(homeMapViewState.followId) : null;
@@ -5081,9 +5182,18 @@ function closeHomeGtfsVehicleCard() {
   cardEl.replaceChildren();
 }
 
-function setHomeGtfsMapVisible(visible) {
+// Op de startpagina is de kaart een compacte widget; op /map de volledige kaart met filters.
+function resetHomeMapFiltersForWidget() {
+  if (!homeMapViewState.kind && !homeMapModelFilterEl?.value) return;
+  homeMapViewState.kind = "";
+  if (homeMapModelFilterEl) homeMapModelFilterEl.value = "";
+  syncHomeMapKindButtons();
+  void applyHomeMapFilter().catch(() => {});
+}
+
+function setHomeGtfsMapVisible(visible, force = false) {
   if (!homeGtfsMapPanelEl) return;
-  const shouldShow = visible && settings.showHomeRealtimeMap;
+  const shouldShow = visible && (force || settings.showHomeRealtimeMap);
   const wasHidden = homeGtfsMapPanelEl.hidden;
   if (!shouldShow) closeMapFullscreen(homeGtfsMapPanelEl);
   homeGtfsMapPanelEl.hidden = !shouldShow;
@@ -5103,6 +5213,7 @@ function setHomeGtfsMapVisible(visible) {
 function addPublicTransportTileLayer(mapInstance) {
   if (!mapInstance || !window.L) return null;
   const L = window.L;
+  mapInstance.attributionControl?.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener noreferrer">Leaflet</a>');
   const publicTransportLayer = L.tileLayer(PUBLIC_TRANSPORT_TILE_URL, {
     attribution: PUBLIC_TRANSPORT_TILE_ATTRIBUTION,
     maxZoom: 18,
@@ -5126,6 +5237,18 @@ function addPublicTransportTileLayer(mapInstance) {
 }
 
 // Kaarten mogen de paginascroll niet vangen: wiel zoomt pas met Ctrl, slepen op touch vraagt twee vingers.
+function isTouchMapDevice() {
+  return !!(window.L?.Browser?.mobile || window.matchMedia?.("(pointer: coarse)").matches);
+}
+
+// Op aanraakschermen sleep je normaal met twee vingers (zodat de pagina gewoon scrolt).
+// Op volledig scherm is er niets om te scrollen, dus dan werkt de kaart met één vinger.
+function setMapFullscreenTouch(mapInstance, active) {
+  if (!mapInstance?.dragging || !isTouchMapDevice()) return;
+  if (active) mapInstance.dragging.enable();
+  else mapInstance.dragging.disable();
+}
+
 function getScrollFriendlyMapOptions() {
   const isTouch = !!(window.L?.Browser?.mobile || window.matchMedia?.("(pointer: coarse)").matches);
   return {
@@ -5194,6 +5317,7 @@ function closeMapFullscreen(container) {
     const mapInstance = container === homeGtfsMapPanelEl || container === homeGtfsMapEl
       ? homeGtfsMap
       : lineSearchMaps.find((entry) => entry.container === container)?.map || map;
+    setMapFullscreenTouch(mapInstance, false);
     window.requestAnimationFrame(() => {
       if (mapInstance?._loaded) mapInstance.invalidateSize(false);
       if (mapInstance === homeGtfsMap) positionHomeGtfsVehicleCard();
@@ -5212,6 +5336,7 @@ function addMapFullscreenControl(mapInstance, fullscreenContainer = mapInstance.
     const active = document.fullscreenElement === container || container.classList.contains("map-fullscreen-fallback");
     syncMapFullscreenPage();
     updateMapFullscreenButton(button, active);
+    setMapFullscreenTouch(mapInstance, active);
     window.requestAnimationFrame(() => {
       if (mapInstance._loaded) mapInstance.invalidateSize(false);
       if (mapInstance === homeGtfsMap) positionHomeGtfsVehicleCard();
@@ -5431,8 +5556,7 @@ async function renderHomeGtfsMap(snapshots) {
 }
 
 function getHomeMapModelKey(snapshot) {
-  const kind = snapshot.vehicle ? getVehicleKind(snapshot.vehicle) : "unknown";
-  return JSON.stringify([kind, cleanText(snapshot.type)]);
+  return JSON.stringify([getHomeMapSnapshotKind(snapshot), cleanText(snapshot.type)]);
 }
 
 function updateHomeMapFilterOptions() {
@@ -5446,13 +5570,12 @@ function updateHomeMapFilterOptions() {
   if (homeMapFilterLabelEl) homeMapFilterLabelEl.textContent = getLabel("mapFilterModel", "Filter op voertuigmodel");
   const kinds = [
     ["bus", getLabel("mapBuses", "Bussen")],
-    ["tram", getLabel("mapTrams", "Trams")],
-    ["unknown", getLabel("mapUnknownKind", "Onbekend voertuig")]
+    ["tram", getLabel("mapTrams", "Trams")]
   ];
   for (const [kind, label] of kinds) {
     const models = new Map();
     for (const snapshot of homeGtfsMapSnapshots) {
-      const snapshotKind = snapshot.vehicle ? getVehicleKind(snapshot.vehicle) : "unknown";
+      const snapshotKind = getHomeMapSnapshotKind(snapshot);
       if (snapshotKind !== kind) continue;
       const model = cleanText(snapshot.type);
       models.set(getHomeMapModelKey(snapshot), model || getLabel("unknownVehicleModel", "Onbekend voertuigmodel"));
@@ -8287,11 +8410,14 @@ function applyStaticTranslations() {
     ["tripHistoryText", "tripHistoryText", "Eerdere ritten op businfo.be"],
     ["homeNearbyBtnText", "nearbyTitle", "In de buurt"],
     ["homeNearbyTitle", "nearbyTitle", "In de buurt"],
-    ["footerPrivacyLink", "footerPrivacy", "Privacybeleid"]
+    ["footerPrivacyLink", "footerPrivacy", "Privacybeleid"],
+    ["navMapText", "navMap", "Live kaart"],
+    ["homeMapOpenFullText", "mapOpenFull", "Volledige kaart"]
   ].forEach(([id, key, fallback]) => {
     const element = document.getElementById(id);
     if (element) element.textContent = getLabel(key, fallback);
   });
+  applyExtraTranslations();
   const haltecodeErrorEl = document.getElementById("haltecodeError");
   if (haltecodeErrorEl) haltecodeErrorEl.textContent = getLabel("haltSearchInvalid", "Voer een haltecode of haltenaam in.");
   const favoriteAlertsTitleEl = document.getElementById("favoriteAlertsTitle");
@@ -8336,7 +8462,7 @@ function applySettingsHintTranslations() {
   });
   updatePhotoUploadModalCopy();
   const findInput = document.getElementById("homeMapFindInput");
-  if (findInput) findInput.placeholder = getLabel("mapFindPlaceholder", "Zoek op de kaart, bv. 2154");
+  if (findInput) findInput.placeholder = narrowSearchQuery?.matches ? getLabel("mapFindPlaceholderShort", "Bv. 2154") : getLabel("mapFindPlaceholder", "Zoek op de kaart, bv. 2154");
   const findLabel = document.getElementById("homeMapFindLabel");
   if (findLabel) findLabel.textContent = getLabel("mapFindLabel", "Voertuig zoeken op de kaart");
   document.getElementById("homeMapFindBtn")?.setAttribute("aria-label", getLabel("mapFindLabel", "Voertuig zoeken op de kaart"));
@@ -8373,7 +8499,7 @@ function applyTranslations() {
   const heroMapTextEl = document.getElementById("heroMapText");
   if (heroMapTextEl) heroMapTextEl.textContent = getLabel("heroMap", "Live kaart");
   const heroStatLiveEl = document.getElementById("heroStatLive");
-  if (heroStatLiveEl) heroStatLiveEl.textContent = getLabel("heroLive", "live");
+  if (heroStatLiveEl) heroStatLiveEl.textContent = getLabel("heroLiveVehicles", "voertuigen onderweg");
   if (installBtn) installBtn.textContent = t("install");
   const menuLabel = getLabel("menu", "Menu");
   if (primaryNavigationEl) primaryNavigationEl.setAttribute("aria-label", getLabel("primaryNavigation", "Hoofdnavigatie"));
@@ -8480,7 +8606,10 @@ function applyTranslations() {
     ["settingsWidgetsTitle", "widgetsTitle", "Widgets op de startpagina"],
     ["showFavoriteWidgetLabel", "widgetFavorites", "Favoriete voertuigen"],
     ["showPhotoWidgetLabel", "widgetPhotos", "Voertuigen met foto"],
-    ["photoWidgetChoiceLabel", "widgetPhotoChoices", "Kies maximaal drie voertuigen met foto"],
+    ["photoWidgetChoiceLabel", "widgetChooseVehicles", "Voertuigen kiezen"],
+    ["photoWidgetModalTitle", "widgetPhotoTitle", "Voertuigen in beeld"],
+    ["photoWidgetSearchLabel", "widgetSearchLabel", "Voertuig met foto zoeken"],
+    ["photoWidgetDoneBtn", "widgetDone", "Klaar"],
     ["homePhotoWidgetTitle", "widgetPhotoTitle", "Voertuigen in beeld"],
     ["homePhotoWidgetSummary", "widgetPhotoSummary", "Kies maximaal drie voertuigen met foto in de instellingen."]
   ].forEach(([id, key, fallback]) => {
@@ -8536,7 +8665,7 @@ function applyTranslations() {
   updateDocumentTitle();
   if (lineSearchSummaryEl) lineSearchSummaryEl.textContent = getLabel("lineSearchSummary", "Zoek op lijnnummer, bestemming of lijncode.");
   if (lineSearchInputLabelEl) lineSearchInputLabelEl.textContent = getLabel("lineSearchInputLabel", "Lijnnummer, bestemming of lijncode");
-  if (lineSearchInputEl) lineSearchInputEl.placeholder = getLabel("lineSearchPlaceholder", "Bijvoorbeeld 95 of Bussegem");
+  if (lineSearchInputEl) lineSearchInputEl.placeholder = getLabel("lineSearchPlaceholder", "Welke lijn zoek je?");
   if (lineSearchSubmitBtn) lineSearchSubmitBtn.textContent = getLabel("lineSearchSubmit", "Zoek lijn");
   if (lineSearchCloseBtn) lineSearchCloseBtn.setAttribute("aria-label", getLabel("close", "Sluiten"));
   if (lineSearchSuggestionsEl) {
@@ -9377,6 +9506,10 @@ function closeInteractiveOverlay(overlayEl) {
     hideWeatherModal();
     return true;
   }
+  if (overlayEl && overlayEl.id === "photoWidgetModal") {
+    closeOverlayModal(overlayEl);
+    return true;
+  }
   if (overlayEl === infoModalEl) {
     hideInfoModal();
     return true;
@@ -9927,44 +10060,227 @@ function getPhotoWidgetVehicleLabel(vehicleId) {
   };
 }
 
-function renderPhotoWidgetChoices() {
-  if (!photoWidgetChoicesEl) return;
-  const vehicles = getPhotoWidgetVehicles();
+// ===== Kiezer voor "Voertuigen in beeld" (apart venster, geen enorme keuzelijsten) =====
+const photoWidgetModalEl = document.getElementById("photoWidgetModal");
+const PHOTO_WIDGET_RESULT_LIMIT = 24;
+let photoWidgetActiveSlot = 0;
+let photoWidgetSearchTimer = 0;
+
+function photoWidgetIcon(path) {
+  return `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${path}</svg>`;
+}
+
+function getPhotoWidgetFirstFreeSlot(choices = getPhotoWidgetChoiceList()) {
+  const index = choices.findIndex((choice) => !choice.id);
+  return index >= 0 ? index : -1;
+}
+
+function savePhotoWidgetChoices(choices) {
+  settings.photoWidgetChoices = choices.map((choice) => ({ id: choice.id || "", src: choice.src || "" }));
+  saveSettings();
+  renderPhotoWidget();
+  renderPhotoWidgetChoices();
+}
+
+function renderPhotoWidgetSettingsSummary() {
+  const choices = getPhotoWidgetChoiceList().filter((choice) => choice.id);
+  const summaryEl = document.getElementById("photoWidgetChoiceSummary");
+  const thumbsEl = document.getElementById("photoWidgetChoiceThumbs");
+  if (summaryEl) {
+    summaryEl.textContent = choices.length
+      ? getLabel("widgetChosenCount", "{count} van 3 gekozen").replace("{count}", String(choices.length))
+      : getLabel("widgetPhotoEmpty", "Nog geen voertuigen gekozen.");
+  }
+  if (thumbsEl) {
+    thumbsEl.innerHTML = choices.map((choice) => {
+      const photos = getPhotoWidgetEntryPhotos(choice.id);
+      const photo = photos.find((entry) => entry.src === choice.src) || photos[0];
+      return photo ? `<img src="${escapeHtml(photo.src)}" alt="" loading="lazy" decoding="async">` : "";
+    }).join("");
+  }
+}
+
+function renderPhotoWidgetSlots() {
+  const slotsEl = document.getElementById("photoWidgetSlots");
+  if (!slotsEl) return;
   const choices = getPhotoWidgetChoiceList();
-  photoWidgetChoicesEl.innerHTML = choices.map((choice, index) => {
-    const selected = vehicles.find((entry) => entry.id === choice.id);
-    const photos = selected?.photos || [];
-    const selectedPhoto = photos.find((photo) => photo.src === choice.src) || photos[0];
-    const slotLabel = getLabel("widgetVehicleSlot", "Voertuig {number}").replace("{number}", String(index + 1));
-    const options = vehicles.map((entry) => {
-      const usedElsewhere = choices.some((other, otherIndex) => otherIndex !== index && other.id === entry.id);
-      const label = [getVehicleDisplayId(entry.vehicle || entry.id), cleanText(entry.vehicle?.Type)].filter(Boolean).join(" · ");
-      return `<option value="${escapeHtml(entry.id)}"${entry.id === choice.id ? " selected" : ""}${usedElsewhere ? " disabled" : ""}>${escapeHtml(label)}</option>`;
-    }).join("");
-    const photoOptions = photos.map((photo, photoIndex) => {
-      const maker = cleanText(photo.metaFields?.maker);
-      const label = `${getLabel("widgetPhoto", "Foto")} ${photoIndex + 1}${maker ? ` · ${maker}` : ""}`;
-      return `<option value="${escapeHtml(photo.src)}"${photo.src === selectedPhoto?.src ? " selected" : ""}>${escapeHtml(label)}</option>`;
-    }).join("");
-    const preview = selectedPhoto
-      ? `<img class="widget-photo-preview" src="${escapeHtml(selectedPhoto.src)}" alt="${escapeHtml(getLabel("photoAlt", "Foto van voertuig {id}").replace("{id}", getVehicleDisplayId(selected.id)))}" loading="lazy">`
-      : `<span class="bb-slot-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path class="fi" d="M4 7.5h3l1.4-2h7.2l1.4 2h3A1.5 1.5 0 0 1 21.5 9v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"/><circle class="fi" cx="12" cy="13" r="3.5"/></svg></span>`;
-    const photoControl = !selected ? "" : photos.length > 1
-      ? `<label class="bb-slot-label" for="widgetPhoto${index}">${escapeHtml(getLabel("widgetChoosePhoto", "Kies een foto"))}</label>
-         <select id="widgetPhoto${index}" data-widget-photo="${index}">${photoOptions}</select>`
-      : `<p class="bb-slot-note">${escapeHtml(getLabel("widgetSinglePhoto", "Er is één foto van dit voertuig."))}</p>`;
-    return `<div class="widget-photo-choice bb-slot${selected ? " is-filled" : ""}">
-      <div class="bb-slot-head">
-        <span class="bb-slot-number">${index + 1}</span>
-        <span class="bb-slot-title">${escapeHtml(slotLabel)}</span>
-        ${selected ? `<button class="bb-slot-remove" type="button" data-widget-remove="${index}">${escapeHtml(getLabel("widgetRemove", "Verwijderen"))}</button>` : ""}
-      </div>
-      <div class="bb-slot-preview">${preview}</div>
-      <label class="bb-slot-label" for="widgetVehicle${index}">${escapeHtml(getLabel("widgetVehicleLabel", "Voertuig"))}</label>
-      <select id="widgetVehicle${index}" data-widget-vehicle="${index}"><option value="">${escapeHtml(getLabel("widgetChooseVehicle", "Kies een voertuig"))}</option>${options}</select>
-      ${photoControl}
+  slotsEl.innerHTML = choices.map((choice, index) => {
+    const active = index === photoWidgetActiveSlot;
+    if (!choice.id) {
+      return `<button type="button" role="listitem" class="bb-pw-slot is-empty${active ? " is-active" : ""}" data-pw-slot="${index}" aria-pressed="${active}">
+        <span class="bb-pw-slot-media"><span class="bb-pw-plus" aria-hidden="true">+</span></span>
+        <span class="bb-pw-slot-copy"><strong>${escapeHtml(getLabel("widgetVehicleSlot", "Plek {number}").replace("{number}", String(index + 1)))}</strong>
+        <span>${escapeHtml(active ? getLabel("widgetSlotPick", "Kies hieronder een voertuig") : getLabel("widgetSlotEmpty", "Leeg"))}</span></span>
+      </button>`;
+    }
+    const photos = getPhotoWidgetEntryPhotos(choice.id);
+    const photoIndex = Math.max(0, photos.findIndex((entry) => entry.src === choice.src));
+    const photo = photos[photoIndex];
+    const { vehicle, number, model } = getPhotoWidgetVehicleLabel(choice.id);
+    const maker = cleanText(photo?.metaFields?.maker);
+    return `<div role="listitem" class="bb-pw-slot is-filled${active ? " is-active" : ""}" data-pw-slot="${index}">
+      <span class="bb-pw-slot-media">${photo ? `<img src="${escapeHtml(photo.src)}" alt="" loading="lazy" decoding="async">` : ""}
+        ${photos.length > 1 ? `<span class="bb-pw-photo-nav">
+          <button type="button" data-pw-photo="${index}" data-step="-1" aria-label="${escapeHtml(getLabel("photoPrevious", "Vorige foto"))}">${photoWidgetIcon('<path d="m14.5 6-6 6 6 6"/>')}</button>
+          <span>${photoIndex + 1}/${photos.length}</span>
+          <button type="button" data-pw-photo="${index}" data-step="1" aria-label="${escapeHtml(getLabel("photoNext", "Volgende foto"))}">${photoWidgetIcon('<path d="m9.5 6 6 6-6 6"/>')}</button>
+        </span>` : ""}
+      </span>
+      <span class="bb-pw-slot-copy">
+        <strong>${buildVehicleIdMarkup(vehicle || choice.id, number)}</strong>
+        <span>${escapeHtml(model || getLabel("unknownVehicleModel", "Onbekend voertuigmodel"))}</span>
+        ${maker ? `<small>${escapeHtml(maker)}</small>` : ""}
+      </span>
+      <span class="bb-pw-slot-tools">
+        <button type="button" data-pw-move="${index}" data-step="-1" ${index === 0 ? "disabled" : ""} aria-label="${escapeHtml(getLabel("widgetMoveLeft", "Naar voren"))}">${photoWidgetIcon('<path d="m14.5 6-6 6 6 6"/>')}</button>
+        <button type="button" data-pw-move="${index}" data-step="1" ${index === choices.filter((c) => c.id).length - 1 ? "disabled" : ""} aria-label="${escapeHtml(getLabel("widgetMoveRight", "Naar achteren"))}">${photoWidgetIcon('<path d="m9.5 6 6 6-6 6"/>')}</button>
+        <button type="button" class="is-danger" data-pw-remove="${index}" aria-label="${escapeHtml(getLabel("widgetRemove", "Verwijderen"))}">${photoWidgetIcon('<path d="M6 6l12 12M18 6 6 18"/>')}</button>
+      </span>
     </div>`;
   }).join("");
+  const filled = choices.filter((choice) => choice.id).length;
+  const summary = document.getElementById("photoWidgetModalSummary");
+  if (summary) {
+    summary.textContent = filled >= PHOTO_WIDGET_SLOTS
+      ? getLabel("widgetFullHint", "Alle 3 plekken zijn gevuld. Kies een plek om ze te vervangen.")
+      : getLabel("widgetPickHint", "Kies tot drie voertuigen met foto voor je startpagina.");
+  }
+}
+
+function renderPhotoWidgetResults() {
+  const resultsEl = document.getElementById("photoWidgetResults");
+  const infoEl = document.getElementById("photoWidgetResultInfo");
+  if (!resultsEl) return;
+  const query = normalizeLookup(document.getElementById("photoWidgetSearch")?.value || "");
+  const chosen = new Set(getPhotoWidgetChoiceList().map((choice) => choice.id).filter(Boolean));
+  const all = getPhotoWidgetVehicles();
+  const matches = query
+    ? all.filter((entry) => {
+      const label = normalizeLookup(`${getVehicleDisplayId(entry.vehicle || entry.id)} ${entry.id} ${entry.vehicle?.Type || ""} ${entry.vehicle?.Nummerplaat || ""}`);
+      return label.includes(query);
+    })
+    : all;
+  const shown = matches.slice(0, PHOTO_WIDGET_RESULT_LIMIT);
+  if (infoEl) {
+    infoEl.textContent = !matches.length
+      ? getLabel("widgetNoResults", "Geen voertuig met foto gevonden.")
+      : query
+        ? getLabel("widgetResultsCount", "{count} voertuigen met foto gevonden").replace("{count}", String(matches.length))
+        : getLabel("widgetResultsAll", "{count} voertuigen hebben een foto. Typ een nummer of model om te zoeken.").replace("{count}", String(all.length));
+  }
+  resultsEl.innerHTML = shown.map((entry) => {
+    const number = getVehicleDisplayId(entry.vehicle || entry.id) || entry.id;
+    const isChosen = chosen.has(entry.id);
+    return `<button type="button" class="bb-pw-result${isChosen ? " is-chosen" : ""}" data-pw-pick="${escapeHtml(entry.id)}" aria-pressed="${isChosen}">
+      <span class="bb-pw-result-media"><img src="${escapeHtml(entry.photos[0].src)}" alt="" loading="lazy" decoding="async">
+        ${isChosen ? `<span class="bb-pw-check" aria-hidden="true">${photoWidgetIcon('<path d="m5 12.5 4.5 4.5L19 7.5"/>')}</span>` : ""}
+        ${entry.photos.length > 1 ? `<span class="bb-pw-count">${entry.photos.length}</span>` : ""}
+      </span>
+      <strong>${escapeHtml(number)}</strong>
+      <span>${escapeHtml(cleanText(entry.vehicle?.Type) || getLabel("unknownVehicleModel", "Onbekend voertuigmodel"))}</span>
+    </button>`;
+  }).join("");
+}
+
+function renderPhotoWidgetChoices() {
+  renderPhotoWidgetSettingsSummary();
+  if (photoWidgetModalEl && !photoWidgetModalEl.hidden) {
+    renderPhotoWidgetSlots();
+    renderPhotoWidgetResults();
+  }
+}
+
+function pickPhotoWidgetVehicle(vehicleId) {
+  const entry = getPhotoWidgetVehicles().find((item) => item.id === vehicleId);
+  if (!entry) return;
+  const choices = getPhotoWidgetChoiceList();
+  const existing = choices.findIndex((choice) => choice.id === vehicleId);
+  if (existing >= 0) {
+    choices[existing] = { id: "", src: "" };
+  } else {
+    let slot = choices[photoWidgetActiveSlot] && !choices[photoWidgetActiveSlot].id ? photoWidgetActiveSlot : getPhotoWidgetFirstFreeSlot(choices);
+    if (slot < 0) slot = photoWidgetActiveSlot;
+    choices[slot] = { id: entry.id, src: entry.photos[0].src };
+  }
+  const compact = [...choices.filter((choice) => choice.id), ...choices.filter((choice) => !choice.id)];
+  const free = getPhotoWidgetFirstFreeSlot(compact);
+  photoWidgetActiveSlot = free >= 0 ? free : Math.min(photoWidgetActiveSlot, PHOTO_WIDGET_SLOTS - 1);
+  if (!settings.showPhotoWidget) {
+    settings.showPhotoWidget = true;
+    if (showPhotoWidgetToggle) showPhotoWidgetToggle.checked = true;
+  }
+  savePhotoWidgetChoices(compact);
+}
+
+function openPhotoWidgetSettings() {
+  if (!photoWidgetModalEl) return;
+  const free = getPhotoWidgetFirstFreeSlot();
+  photoWidgetActiveSlot = free >= 0 ? free : 0;
+  const searchEl = document.getElementById("photoWidgetSearch");
+  if (searchEl) searchEl.value = "";
+  openOverlayModal(photoWidgetModalEl, { focusTarget: searchEl, closeMenu: false });
+  renderPhotoWidgetSlots();
+  renderPhotoWidgetResults();
+}
+
+function hidePhotoWidgetModal() {
+  closeOverlayModal(photoWidgetModalEl);
+}
+
+if (typeof document !== "undefined") {
+  document.addEventListener("click", (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target) return;
+    if (target.closest(".widget-photo-settings[data-widget-edit]")) { openPhotoWidgetSettings(); return; }
+    if (!photoWidgetModalEl || photoWidgetModalEl.hidden || !photoWidgetModalEl.contains(target)) {
+      if (target === photoWidgetModalEl) hidePhotoWidgetModal();
+      return;
+    }
+    if (target === photoWidgetModalEl || target.closest("#photoWidgetModalCloseBtn, #photoWidgetDoneBtn")) { hidePhotoWidgetModal(); return; }
+    const pick = target.closest("[data-pw-pick]");
+    if (pick) { pickPhotoWidgetVehicle(pick.getAttribute("data-pw-pick")); return; }
+    const remove = target.closest("[data-pw-remove]");
+    if (remove) {
+      const choices = getPhotoWidgetChoiceList();
+      choices[Number(remove.getAttribute("data-pw-remove"))] = { id: "", src: "" };
+      const compact = [...choices.filter((c) => c.id), ...choices.filter((c) => !c.id)];
+      photoWidgetActiveSlot = getPhotoWidgetFirstFreeSlot(compact);
+      savePhotoWidgetChoices(compact);
+      return;
+    }
+    const move = target.closest("[data-pw-move]");
+    if (move) {
+      const from = Number(move.getAttribute("data-pw-move"));
+      const to = from + Number(move.getAttribute("data-step"));
+      const choices = getPhotoWidgetChoiceList();
+      if (to < 0 || to >= PHOTO_WIDGET_SLOTS || !choices[to].id) return;
+      [choices[from], choices[to]] = [choices[to], choices[from]];
+      savePhotoWidgetChoices(choices);
+      return;
+    }
+    const photoBtn = target.closest("[data-pw-photo]");
+    if (photoBtn) {
+      const index = Number(photoBtn.getAttribute("data-pw-photo"));
+      const choices = getPhotoWidgetChoiceList();
+      const photos = getPhotoWidgetEntryPhotos(choices[index].id);
+      if (photos.length < 2) return;
+      const current = Math.max(0, photos.findIndex((p) => p.src === choices[index].src));
+      const next = (current + Number(photoBtn.getAttribute("data-step")) + photos.length) % photos.length;
+      choices[index] = { ...choices[index], src: photos[next].src };
+      savePhotoWidgetChoices(choices);
+      return;
+    }
+    const slot = target.closest("[data-pw-slot]");
+    if (slot) {
+      photoWidgetActiveSlot = Number(slot.getAttribute("data-pw-slot"));
+      renderPhotoWidgetSlots();
+      document.getElementById("photoWidgetSearch")?.focus({ preventScroll: true });
+    }
+  }, { capture: true });
+  document.getElementById("photoWidgetSearch")?.addEventListener("input", () => {
+    window.clearTimeout(photoWidgetSearchTimer);
+    photoWidgetSearchTimer = window.setTimeout(renderPhotoWidgetResults, 120);
+  });
 }
 
 function renderPhotoWidget() {
@@ -10004,34 +10320,25 @@ function renderPhotoWidget() {
     const { vehicle, number, model } = getPhotoWidgetVehicleLabel(choice.id);
     const maker = cleanText(photo.metaFields?.maker);
     const modelText = model || getLabel("unknownVehicleModel", "Onbekend voertuigmodel");
-    return `<button class="home-photo-widget-item bb-widget-card" type="button" data-widget-open="${escapeHtml(choice.id)}" aria-label="${escapeHtml(fillTemplate(getLabel("widgetOpenVehicle", "Open voertuig {id}"), number))}">
-      <span class="bb-widget-media"><img src="${escapeHtml(photo.src)}" alt="" loading="lazy" decoding="async"></span>
-      <span class="home-photo-widget-copy bb-widget-copy">
+    return `<button class="home-photo-widget-item bb-widget-card bb-pw-card-item" type="button" data-widget-open="${escapeHtml(choice.id)}" aria-label="${escapeHtml(fillTemplate(getLabel("widgetOpenVehicle", "Open voertuig {id}"), number))}">
+      <img class="bb-pw-card-img" src="${escapeHtml(photo.src)}" alt="" loading="lazy" decoding="async">
+      ${maker ? `<span class="bb-pw-card-credit">${photoWidgetIcon('<rect class="fi" x="3.5" y="6.5" width="17" height="12" rx="2.5"/><circle cx="12" cy="12.5" r="3"/>')}${escapeHtml(maker)}</span>` : ""}
+      <span class="bb-pw-card-copy">
         <strong>${buildVehicleIdMarkup(vehicle || choice.id, number)}</strong>
         <span>${escapeHtml(modelText)}</span>
-        ${maker ? `<small>${escapeHtml(getLabel("photoPhotographer", "Fotograaf"))}: ${escapeHtml(maker)}</small>` : ""}
       </span>
     </button>`;
   });
   const freeSlots = PHOTO_WIDGET_SLOTS - filled.length;
   for (let index = 0; index < freeSlots; index += 1) {
-    cards.push(`<button class="bb-widget-add" type="button" data-widget-edit>
+    cards.push(`<button class="bb-widget-add${index > 0 ? " is-extra" : ""}" type="button" data-widget-edit>
       <span class="bb-widget-add-icon" aria-hidden="true">+</span>
       <span>${escapeHtml(getLabel("widgetAddVehicle", "Voertuig toevoegen"))}</span>
+      <small>${escapeHtml(getLabel("widgetFreeSlots", "Nog {count} vrij").replace("{count}", String(freeSlots)))}</small>
     </button>`);
   }
   homePhotoWidgetListEl.innerHTML = cards.join("");
-}
-
-function openPhotoWidgetSettings() {
-  if (currentPageView !== "settings") navigateToPage("settings");
-  window.setTimeout(() => {
-    renderPhotoWidgetChoices();
-    const target = document.querySelector(".widget-photo-settings") || document.getElementById("settingsWidgetsTitle");
-    target?.scrollIntoView({ behavior: settings.reduceMotion ? "auto" : "smooth", block: "center" });
-    const firstEmpty = getPhotoWidgetChoiceList().findIndex((choice) => !choice.id);
-    document.getElementById(`widgetVehicle${firstEmpty >= 0 ? firstEmpty : 0}`)?.focus({ preventScroll: true });
-  }, 350);
+  homePhotoWidgetListEl.dataset.count = String(filled.length);
 }
 
 function getAlertText(value) {
@@ -10063,6 +10370,7 @@ function renderFavoriteAlerts() {
     const selectors = alert.informedEntity || alert.informed_entity || [];
     return selectors.some((selector) => favoriteIds.has(normalizeLookup(selector.routeId || selector.route_id || selector.trip?.routeId || selector.trip?.route_id)));
   });
+  updateAppBadge(alerts.length);
   if (!alerts.length) {
     favoriteAlertsContentEl.textContent = getLabel("favoriteAlertsNone", "Geen actuele meldingen voor je favoriete lijnen.");
     return;
@@ -10371,6 +10679,8 @@ mobileVehicleCloseBtnEl?.addEventListener("click", closeVehicleResults);
 appTitleBtnEl?.addEventListener("click", () => navigateToPage("home"));
 [
   [navHomeBtn, "home"],
+  [document.getElementById("navMapBtn"), "kaart"],
+  [document.getElementById("homeMapOpenFullBtn"), "kaart"],
   [navHalteBtn, "halte"],
   [navLineBtn, "lijn"],
   [navMoreBtn, "menu"]
@@ -10681,44 +10991,7 @@ showPhotoWidgetToggle?.addEventListener("change", () => {
   saveSettings();
   renderPhotoWidget();
 });
-photoWidgetChoicesEl?.addEventListener("click", (event) => {
-  const removeButton = event.target instanceof Element ? event.target.closest("[data-widget-remove]") : null;
-  if (!removeButton) return;
-  const index = Number(removeButton.getAttribute("data-widget-remove"));
-  if (!Number.isInteger(index) || index < 0 || index >= PHOTO_WIDGET_SLOTS) return;
-  const choices = getPhotoWidgetChoiceList();
-  choices[index] = { id: "", src: "" };
-  // Gevulde plekken naar voren schuiven zodat er geen gaten in de widget zitten.
-  settings.photoWidgetChoices = [...choices.filter((choice) => choice.id), ...choices.filter((choice) => !choice.id)];
-  saveSettings();
-  renderPhotoWidgetChoices();
-  renderPhotoWidget();
-  document.getElementById(`widgetVehicle${Math.min(index, PHOTO_WIDGET_SLOTS - 1)}`)?.focus();
-});
-photoWidgetChoicesEl?.addEventListener("change", (event) => {
-  const target = event.target;
-  if (!(target instanceof HTMLSelectElement)) return;
-  const index = Number(target.dataset.widgetVehicle ?? target.dataset.widgetPhoto);
-  if (!Number.isInteger(index) || index < 0 || index >= 3) return;
-  const choices = Array.from({ length: 3 }, (_, slot) => settings.photoWidgetChoices[slot] || { id: "", src: "" });
-  if (target.hasAttribute("data-widget-vehicle")) {
-    const vehicle = getPhotoWidgetVehicles().find((entry) => entry.id === target.value);
-    choices[index] = vehicle ? { id: vehicle.id, src: vehicle.photos[0].src } : { id: "", src: "" };
-  } else {
-    const photos = getIndexedPhotoEntries(choices[index].id);
-    if (!photos.some((photo) => photo.src === target.value)) return;
-    choices[index] = { ...choices[index], src: target.value };
-  }
-  settings.photoWidgetChoices = choices;
-  saveSettings();
-  renderPhotoWidgetChoices();
-  renderPhotoWidget();
-  const focusId = target.hasAttribute("data-widget-vehicle") && choices[index].id
-    ? `widgetPhoto${index}`
-    : target.id;
-  document.getElementById(focusId)?.focus();
-});
-[homePhotoWidgetListEl, photoWidgetChoicesEl].forEach((container) => {
+[homePhotoWidgetListEl, document.getElementById("photoWidgetSlots"), document.getElementById("photoWidgetResults")].forEach((container) => {
   container?.addEventListener("error", (event) => {
     const image = event.target;
     if (!(image instanceof HTMLImageElement)) return;
@@ -10797,7 +11070,6 @@ document.addEventListener("click", (event) => {
   window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
 }, { capture: true });
 
-
 reviewModalCloseBtn?.addEventListener("click", hideReviewModal);
 reviewModalDoneBtn?.addEventListener("click", hideReviewModal);
 reviewModalEl?.addEventListener("click", (event) => {
@@ -10825,6 +11097,11 @@ photoUploadFormEl?.addEventListener("submit", async (event) => {
   photoUploadStatusEl.dataset.state = "sending";
   photoUploadStatusEl.textContent = getLabel("uploadSending", "Foto wordt verstuurd…");
   try {
+    const originalPhoto = formData.get("photo");
+    if (originalPhoto instanceof File) {
+      const preparedPhoto = await preparePhotoForUpload(originalPhoto);
+      if (preparedPhoto !== originalPhoto) formData.set("photo", preparedPhoto, preparedPhoto.name);
+    }
     await fetchWithTimeout("/photo-upload", { method: "POST", body: formData }, 90000);
     try {
       localStorage.setItem(PHOTO_UPLOAD_NAME_KEY, String(formData.get("photographer") || "").trim());
@@ -10856,6 +11133,7 @@ photoUploadFormEl?.addEventListener("submit", async (event) => {
       size: getLabel("uploadTooLarge", "Deze foto is groter dan 8 MB. Kies een kleinere versie.")
     };
     const code = error?.photoUploadError;
+    if (code) photoUploadStatusEl.dataset.code = code; else delete photoUploadStatusEl.dataset.code;
     photoUploadStatusEl.textContent = uploadErrorMessages[code]
       || (navigator.onLine === false
         ? getLabel("uploadOffline", "Je bent offline. Controleer je verbinding en probeer het opnieuw.")
@@ -11950,6 +12228,7 @@ function getHomeGtfsCanvasLayerClass() {
     _redraw() {
       if (!this._map || !this._ctx || !this._canvas || !this._iconLoaded) return;
       const ctx = this._ctx;
+      const clusterAccent = (getComputedStyle(document.documentElement).getPropertyValue("--brand-1") || "").trim() || "#3d5a80";
       const dpr = this._dpr || 1;
       const size = this._map.getSize();
       const topLeft = this._topLeft || this._map.containerPointToLayerPoint([0, 0]);
@@ -12003,16 +12282,29 @@ function getHomeGtfsCanvasLayerClass() {
           return;
         }
 
-        const radius = Math.min(21, 13 + String(count).length * 2);
+        const radius = Math.min(24, 14 + String(count).length * 2.5);
+        const clusterColor = cluster.hasFavorite ? "#d99a00" : clusterAccent;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(x, y, radius + 5, 0, Math.PI * 2);
+        ctx.fillStyle = clusterColor;
+        ctx.globalAlpha = 0.22;
+        ctx.fill();
+        ctx.restore();
+        ctx.save();
+        ctx.shadowColor = "rgba(15, 23, 42, 0.35)";
+        ctx.shadowBlur = 8;
+        ctx.shadowOffsetY = 2;
         ctx.beginPath();
         ctx.arc(x, y, radius, 0, Math.PI * 2);
-        ctx.fillStyle = cluster.hasFavorite ? "#16834a" : "#176b91";
+        ctx.fillStyle = clusterColor;
         ctx.fill();
-        ctx.lineWidth = 2;
+        ctx.restore();
+        ctx.lineWidth = 2.5;
         ctx.strokeStyle = "#ffffff";
         ctx.stroke();
         ctx.fillStyle = "#ffffff";
-        ctx.font = "700 11px system-ui, sans-serif";
+        ctx.font = `700 ${count > 99 ? 11 : 12}px Inter, "Segoe UI", system-ui, sans-serif`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(String(count), x, y);
@@ -12855,8 +13147,36 @@ async function initMap(lat,lon){
     addPublicTransportTileLayer(map);
     addCurrentLocationControl(map);
     addMapFullscreenControl(map);
+    addCenterOnVehicleControl(map);
     refreshRealtimeMapSize();
   }
+}
+
+// Knop "Centreer op voertuig" op de realtimekaart van de voertuigpagina.
+function addCenterOnVehicleControl(mapInstance) {
+  const L = window.L;
+  if (!L || !mapInstance) return;
+  const control = L.control({ position: "topleft" });
+  control.onAdd = () => {
+    const wrapper = L.DomUtil.create("div", "leaflet-bar leaflet-control-center-vehicle");
+    const button = L.DomUtil.create("button", "leaflet-control-location-button bb-center-vehicle-btn", wrapper);
+    const label = getLabel("mapCenterVehicle", "Centreer op voertuig");
+    button.type = "button";
+    button.title = label;
+    button.setAttribute("aria-label", label);
+    button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="fi" cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="8"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3"/></svg>';
+    L.DomEvent.disableClickPropagation(wrapper);
+    L.DomEvent.on(button, "click", (event) => {
+      L.DomEvent.stop(event);
+      const target = typeof marker !== "undefined" && marker?.getLatLng ? marker.getLatLng() : null;
+      if (!target) return;
+      mapInstance.setView(target, Math.max(mapInstance.getZoom(), 16), { animate: !settings.reduceMotion });
+      lastRealtimeMapCenter = { latitude: target.lat, longitude: target.lng };
+      lastRealtimeMapCenteredAt = Date.now();
+    });
+    return wrapper;
+  };
+  control.addTo(mapInstance);
 }
 
 function calculateApproxDistanceMeters(latitudeA, longitudeA, latitudeB, longitudeB) {
@@ -13552,3 +13872,244 @@ if (prefersColorScheme?.addEventListener) {
     }
   });
 }
+
+
+// ===== Extra app-functies (PWA) =====
+// 1. Badge op het app-icoon: aantal actuele meldingen voor je favoriete lijnen.
+function updateAppBadge(count) {
+  try {
+    if (!("setAppBadge" in navigator)) return;
+    if (count > 0) void navigator.setAppBadge(count).catch(() => {});
+    else void navigator.clearAppBadge().catch(() => {});
+  } catch (_) {}
+  void storeFavoriteLinesForBackground();
+}
+
+// 2. Scherm blijft aan zolang je een voertuig volgt op de kaart.
+let screenWakeLock = null;
+let screenWakeLockWanted = false;
+async function setScreenWakeLock(active) {
+  screenWakeLockWanted = active;
+  try {
+    if (active && "wakeLock" in navigator && document.visibilityState === "visible" && !screenWakeLock) {
+      screenWakeLock = await navigator.wakeLock.request("screen");
+      screenWakeLock.addEventListener("release", () => { screenWakeLock = null; });
+    } else if (!active && screenWakeLock) {
+      await screenWakeLock.release();
+      screenWakeLock = null;
+    }
+  } catch (_) {
+    screenWakeLock = null;
+  }
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && screenWakeLockWanted) void setScreenWakeLock(true);
+});
+
+// 3. Meldingen op de achtergrond: de service worker kent je favoriete lijnen (heel klein bestand)
+//    en zet de badge ook als de app dicht is (alleen geïnstalleerde app, waar de browser dit toestaat).
+const BACKGROUND_STATE_CACHE = "bbstate-v1";
+async function storeFavoriteLinesForBackground() {
+  try {
+    if (!("caches" in window)) return;
+    const cache = await caches.open(BACKGROUND_STATE_CACHE);
+    const ids = (Array.isArray(favoriteLines) ? favoriteLines : []).map((line) => cleanText(line.id)).filter(Boolean);
+    await cache.put("/__bb/favorite-lines.json", new Response(JSON.stringify(ids), { headers: { "Content-Type": "application/json" } }));
+    const registration = await navigator.serviceWorker?.ready;
+    if (!registration?.periodicSync) return;
+    if (!ids.length) { await registration.periodicSync.unregister("busbib-alerts").catch(() => {}); return; }
+    const status = await navigator.permissions?.query({ name: "periodic-background-sync" }).catch(() => null);
+    if (status && status.state !== "granted") return;
+    await registration.periodicSync.register("busbib-alerts", { minInterval: 60 * 60 * 1000 }).catch(() => {});
+  } catch (_) {}
+}
+
+// 4. Sneltoets op pc: "/" springt naar het zoekveld.
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
+  const target = event.target;
+  if (target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+  if (document.querySelector(".pdf-modal:not([hidden])")) return;
+  event.preventDefault();
+  voertuigInput?.focus();
+  voertuigInput?.select?.();
+});
+
+// 5. Hoeveel ruimte BUSBIB inneemt op dit toestel (in Instellingen).
+async function renderStorageUsage() {
+  const el = document.getElementById("storageUsageHint");
+  if (!el || !navigator.storage?.estimate) return;
+  try {
+    const { usage } = await navigator.storage.estimate();
+    if (!Number.isFinite(usage)) return;
+    const mb = usage / (1024 * 1024);
+    const value = mb < 0.1 ? "< 0,1 MB" : `${mb.toLocaleString(document.documentElement.lang || "nl", { maximumFractionDigits: 1 })} MB`;
+    el.textContent = getLabel("storageUsage", "Gebruikt nu {size} op dit toestel.").replace("{size}", value);
+    el.hidden = false;
+  } catch (_) {}
+}
+if (typeof window !== "undefined") {
+  window.addEventListener("load", () => window.setTimeout(renderStorageUsage, 1500), { once: true });
+  window.addEventListener("popstate", () => window.setTimeout(renderStorageUsage, 300));
+  document.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest('[data-footer-nav="settings"], a[href="/settings"]')) window.setTimeout(renderStorageUsage, 400);
+  }, { capture: true });
+}
+
+
+// ===== Willekeurig voertuig ("Verras me") =====
+async function openRandomVehicle() {
+  if (!voertuigen.length) await laadVoertuigen();
+  const pool = voertuigen.filter((vehicle) => cleanText(vehicle?.Voertuignummer));
+  if (!pool.length) return;
+  let pick = pool[Math.floor(Math.random() * pool.length)];
+  if (pool.length > 1 && normalize(pick.Voertuignummer) === normalize(currentVehicleId || "")) {
+    pick = pool[(pool.indexOf(pick) + 1) % pool.length];
+  }
+  const id = pick.Voertuignummer;
+  setVehicleInputResolvedId(voertuigInput, id);
+  voertuigInput.value = getVehicleDisplayId(pick) || id;
+  const button = document.getElementById("randomVehicleBtn");
+  if (button && !settings.reduceMotion) {
+    button.classList.remove("is-rolling");
+    void button.offsetWidth;
+    button.classList.add("is-rolling");
+  }
+  await zoekAlles({ historyMode: "push", closeKeyboard: true });
+}
+document.getElementById("randomVehicleBtn")?.addEventListener("click", () => { void openRandomVehicle(); });
+
+
+// ===== Vertalingen die buiten de vaste lijst vallen =====
+function getNavShortLabels() { return [
+  ["navHomeText", "navHomeShort", "Home"],
+  ["navMapText", "navMapShort", "Kaart"],
+  ["navLineText", "navLineShort", "Lijnen"],
+  ["navHalteText", "navHalteShort", "Haltes"],
+  ["navMoreText", "navMoreShort", "Menu"]
+]; }
+function applyExtraTranslations() {
+  const closeLabel = getLabel("close", "Sluiten");
+  document.querySelectorAll('button[aria-label="Sluiten"], button[data-i18n-close]').forEach((button) => {
+    button.setAttribute("data-i18n-close", "");
+    button.setAttribute("aria-label", closeLabel);
+  });
+  const randomBtnEl = document.getElementById("randomVehicleBtn");
+  if (randomBtnEl) {
+    const label = getLabel("randomVehicle", "Verras me: willekeurig voertuig");
+    randomBtnEl.title = label;
+    randomBtnEl.setAttribute("aria-label", label);
+  }
+  getNavShortLabels().forEach(([id, key, fallback]) => {
+    const element = document.getElementById(id);
+    if (element) element.dataset.short = getLabel(key, fallback);
+  });
+  [
+    ["bbAboutEyebrow", "aboutEyebrow", "Wat is BUSBIB?"],
+    ["bbAboutTitle", "aboutTitle", "De databank van elke bus en tram"],
+    ["bbAboutLead", "aboutLead", "BUSBIB verzamelt de gegevens, foto's en geschiedenis van de voertuigen van De Lijn, en toont live waar ze nu rijden. Gemaakt door spotters, voor iedereen die van openbaar vervoer houdt."],
+    ["bbAboutBusesLabel", "aboutBuses", "bussen"],
+    ["bbAboutTramsLabel", "aboutTrams", "trams"],
+    ["bbAboutModelsLabel", "aboutModels", "modellen"],
+    ["bbAboutFactLabel", "aboutFactLabel", "Wist je dat?"],
+    ["bbAboutNextFact", "aboutNextFact", "Nog een weetje"],
+    ["bbAboutRandom", "aboutRandom", "Verras me"]
+  ].forEach(([id, key, fallback]) => {
+    const element = document.getElementById(id);
+    if (element) element.textContent = getLabel(key, fallback);
+  });
+  try { if (typeof renderPhotoWidgetSettingsSummary === "function") renderPhotoWidgetSettingsSummary(); } catch {}
+  const pwModalSummary = document.getElementById("photoWidgetModalSummary");
+  if (pwModalSummary) pwModalSummary.textContent = getLabel("widgetPickHint", "Kies tot drie voertuigen met foto voor je startpagina.");
+  if (typeof renderAboutBusbib === "function") renderAboutBusbib();
+}
+
+// ===== "Wat is BUSBIB?" op de startpagina: cijfers en weetjes uit de databank =====
+var aboutFactIndex = Math.floor(Math.random() * 6);
+function getAboutYear(value) {
+  const match = /(19|20)\d{2}/.exec(cleanText(value) || "");
+  return match ? Number(match[0]) : 0;
+}
+function getAboutFacts() {
+  const list = voertuigen.filter((vehicle) => cleanText(vehicle?.Voertuignummer) && vehicle.Voertuignummer !== "/");
+  if (!list.length) return [];
+  const kindLabel = (vehicle) => vehicle.Voertuigsoort === "tram" ? getLabel("mapTram", "Tram") : getLabel("aboutBus", "Bus");
+  const valid = (value) => { const text = cleanText(value); return text && text !== "/" ? text : ""; };
+  const facts = [];
+  const models = new Map();
+  list.forEach((vehicle) => { const model = valid(vehicle.Type); if (model) models.set(model, (models.get(model) || 0) + 1); });
+  const topModel = [...models.entries()].sort((a, b) => b[1] - a[1])[0];
+  if (topModel && topModel[1] > 1) facts.push({ text: getLabel("aboutFactTopModel", "Het meest voorkomende model is de {model}, met {count} voertuigen.").replace("{model}", topModel[0]).replace("{count}", String(topModel[1])) });
+  const inService = list.filter((vehicle) => !valid(vehicle["Uit dienst"]));
+  const dated = inService.map((vehicle) => [vehicle, getAboutYear(vehicle["In dienst"]) || getAboutYear(vehicle.Bouwjaar)]).filter(([, year]) => year);
+  if (dated.length) {
+    dated.sort((a, b) => a[1] - b[1]);
+    const [oldest, oldYear] = dated[0];
+    facts.push({ vehicle: oldest, text: getLabel("aboutFactOldest", "{kind} {id} rijdt al sinds {year} rond: het oudste voertuig dat nog in dienst is.").replace("{kind}", kindLabel(oldest)).replace("{id}", getVehicleDisplayId(oldest) || oldest.Voertuignummer).replace("{year}", String(oldYear)) });
+    const [newest, newYear] = dated[dated.length - 1];
+    if (newest !== oldest) facts.push({ vehicle: newest, text: getLabel("aboutFactNewest", "Het nieuwste voertuig is {kind} {id}, een {model} uit {year}.").replace("{kind}", kindLabel(newest)).replace("{id}", getVehicleDisplayId(newest) || newest.Voertuignummer).replace("{model}", valid(newest.Type) || "?").replace("{year}", String(newYear)) });
+  }
+  const nicknamed = list.filter((vehicle) => valid(vehicle.Bijnaam));
+  if (nicknamed.length) {
+    const pick = nicknamed[Math.floor(Math.random() * nicknamed.length)];
+    facts.push({ vehicle: pick, text: getLabel("aboutFactNickname", "{kind} {id} heeft een bijnaam: “{nickname}”.").replace("{kind}", kindLabel(pick)).replace("{id}", getVehicleDisplayId(pick) || pick.Voertuignummer).replace("{nickname}", valid(pick.Bijnaam)) });
+  }
+  const retired = list.length - inService.length;
+  if (retired > 0) facts.push({ text: getLabel("aboutFactRetired", "BUSBIB onthoudt ook {count} voertuigen die al uit dienst zijn. Geen enkel voertuig wordt vergeten.").replace("{count}", String(retired)) });
+  if (models.size) facts.push({ text: getLabel("aboutFactModels", "In de databank zitten {count} verschillende modellen. Kun je ze allemaal spotten?").replace("{count}", String(models.size)) });
+  facts.push({ text: getLabel("aboutFactLive", "Op de live kaart zie je elke paar seconden waar de voertuigen van De Lijn nu rijden.") });
+  return facts;
+}
+function renderAboutBusbib() {
+  const section = document.getElementById("bbAbout");
+  if (!section) return;
+  const buses = voertuigen.filter((vehicle) => vehicle?.Voertuigsoort !== "tram" && cleanText(vehicle?.Voertuignummer)).length;
+  const trams = voertuigen.filter((vehicle) => vehicle?.Voertuigsoort === "tram" && cleanText(vehicle?.Voertuignummer)).length;
+  const models = new Set(voertuigen.map((vehicle) => cleanText(vehicle?.Type)).filter((model) => model && model !== "/")).size;
+  const locale = (typeof getLocale === "function" ? getLocale() : undefined) || undefined;
+  const fmt = (value) => voertuigen.length ? Number(value).toLocaleString(locale) : "–";
+  const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+  setText("bbAboutBuses", fmt(buses));
+  setText("bbAboutTrams", fmt(trams));
+  setText("bbAboutModels", fmt(models));
+  const facts = getAboutFacts();
+  const factEl = document.getElementById("bbAboutFact");
+  if (!factEl) return;
+  if (!facts.length) { factEl.textContent = getLabel("aboutFactLive", "Op de live kaart zie je elke paar seconden waar de voertuigen van De Lijn nu rijden."); return; }
+  const fact = facts[aboutFactIndex % facts.length];
+  factEl.textContent = fact.text;
+  if (fact.vehicle) {
+    const id = fact.vehicle.Voertuignummer;
+    const link = document.createElement("button");
+    link.type = "button";
+    link.className = "bb-about__fact-link";
+    link.textContent = getLabel("aboutFactOpen", "Bekijk dit voertuig") + " →";
+    link.addEventListener("click", () => {
+      setVehicleInputResolvedId(voertuigInput, id);
+      voertuigInput.value = getVehicleDisplayId(fact.vehicle) || id;
+      void zoekAlles({ historyMode: "push", closeKeyboard: true });
+    });
+    factEl.append(" ", link);
+  }
+  factEl.classList.remove("is-new");
+  void factEl.offsetWidth;
+  factEl.classList.add("is-new");
+}
+document.getElementById("bbAboutNextFact")?.addEventListener("click", () => { aboutFactIndex += 1; renderAboutBusbib(); });
+document.getElementById("bbAboutRandom")?.addEventListener("click", () => { void openRandomVehicle(); });
+Promise.resolve(typeof laadVoertuigen === "function" ? laadVoertuigen() : null).then(() => { renderAboutBusbib(); applyExtraTranslations(); }).catch(() => {});
+
+// ===== Vindbaarheid: server-tekstblok weghalen en canonieke link bijwerken =====
+document.getElementById("bbSeoVehicle")?.remove();
+function updateCanonicalLink() {
+  let link = document.querySelector('link[rel="canonical"]');
+  if (!link) { link = document.createElement("link"); link.rel = "canonical"; document.head.append(link); }
+  const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  link.href = `https://busbib.be${path === "/" ? "/" : path}`;
+}
+["pushState", "replaceState"].forEach((method) => {
+  const original = history[method];
+  history[method] = function (...args) { const result = original.apply(this, args); try { updateCanonicalLink(); } catch {} return result; };
+});
+window.addEventListener("popstate", updateCanonicalLink);
+updateCanonicalLink();

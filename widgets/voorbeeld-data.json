@@ -1,0 +1,19 @@
+{
+  "brand": "BUSBIB",
+  "logo": "https://busbib.be/widgets/logo-256.png",
+  "background": "https://busbib.be/widgets/achtergrond.png",
+  "live": "Nu live",
+  "isLive": true,
+  "vehicles": "1.284",
+  "vehiclesLabel": "voertuigen onderweg",
+  "buses": "1.163",
+  "busesLabel": "Bussen",
+  "trams": "121",
+  "tramsLabel": "Trams",
+  "onTime": "87%",
+  "onTimeLabel": "Op tijd",
+  "slogan": "Elk voertuig. Elk verhaal.",
+  "updated": "Bijgewerkt 22:40",
+  "openLabel": "Open BUSBIB",
+  "searchLabel": "Zoek voertuig"
+}

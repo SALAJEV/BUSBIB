@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api
+Disallow: /dataset/
+
+Sitemap: https://busbib.be/sitemap.xml

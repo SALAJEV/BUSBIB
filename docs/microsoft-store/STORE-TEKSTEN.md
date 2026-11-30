@@ -72,6 +72,7 @@ BUSBIB is een onafhankelijk project en is niet verbonden aan De Lijn, MIVB/STIB 
 15. Snelkoppelingen naar zoeken, kaart, lijn en halte
 16. Voertuiglinks delen naar de app opent meteen de juiste fiche
 17. Snel en licht, zonder account en zonder advertenties
+18. Windows 11-widget BUSBIB Live: voertuigen die nu rijden, stiptheid en een wisselende slogan
 
 **Zoektermen** (max. 7)
 
@@ -118,6 +119,7 @@ BUSBIB is an independent project and is not affiliated with De Lijn, STIB/MIVB o
 15. Shortcuts to search, map, line and stop
 16. Sharing a vehicle link to the app opens the right profile
 17. Fast and light, no account and no ads
+18. Windows 11 widget BUSBIB Live: vehicles on the road, punctuality and a rotating slogan
 
 **Search terms**
 
@@ -142,6 +144,23 @@ BUSBIB est un projet indépendant, sans lien avec De Lijn, la STIB/MIVB ou le TE
 **Termes de recherche**
 
 bus, tram, transport public, De Lijn, temps réel, véhicule, Belgique
+
+## Windows 11-widget
+
+BUSBIB heeft een eigen widget, **BUSBIB Live**. Die toont:
+
+- hoeveel voertuigen nu rijden, met het aantal bussen en trams;
+- hoeveel procent op tijd is;
+- een slogan die elke 10 minuten wisselt;
+- knoppen om BUSBIB te openen of een voertuig te zoeken.
+
+Zo voeg je hem toe:
+
+1. Installeer de app via de Store of via Edge.
+2. Open het widgetbord met Windows + W.
+3. Klik op **+** en kies **BUSBIB Live**.
+
+De widget ververst zichzelf ongeveer elke 10 minuten. Voorbeeld: `widgets/voorbeeld-medium.png`.
 
 ## Leeftijdsclassificatie (IARC)
 
