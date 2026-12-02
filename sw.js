@@ -1,28 +1,36 @@
-const CACHE_NAME = 'busbib-v299';
+// Eén versie voor de hele app. index.html gebruikt dezelfde ?v=-waarde; vergeten aan te passen is geen
+// probleem meer: app-bestanden worden altijd op de achtergrond ververst (stale-while-revalidate).
+const VERSION = '20261202-02';
+const CACHE_NAME = `busbib-${VERSION}`;
 const PHOTO_CACHE_NAME = 'busbib-photos-v4';
+const STATE_CACHE_NAME = 'bbstate-v1';
+const SHARE_CACHE = 'bbshare-v1';
 const NAVIGATION_TIMEOUT_MS = 4000;
 const PHOTO_CACHE_MAX_ENTRIES = 6; // max ± 4 MB aan foto's op het toestel
 const PHOTO_CACHE_MAX_BYTES = 700 * 1024;
-let photoCacheWrite = Promise.resolve();
 const APP_SHELL_CACHE_KEY = '/index.html';
+const OFFLINE_PAGE = '/offline.html';
+// Vaste app-bestanden. Ze worden bewaard onder hun pad zonder ?v=, zodat elke versie in index.html werkt.
 const CORE_ASSETS = [
   '/',
   APP_SHELL_CACHE_KEY,
-  '/css/busbib.css?v=20261201-05',
-  '/js/config.js?v=20261201-05',
-  '/js/boot.js?v=20261201-05',
-  '/js/translations.js?v=20261201-05',
-  '/js/app.js?v=20261201-05',
+  OFFLINE_PAGE,
+  '/css/busbib.css',
+  '/js/config.js',
+  '/js/boot.js',
+  '/js/translations.js',
+  '/js/app.js',
   '/manifest.json',
   '/manifest-windows.json',
   '/media/brand/busbib-beeldmerk.svg',
-  '/media/brand/icons/favicon.svg?v=5',
+  '/media/brand/icons/favicon.svg',
   '/media/brand/icons/apple-touch-icon.png',
   '/media/brand/icons/android-chrome-192x192.png',
   '/media/icons/navicon.png',
   '/media/icons/navicon_green.png',
   '/media/icons/hansea.png',
 ];
+const CORE_PATHS = new Set(CORE_ASSETS);
 
 function isHttpCacheRequest(requestOrUrl) {
   try {
@@ -42,6 +50,14 @@ async function putInCache(requestOrUrl, response) {
   await cache.put(requestOrUrl, response);
 }
 
+// Cloudflare Pages stuurt /index.html en /offline.html door naar /en /offline. Een doorgestuurd antwoord
+// mag niet als pagina gebruikt worden, dus bewaren we een "schone" kopie zonder doorverwijzing.
+async function cleanResponse(response) {
+  if (!response.redirected) return response;
+  const body = await response.blob();
+  return new Response(body, { status: response.status, statusText: response.statusText, headers: response.headers });
+}
+
 function isExternalLibraryRequest(href) {
   try {
     const url = new URL(href);
@@ -57,31 +73,44 @@ function cacheInBackground(event, requestOrUrl, response) {
   event.waitUntil(putInCache(requestOrUrl, response).catch(() => {}));
 }
 
-async function cacheVehiclePhoto(request, response) {
+// Foto's worden één voor één weggeschreven. Elke schrijfactie vangt haar eigen fouten op,
+// zodat één mislukte foto de volgende nooit blokkeert en de wachtrij nooit stilvalt.
+let photoCacheQueue = Promise.resolve();
+async function writeVehiclePhoto(request, response) {
+  const cache = await caches.open(PHOTO_CACHE_NAME);
+  await cache.put(request, response);
+  const requests = await cache.keys();
+  const excess = requests.length - PHOTO_CACHE_MAX_ENTRIES;
+  for (let index = 0; index < excess; index += 1) {
+    await cache.delete(requests[index]).catch(() => false);
+  }
+}
+function cacheVehiclePhoto(request, response) {
   const contentLength = Number(response.headers.get('content-length'));
-  if (!Number.isFinite(contentLength) || contentLength <= 0 || contentLength > PHOTO_CACHE_MAX_BYTES) return;
-  if (!response.headers.get('content-type')?.startsWith('image/')) return;
-
-  photoCacheWrite = photoCacheWrite.catch(error => {
-    console.warn('Fotocache bijwerken mislukt', error);
-  }).then(async () => {
-    const cache = await caches.open(PHOTO_CACHE_NAME);
-    await cache.put(request, response);
-    const requests = await cache.keys();
-    const excessCount = requests.length - PHOTO_CACHE_MAX_ENTRIES;
-    if (excessCount > 0) {
-      await Promise.all(requests.slice(0, excessCount).map((cachedRequest) => cache.delete(cachedRequest)));
-    }
+  if (!Number.isFinite(contentLength) || contentLength <= 0 || contentLength > PHOTO_CACHE_MAX_BYTES) return Promise.resolve(false);
+  if (!response.headers.get('content-type')?.startsWith('image/')) return Promise.resolve(false);
+  const task = () => writeVehiclePhoto(request, response).then(() => true, (error) => {
+    console.warn('Foto kon niet in de cache', error);
+    return false;
   });
-  return photoCacheWrite;
+  const result = photoCacheQueue.then(task, task);
+  photoCacheQueue = result.then(() => undefined, () => undefined);
+  return result;
 }
 
 self.addEventListener('install', event => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE_NAME);
-      await cache.addAll(CORE_ASSETS);
-      await self.skipWaiting();
+      // Vers ophalen (met ?v= om de browsercache te omzeilen) en bewaren onder het gewone pad.
+      await Promise.all(CORE_ASSETS.map(async (path) => {
+        const response = await fetch(`${path}${path.includes('?') ? '&' : '?'}v=${VERSION}`, { cache: 'no-cache' });
+        if (!response.ok) throw new Error(`${path}: ${response.status}`);
+        await cache.put(path, await cleanResponse(response));
+      }));
+      // Bij een eerste installatie meteen actief worden; bij een update wacht de nieuwe versie
+      // tot de gebruiker op "Vernieuwen" tikt (zie SKIP_WAITING hieronder).
+      if (!self.registration.active) await self.skipWaiting();
     })()
   );
 });
@@ -115,7 +144,7 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('message', event => {
-  if (event.data === 'SKIP_WAITING') self.skipWaiting();
+  if (event.data === 'SKIP_WAITING' || event.data?.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('fetch', event => {
@@ -134,6 +163,30 @@ self.addEventListener('fetch', event => {
         .then(() => new Response(null, { status: 204, statusText: 'No Content' }))
         .catch(() => new Response(null, { status: 503, statusText: 'Offline' }))
     );
+    return;
+  }
+
+  // Delen naar BUSBIB (Windows/Android deelmenu): foto's gaan naar het insturen-formulier, tekst/links naar de zoekbalk.
+  if (request.method === 'POST' && url.origin === self.location.origin && url.pathname === '/share-target') {
+    event.respondWith((async () => {
+      try {
+        const form = await request.formData();
+        const file = form.getAll('photo').find(item => item && typeof item === 'object' && /^image\//i.test(item.type || ''));
+        if (file) {
+          const store = await caches.open(SHARE_CACHE);
+          await store.put('/__bb/shared-photo', new Response(file, { headers: { 'Content-Type': file.type, 'X-File-Name': encodeURIComponent(file.name || 'foto.jpg') } }));
+          return Response.redirect('/?action=sharedphoto&source=share', 303);
+        }
+        const target = new URL('/', self.location.origin);
+        ['shared_title', 'shared', 'shared_url'].forEach(key => {
+          const value = form.get(key);
+          if (typeof value === 'string' && value.trim()) target.searchParams.set(key, value.slice(0, 500));
+        });
+        return Response.redirect(target.href, 303);
+      } catch (error) {
+        return Response.redirect('/', 303);
+      }
+    })());
     return;
   }
 
@@ -164,7 +217,7 @@ self.addEventListener('fetch', event => {
 
   // Losse pagina's (zoals /privacy) zijn geen app-shell: gewoon van het netwerk halen
   if (request.mode === 'navigate' && /^\/privacy(?:\.html)?\/?$/.test(new URL(request.url).pathname)) {
-    event.respondWith(fetch(request).catch(() => caches.match(APP_SHELL_CACHE_KEY, { ignoreSearch: true })));
+    event.respondWith(fetch(request).catch(() => offlinePage()));
     return;
   }
 
@@ -177,7 +230,7 @@ self.addEventListener('fetch', event => {
         return preload || fetch(request, { cache: 'no-store' });
       })();
       networkPromise.then(response => {
-        if (response && response.ok) cacheInBackground(event, APP_SHELL_CACHE_KEY, response.clone());
+        if (response && response.ok && !response.redirected) cacheInBackground(event, APP_SHELL_CACHE_KEY, response.clone());
       }).catch(() => {});
 
       try {
@@ -191,7 +244,7 @@ self.addEventListener('fetch', event => {
         // Slow or failed network: prefer the cached shell, otherwise keep waiting for the network
         const cached = await cachedShell();
         if (cached) return cached;
-        try { return await networkPromise; } catch (__) { return offlineTextResponse; }
+        try { return await networkPromise; } catch (__) { return offlinePage(); }
       }
     })());
     return;
@@ -244,33 +297,88 @@ self.addEventListener('fetch', event => {
         })
     );
   } else {
-    // Eigen bestanden: enkel de vaste app-bestanden (CORE_ASSETS) staan in de
-    // cache. Gegevens (dataset, API) en andere bestanden gaan via het netwerk en
-    // de gewone browsercache, zodat de site geen megabytes op het toestel achterlaat.
-    const assetKey = `${url.pathname}${url.search}`;
-    if (!isSameOriginStaticAsset || !CORE_ASSETS.includes(assetKey)) {
+    // Eigen bestanden: enkel de vaste app-bestanden staan in de cache (onder hun pad zonder ?v=).
+    // Antwoord meteen uit de cache en haal op de achtergrond de nieuwste versie op (stale-while-revalidate).
+    // Gegevens (dataset, API) en andere bestanden gaan via het netwerk en de gewone browsercache.
+    if (!isSameOriginStaticAsset || !CORE_PATHS.has(url.pathname)) {
       return;
     }
-    event.respondWith(
-      caches.match(request).then(cached => cached || fetch(request).then(response => {
-        if (response && response.status === 200) cacheInBackground(event, request, response.clone());
+    const cacheKey = url.pathname;
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const cached = await cache.match(cacheKey);
+      const network = fetch(request, { cache: 'no-cache' }).then(response => {
+        if (response && response.status === 200) return cache.put(cacheKey, response.clone()).then(() => response);
         return response;
-      }).catch(() => offlineTextResponse))
-    );
+      });
+      if (cached) {
+        event.waitUntil(network.catch(() => {}));
+        return cached;
+      }
+      try { return await network; } catch (_) { return offlineTextResponse; }
+    })());
   }
 });
+
+async function offlinePage() {
+  const cache = await caches.open(CACHE_NAME);
+  return (await cache.match(OFFLINE_PAGE))
+    || (await cache.match(APP_SHELL_CACHE_KEY))
+    || new Response('<!doctype html><meta charset="utf-8"><title>Offline – BUSBIB</title><p>Je bent offline.</p>', { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+}
 
 // ===== Windows 11-widget "BUSBIB Live" =====
 const WIDGET_TAG = 'busbib-live';
 const WIDGET_UPDATE_MS = 10 * 60 * 1000;
 
+async function fetchTextWithRetry(url, attempts = 2) {
+  let lastError;
+  for (let attempt = 0; attempt < attempts; attempt += 1) {
+    try {
+      const response = await fetch(url, { cache: 'no-store' });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return await response.text();
+    } catch (error) {
+      lastError = error;
+      if (attempt + 1 < attempts) await new Promise(resolve => setTimeout(resolve, 1500));
+    }
+  }
+  throw lastError;
+}
+
+// Haalt template en gegevens op (met een tweede poging). Lukt dat niet, dan toont de widget
+// de laatste goede gegevens, zonder "Nu live", zodat hij nooit leeg of kapot is.
 async function renderWidget(widget) {
   if (!self.widgets || !widget?.definition) return;
   const { tag, msAcTemplate, data } = widget.definition;
-  const [template, payload] = await Promise.all([
-    fetch(msAcTemplate, { cache: 'no-store' }).then(r => r.text()),
-    fetch(data, { cache: 'no-store' }).then(r => r.text())
-  ]);
+  const state = await caches.open(STATE_CACHE_NAME);
+  const templateKey = '/__bb/widget-template.json';
+  const dataKey = '/__bb/widget-data.json';
+  let template;
+  try {
+    template = await fetchTextWithRetry(msAcTemplate);
+    await state.put(templateKey, new Response(template));
+  } catch (_) {
+    const cached = await state.match(templateKey);
+    if (!cached) return;
+    template = await cached.text();
+  }
+  let payload;
+  try {
+    payload = await fetchTextWithRetry(data);
+    JSON.parse(payload);
+    await state.put(dataKey, new Response(payload));
+  } catch (_) {
+    const cached = await state.match(dataKey);
+    if (!cached) return;
+    try {
+      const stale = JSON.parse(await cached.text());
+      stale.isLive = false;
+      payload = JSON.stringify(stale);
+    } catch (__) {
+      return;
+    }
+  }
   await self.widgets.updateByTag(tag, { template, data: payload });
 }
 
@@ -307,7 +415,7 @@ self.addEventListener('widgetuninstall', event => {
 });
 
 self.addEventListener('widgetclick', event => {
-  const urls = { open: '/?source=widget', search: '/?action=search&source=widget' };
+  const urls = { open: '/?source=widget', search: '/?action=search&source=widget', map: '/map?source=widget', line: '/line?source=widget', stop: '/stop?source=widget', random: '/?action=random&source=widget' };
   if (event.action === 'refresh') {
     event.waitUntil(refreshAllWidgets());
     return;
@@ -332,7 +440,7 @@ self.addEventListener('periodicsync', event => {
 // ===== Achtergrond: badge met meldingen voor favoriete lijnen =====
 async function refreshAlertBadge() {
   if (!self.navigator || !('setAppBadge' in self.navigator)) return;
-  const state = await caches.open('bbstate-v1');
+  const state = await caches.open(STATE_CACHE_NAME);
   const stored = await state.match('/__bb/favorite-lines.json');
   const ids = stored ? await stored.json().catch(() => []) : [];
   if (!ids.length) { await self.navigator.clearAppBadge().catch(() => {}); return; }

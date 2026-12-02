@@ -18,6 +18,10 @@ const TEXT = {
         slogans: ["Каждый транспорт. Каждая история.", "Ищи. Находи. Сравнивай."] }
 };
 
+const TIPS = {"nl": ["Typ een nummerplaat om een voertuig te vinden.", "Tik op een voertuig op de kaart voor zijn hele verhaal.", "Bewaar je favoriete lijnen in het menu.", "Druk op de dobbelsteen voor een willekeurig voertuig."], "fr": ["Tapez une plaque pour trouver un véhicule.", "Touchez un véhicule sur la carte pour son histoire.", "Enregistrez vos lignes favorites dans le menu."], "en": ["Type a licence plate to find a vehicle.", "Tap a vehicle on the map for its full story.", "Save your favourite lines in the menu."], "de": ["Gib ein Kennzeichen ein, um ein Fahrzeug zu finden.", "Tippe auf ein Fahrzeug auf der Karte für seine Geschichte.", "Speichere deine Lieblingslinien im Menü."], "pl": ["Wpisz numer rejestracyjny, aby znaleźć pojazd.", "Dotknij pojazdu na mapie, aby poznać jego historię."], "es": ["Escribe una matrícula para encontrar un vehículo.", "Toca un vehículo en el mapa para ver su historia."], "ru": ["Введите номер, чтобы найти транспорт.", "Нажмите на транспорт на карте, чтобы узнать его историю."]};
+const TIP_LABEL = {"nl": "Tip", "fr": "Astuce", "en": "Tip", "de": "Tipp", "pl": "Wskazówka", "es": "Consejo", "ru": "Совет"};
+const QUICK = {"nl": ["Snel naar", "Live kaart", "Lijn zoeken", "Halte zoeken", "Verras me"], "fr": ["Accès rapide", "Carte en direct", "Ligne", "Arrêt", "Surprends-moi"], "en": ["Quick links", "Live map", "Find line", "Find stop", "Surprise me"], "de": ["Schnellzugriff", "Live-Karte", "Linie suchen", "Halt suchen", "Überrasch mich"], "pl": ["Na skróty", "Mapa na żywo", "Linia", "Przystanek", "Zaskocz mnie"], "es": ["Acceso rápido", "Mapa en directo", "Buscar línea", "Buscar parada", "Sorpréndeme"], "ru": ["Быстро", "Живая карта", "Линия", "Остановка", "Удиви меня"]};
+
 export function pickLanguage(header = "") {
   for (const part of String(header).toLowerCase().split(",")) {
     const code = part.trim().slice(0, 2);
@@ -80,8 +84,8 @@ export function buildWidgetData(summary, lang, now = new Date()) {
   const ok = summary && summary.vehicles > 0;
   return {
     brand: "BUSBIB",
-    logo: "https://busbib.be/widgets/logo-256.png",
-    background: "https://busbib.be/widgets/achtergrond.png",
+    logo: "https://busbib.be/windows/widget/logo-256.png",
+    background: "https://busbib.be/windows/widget/achtergrond.png",
     live: t.live,
     isLive: Boolean(ok),
     vehicles: ok ? fmt(summary.vehicles) : "–",
@@ -96,6 +100,17 @@ export function buildWidgetData(summary, lang, now = new Date()) {
     updated: `${t.update} ${time}`,
     openLabel: t.open,
     searchLabel: t.zoek,
+    time,
+    busesWeight: ok ? String(Math.max(1, summary.buses)) : "1",
+    tramsWeight: ok ? String(Math.max(0, summary.trams)) : "0",
+    hasTrams: Boolean(ok && summary.trams > 0),
+    tipLabel: TIP_LABEL[lang] || TIP_LABEL.nl,
+    tip: (TIPS[lang] || TIPS.nl)[slot % (TIPS[lang] || TIPS.nl).length],
+    quickLabel: (QUICK[lang] || QUICK.nl)[0],
+    mapLabel: (QUICK[lang] || QUICK.nl)[1],
+    lineLabel: (QUICK[lang] || QUICK.nl)[2],
+    stopLabel: (QUICK[lang] || QUICK.nl)[3],
+    randomLabel: (QUICK[lang] || QUICK.nl)[4],
     openUrl: "https://busbib.be/?source=widget",
     searchUrl: "https://busbib.be/?action=search&source=widget"
   };
@@ -117,10 +132,30 @@ export async function onRequest({ request }) {
   } catch (error) {
     console.error("Widget: live data mislukt", error);
   }
-  return new Response(JSON.stringify(buildWidgetData(summary, lang)), {
+  // Laatste goede telling bewaren; lukt de live data even niet, dan tonen we die (zonder "Nu live").
+  const lastGoodKey = new Request(`${url.origin}/__widget-last-good`);
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  let stale = false;
+  let staleAt = null;
+  if (summary && summary.vehicles > 0) {
+    if (cache) await cache.put(lastGoodKey, new Response(JSON.stringify({ summary, at: Date.now() }), { headers: { "Cache-Control": "public, max-age=21600" } })).catch(() => {});
+  } else if (cache) {
+    const cached = await cache.match(lastGoodKey).catch(() => null);
+    if (cached) {
+      try {
+        const saved = await cached.json();
+        summary = saved.summary;
+        staleAt = new Date(saved.at);
+        stale = true;
+      } catch (_) {}
+    }
+  }
+  const data = buildWidgetData(summary, lang, staleAt || new Date());
+  if (stale) data.isLive = false;
+  return new Response(JSON.stringify(data), {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": `public, max-age=${CACHE_SECONDS}`,
+      "Cache-Control": `public, max-age=${stale ? 30 : CACHE_SECONDS}`,
       "Access-Control-Allow-Origin": "*",
       Vary: "Accept-Language"
     }

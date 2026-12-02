@@ -2,18 +2,18 @@
 <browserconfig>
   <msapplication>
     <tile>
-      <square70x70logo src="/media/brand/icons/tiles/square70.png"/>
-      <square150x150logo src="/media/brand/icons/tiles/square150.png"/>
-      <wide310x150logo src="/media/brand/icons/tiles/wide310.png"/>
-      <square310x310logo src="/media/brand/icons/tiles/square310.png"/>
-      <TileColor>#0c0e13</TileColor>
+      <square70x70logo src="/media/brand/icons/windows/tiles/SmallTile.scale-100.png"/>
+      <square150x150logo src="/media/brand/icons/windows/tiles/Square150x150Logo.scale-100.png"/>
+      <wide310x150logo src="/media/brand/icons/windows/tiles/Wide310x150Logo.scale-100.png"/>
+      <square310x310logo src="/media/brand/icons/windows/tiles/LargeTile.scale-100.png"/>
+      <TileColor>#3d5a80</TileColor>
     </tile>
     <notification>
-      <polling-uri src="/tiles/tile-1.xml"/>
-      <polling-uri2 src="/tiles/tile-2.xml"/>
-      <polling-uri3 src="/tiles/tile-3.xml"/>
-      <polling-uri4 src="/tiles/tile-4.xml"/>
-      <polling-uri5 src="/tiles/tile-5.xml"/>
+      <polling-uri src="/windows/tiles/tile-1.xml"/>
+      <polling-uri2 src="/windows/tiles/tile-2.xml"/>
+      <polling-uri3 src="/windows/tiles/tile-3.xml"/>
+      <polling-uri4 src="/windows/tiles/tile-4.xml"/>
+      <polling-uri5 src="/windows/tiles/tile-5.xml"/>
       <frequency>30</frequency>
       <cycle>1</cycle>
     </notification>

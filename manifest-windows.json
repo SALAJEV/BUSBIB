@@ -9,6 +9,7 @@
   "scope": "/",
   "display": "standalone",
   "display_override": [
+    "window-controls-overlay",
     "standalone",
     "minimal-ui"
   ],
@@ -33,12 +34,27 @@
     "preferred_width": 480
   },
   "share_target": {
-    "action": "/",
-    "method": "GET",
+    "action": "/share-target",
+    "method": "POST",
+    "enctype": "multipart/form-data",
     "params": {
       "title": "shared_title",
       "text": "shared",
-      "url": "shared_url"
+      "url": "shared_url",
+      "files": [
+        {
+          "name": "photo",
+          "accept": [
+            "image/*",
+            ".jpg",
+            ".jpeg",
+            ".png",
+            ".webp",
+            ".heic",
+            ".heif"
+          ]
+        }
+      ]
     }
   },
   "protocol_handlers": [
@@ -187,20 +203,8 @@
       "purpose": "any"
     },
     {
-      "src": "/media/brand/icons/windows/icon-71.png",
-      "sizes": "71x71",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
       "src": "/media/brand/icons/windows/icon-96.png",
       "sizes": "96x96",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/media/brand/icons/windows/icon-150.png",
-      "sizes": "150x150",
       "type": "image/png",
       "purpose": "any"
     },
@@ -217,12 +221,6 @@
       "purpose": "any"
     },
     {
-      "src": "/media/brand/icons/windows/icon-310.png",
-      "sizes": "310x310",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
       "src": "/media/brand/icons/windows/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
@@ -233,23 +231,117 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    },
+    {
+      "src": "/media/brand/icons/windows/tiles/SmallTile.scale-100.png",
+      "sizes": "71x71",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/media/brand/icons/windows/tiles/SmallTile.scale-150.png",
+      "sizes": "106x106",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/media/brand/icons/windows/tiles/SmallTile.scale-200.png",
+      "sizes": "142x142",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/media/brand/icons/windows/tiles/Square150x150Logo.scale-100.png",
+      "sizes": "150x150",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/media/brand/icons/windows/tiles/Square150x150Logo.scale-150.png",
+      "sizes": "225x225",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/media/brand/icons/windows/tiles/Square150x150Logo.scale-200.png",
+      "sizes": "300x300",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/media/brand/icons/windows/tiles/Wide310x150Logo.scale-100.png",
+      "sizes": "310x150",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/media/brand/icons/windows/tiles/Wide310x150Logo.scale-150.png",
+      "sizes": "465x225",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/media/brand/icons/windows/tiles/Wide310x150Logo.scale-200.png",
+      "sizes": "620x300",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/media/brand/icons/windows/tiles/LargeTile.scale-100.png",
+      "sizes": "310x310",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/media/brand/icons/windows/tiles/LargeTile.scale-150.png",
+      "sizes": "465x465",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/media/brand/icons/windows/tiles/LargeTile.scale-200.png",
+      "sizes": "620x620",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/media/brand/icons/monochrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "monochrome"
+    },
+    {
+      "src": "/media/brand/icons/monochrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "monochrome"
     }
   ],
   "widgets": [
     {
       "name": "BUSBIB Live",
       "short_name": "BUSBIB",
-      "description": "Hoeveel bussen en trams nu live rijden, hoeveel er op tijd zijn en elke 10 minuten een nieuwe slogan.",
+      "description": "Hoeveel bussen en trams nu live rijden, hoeveel op tijd zijn, een tip en snelle knoppen naar de kaart, lijnen en haltes.",
       "tag": "busbib-live",
       "template": "busbib-live",
-      "ms_ac_template": "/widgets/busbib-live.json",
+      "ms_ac_template": "/windows/widget/busbib-live.json",
       "data": "/api/widget",
       "type": "application/json",
       "screenshots": [
         {
-          "src": "/widgets/voorbeeld-medium.png",
-          "sizes": "600x624",
-          "label": "BUSBIB Live-widget"
+          "src": "/windows/widget/voorbeeld-small.png",
+          "sizes": "296x304",
+          "label": "BUSBIB Live – klein"
+        },
+        {
+          "src": "/windows/widget/voorbeeld-medium.png",
+          "sizes": "600x608",
+          "label": "BUSBIB Live – middel"
+        },
+        {
+          "src": "/windows/widget/voorbeeld-large.png",
+          "sizes": "600x1240",
+          "label": "BUSBIB Live – groot"
         }
       ],
       "icons": [

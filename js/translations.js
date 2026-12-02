@@ -1,8 +1,6 @@
 window.BB_TRANSLATIONS = {
   i18n: {
 nl: {
-  subtitle: "Zoek een voertuig en volg het in realtime.",
-  appContextLine: "Over bussen van de Vlaamse vervoermaatschappij De Lijn.",
   install: "App installeren",
   iosHint: "Op iPhone/iPad: tik op 'Deel' en kies 'Zet op beginscherm'.",
   installGuideTitle: "Installeren op iPhone",
@@ -15,12 +13,9 @@ nl: {
   search: "Zoek",
   favoriteAdd: "Toevoegen aan favorieten",
   favoriteRemove: "Verwijderen uit favorieten",
-  favorites: "Favorieten",
   homeFavoritesTitle: "Mijn favorieten",
   homeFavoritesSummary: "Je favoriete voertuigen, lijnen en haltes op één plek.",
   favoriteVehicles: "Voertuigen",
-  favoriteLines: "Lijnen",
-  favoriteStops: "Haltes",
   favoriteVehicle: "Voertuig",
   settings: "Instellingen",
   settingsSummary: "Stem de app af op jouw voorkeuren en manier van kijken.",
@@ -44,8 +39,6 @@ nl: {
   settingsAppearance: "Weergave",
   settingsRealtime: "Realtime",
   settingsAccessibility: "Toegankelijkheid",
-  settingsReset: "Voorkeuren herstellen",
-  settingsResetConfirm: "De standaardvoorkeuren herstellen? Je taal, weergave- en realtimevoorkeuren worden teruggezet. Je favorieten blijven behouden.",
   textScale: "Tekengrootte",
   textScaleNormal: "Normaal",
   textScaleLarge: "Groot",
@@ -74,36 +67,22 @@ nl: {
   colorPurple: "Paars",
   colorRed: "Rood",
   colorGta6: "GTA VI",
-  stylePreset: "Stijl",
-  styleStandard: "Standaard",
-  styleCompact: "Compact",
-  styleModern: "Modern",
-  styleCalm: "Rustig",
   language: "Taal",
   staticCard: "Voertuiginformatie",
   realtimeCard: "Realtimegegevens",
   photoCard: "Voertuigfoto",
   photoAlt: "Foto van voertuig {id}",
-  photoCaption: "Voertuig {id}",
   photoFullscreen: "Foto volledig scherm bekijken",
   photoFullscreenClose: "Foto sluiten",
   currentStop: "Huidige halte",
-  vehicleModelLabel: "Model",
   vehicleOwnerLabel: "Firma (eigenaar)",
-  destinationLabel: "Bestemming",
   unknownVehicleModel: "Onbekend voertuigmodel",
-  followOn: "Volgen: aan",
-  followOff: "Volgen: uit",
   lastUpdate: "Laatste update",
   idlePaused: "Realtime is gepauzeerd na 5 minuten inactiviteit. Raak het scherm aan om verder te gaan.",
   noData: "Geen realtimegegevens beschikbaar.",
   loading: "Gegevens worden geladen…",
   noneSelected: "Geen voertuig geselecteerd.",
   noFixed: "Geen voertuiggegevens gevonden.",
-  missingVehicleBadge: "Niet gevonden",
-  missingVehicleTitle: "Dit voertuig ontbreekt in onze database.",
-  missingVehicleText: "Meld het ons via het formulier onderaan.",
-  missingVehicleReportCta: "Meld via formulier",
   searchZone01: "Zoek op Zone 01",
   missingVehicleHelp: "Controleer het voertuignummer. Ontbreekt het voertuig nog steeds? Meld het via het formulier of zoek verder op Zone 01.",
   noFavoritesYet: "Nog geen favorieten toegevoegd.",
@@ -122,8 +101,6 @@ nl: {
 },
 
 fr: {
-  subtitle: "Recherchez un véhicule et suivez-le en temps réel.",
-  appContextLine: "À propos des bus de la société de transport flamande De Lijn.",
   install: "Installer l’application",
   iosHint: "Sur iPhone/iPad : touchez « Partager » puis « Sur l’écran d’accueil ».",
   installGuideTitle: "Installer sur iPhone",
@@ -136,7 +113,6 @@ fr: {
   search: "Rechercher",
   favoriteAdd: "Ajouter aux favoris",
   favoriteRemove: "Retirer des favoris",
-  favorites: "Favoris",
   settings: "Paramètres",
   settingsSummary: "Personnalisez l’application selon vos préférences et votre confort visuel.",
   settingsAboutTitle: "À propos et données",
@@ -159,8 +135,6 @@ fr: {
   settingsAppearance: "Affichage",
   settingsRealtime: "Temps réel",
   settingsAccessibility: "Accessibilité",
-  settingsReset: "Restaurer les préférences",
-  settingsResetConfirm: "Restaurer les préférences par défaut ? La langue, l’affichage et les préférences temps réel seront réinitialisés. Vos favoris et véhicules suivis seront conservés.",
   textScale: "Taille du texte",
   textScaleNormal: "Normale",
   textScaleLarge: "Grande",
@@ -189,21 +163,12 @@ fr: {
   colorPurple: "Violet",
   colorRed: "Rouge",
   colorGta6: "GTA VI",
-  stylePreset: "Style",
-  styleStandard: "Standard",
-  styleCompact: "Compact",
-  styleModern: "Moderne",
-  styleCalm: "Calme",
   language: "Langue",
   staticCard: "Informations du véhicule",
   realtimeCard: "Données en temps réel",
   currentStop: "Arrêt actuel",
-  vehicleModelLabel: "Modèle",
   vehicleOwnerLabel: "Propriétaire",
-  destinationLabel: "Destination",
   unknownVehicleModel: "Modèle de véhicule inconnu",
-  followOn: "Suivi : activé",
-  followOff: "Suivi : désactivé",
   lastUpdate: "Dernière mise à jour",
   idlePaused: "Le suivi en temps réel est mis en pause après 5 minutes d’inactivité. Touchez l’écran pour reprendre.",
   noData: "Aucune donnée en temps réel disponible.",
@@ -226,8 +191,6 @@ fr: {
 },
 
 en: {
-  subtitle: "Search for a vehicle and track it in realtime.",
-  appContextLine: "About buses operated by the Flemish public transport company De Lijn.",
   install: "Install app",
   iosHint: "On iPhone/iPad: tap 'Share' and choose 'Add to Home Screen'.",
   installGuideTitle: "Install on iPhone",
@@ -240,12 +203,9 @@ en: {
   search: "Search",
   favoriteAdd: "Add to favorites",
   favoriteRemove: "Remove from favorites",
-  favorites: "Favorites",
   homeFavoritesTitle: "My favorites",
   homeFavoritesSummary: "Your favorite vehicles, lines, and stops in one place.",
   favoriteVehicles: "Vehicles",
-  favoriteLines: "Lines",
-  favoriteStops: "Stops",
   favoriteVehicle: "Vehicle",
   settings: "Settings",
   settingsSummary: "Tailor the app to your preferences and viewing comfort.",
@@ -269,8 +229,6 @@ en: {
   settingsAppearance: "Appearance",
   settingsRealtime: "Realtime",
   settingsAccessibility: "Accessibility",
-  settingsReset: "Restore preferences",
-  settingsResetConfirm: "Restore the default preferences? Your language, appearance, and realtime preferences will be reset. Your favorites will be kept.",
   textScale: "Text size",
   textScaleNormal: "Normal",
   textScaleLarge: "Large",
@@ -299,36 +257,22 @@ en: {
   colorPurple: "Purple",
   colorRed: "Red",
   colorGta6: "GTA VI",
-  stylePreset: "Style",
-  styleStandard: "Standard",
-  styleCompact: "Compact",
-  styleModern: "Modern",
-  styleCalm: "Calm",
   language: "Language",
   staticCard: "Vehicle information",
   realtimeCard: "Realtime data",
   photoCard: "Vehicle photo",
   photoAlt: "Photo of vehicle {id}",
-  photoCaption: "Vehicle {id}",
   photoFullscreen: "View photo full screen",
   photoFullscreenClose: "Close photo",
   currentStop: "Current stop",
-  vehicleModelLabel: "Model",
   vehicleOwnerLabel: "Operator / owner",
-  destinationLabel: "Destination",
   unknownVehicleModel: "Unknown vehicle model",
-  followOn: "Follow: On",
-  followOff: "Follow: Off",
   lastUpdate: "Last update",
   idlePaused: "Realtime tracking paused after 5 minutes of inactivity. Interact with the screen to resume.",
   noData: "No realtime data available.",
   loading: "Loading data…",
   noneSelected: "No vehicle selected.",
   noFixed: "No vehicle data found.",
-  missingVehicleBadge: "Not found",
-  missingVehicleTitle: "This vehicle is missing from our database.",
-  missingVehicleText: "Report it via the form below.",
-  missingVehicleReportCta: "Report via form",
   searchZone01: "Search on Zone 01",
   missingVehicleHelp: "Check the vehicle number. Still can't find the vehicle? Report it using the form or continue your search on Zone 01.",
   noFavoritesYet: "No favorites yet.",
@@ -348,8 +292,6 @@ en: {
 
 
 de: {
-  subtitle: "Suche ein Fahrzeug und verfolge es in Echtzeit.",
-  appContextLine: "Informationen über Busse der flämischen Verkehrsgesellschaft De Lijn.",
   install: "App installieren",
   iosHint: "Auf dem iPhone/iPad: Tippe auf „Teilen“ und wähle „Zum Home-Bildschirm hinzufügen“.",
   installGuideTitle: "Auf iPhone installieren",
@@ -362,7 +304,6 @@ de: {
   search: "Suchen",
   favoriteAdd: "Zu Favoriten hinzufügen",
   favoriteRemove: "Aus Favoriten entfernen",
-  favorites: "Favoriten",
   settings: "Einstellungen",
   settingsSummary: "Passe die App an deine Vorlieben und Sehgewohnheiten an.",
   settingsAboutTitle: "Info und Daten",
@@ -385,8 +326,6 @@ de: {
   settingsAppearance: "Darstellung",
   settingsRealtime: "Echtzeit",
   settingsAccessibility: "Barrierefreiheit",
-  settingsReset: "Einstellungen zurücksetzen",
-  settingsResetConfirm: "Standardeinstellungen wiederherstellen? Sprache, Darstellung und Echtzeit-Einstellungen werden zurückgesetzt. Favoriten bleiben erhalten.",
   textScale: "Textgröße",
   textScaleNormal: "Normal",
   textScaleLarge: "Groß",
@@ -415,21 +354,12 @@ de: {
   colorPurple: "Lila",
   colorRed: "Rot",
   colorGta6: "GTA VI",
-  stylePreset: "Stil",
-  styleStandard: "Standard",
-  styleCompact: "Kompakt",
-  styleModern: "Modern",
-  styleCalm: "Ruhig",
   language: "Sprache",
   staticCard: "Fahrzeuginformationen",
   realtimeCard: "Echtzeitdaten",
   currentStop: "Aktuelle Haltestelle",
-  vehicleModelLabel: "Modell",
   vehicleOwnerLabel: "Eigentümer",
-  destinationLabel: "Ziel",
   unknownVehicleModel: "Unbekanntes Fahrzeugmodell",
-  followOn: "Folgen: Ein",
-  followOff: "Folgen: Aus",
   lastUpdate: "Letzte Aktualisierung",
   idlePaused: "Die Echtzeitverfolgung wurde nach 5 Minuten Inaktivität pausiert. Interagiere mit dem Bildschirm, um fortzufahren.",
   noData: "Keine Echtzeitdaten verfügbar.",
@@ -453,8 +383,6 @@ de: {
 
 
 pl: {
-  subtitle: "Wyszukaj pojazd i śledź go w czasie rzeczywistym.",
-  appContextLine: "O autobusach flamandzkiego przewoźnika De Lijn.",
   install: "Zainstaluj aplikację",
   iosHint: "Na iPhone/iPad: dotknij „Udostępnij” i wybierz „Dodaj do ekranu początkowego”.",
   installGuideTitle: "Zainstaluj na iPhonie",
@@ -467,7 +395,6 @@ pl: {
   search: "Szukaj",
   favoriteAdd: "Dodaj do ulubionych",
   favoriteRemove: "Usuń z ulubionych",
-  favorites: "Ulubione",
   settings: "Ustawienia",
   settingsSummary: "Dostosuj aplikację do swoich preferencji i wygody czytania.",
   settingsAboutTitle: "Informacje i dane",
@@ -490,8 +417,6 @@ pl: {
   settingsAppearance: "Wygląd",
   settingsRealtime: "Dane na żywo",
   settingsAccessibility: "Ułatwienia dostępu",
-  settingsReset: "Przywróć preferencje",
-  settingsResetConfirm: "Przywrócić domyślne preferencje? Język, wygląd i ustawienia danych na żywo zostaną zresetowane. Ulubione i śledzone pojazdy zostaną zachowane.",
   textScale: "Rozmiar tekstu",
   textScaleNormal: "Normalny",
   textScaleLarge: "Duży",
@@ -520,21 +445,12 @@ pl: {
   colorPurple: "Fioletowy",
   colorRed: "Czerwony",
   colorGta6: "GTA VI",
-  stylePreset: "Styl",
-  styleStandard: "Standardowy",
-  styleCompact: "Kompaktowy",
-  styleModern: "Nowoczesny",
-  styleCalm: "Spokojny",
   language: "Język",
   staticCard: "Informacje o pojeździe",
   realtimeCard: "Dane w czasie rzeczywistym",
   currentStop: "Bieżący przystanek",
-  vehicleModelLabel: "Model",
   vehicleOwnerLabel: "Właściciel",
-  destinationLabel: "Cel podróży",
   unknownVehicleModel: "Nieznany model pojazdu",
-  followOn: "Śledzenie: włączone",
-  followOff: "Śledzenie: wyłączone",
   lastUpdate: "Ostatnia aktualizacja",
   idlePaused: "Śledzenie w czasie rzeczywistym zostało wstrzymane po 5 minutach bezczynności. Dotknij ekranu, aby wznowić.",
   noData: "Brak danych w czasie rzeczywistym.",
@@ -558,8 +474,6 @@ pl: {
 
 
 es: {
-  subtitle: "Busca un vehículo y síguelo en tiempo real.",
-  appContextLine: "Sobre los autobuses de la empresa flamenca de transporte De Lijn.",
   install: "Instalar la app",
   iosHint: "En iPhone/iPad: toca «Compartir» y elige «Añadir a pantalla de inicio».",
   installGuideTitle: "Instalar en iPhone",
@@ -572,7 +486,6 @@ es: {
   search: "Buscar",
   favoriteAdd: "Añadir a favoritos",
   favoriteRemove: "Quitar de favoritos",
-  favorites: "Favoritos",
   settings: "Ajustes",
   settingsSummary: "Adapta la aplicación a tus preferencias y comodidad visual.",
   settingsAboutTitle: "Información y datos",
@@ -595,8 +508,6 @@ es: {
   settingsAppearance: "Apariencia",
   settingsRealtime: "Tiempo real",
   settingsAccessibility: "Accesibilidad",
-  settingsReset: "Restaurar preferencias",
-  settingsResetConfirm: "¿Restaurar las preferencias predeterminadas? Se restablecerán el idioma, la apariencia y las preferencias de tiempo real. Se conservarán tus favoritos y vehículos seguidos.",
   textScale: "Tamaño del texto",
   textScaleNormal: "Normal",
   textScaleLarge: "Grande",
@@ -625,21 +536,12 @@ es: {
   colorPurple: "Morado",
   colorRed: "Rojo",
   colorGta6: "GTA VI",
-  stylePreset: "Estilo",
-  styleStandard: "Estándar",
-  styleCompact: "Compacto",
-  styleModern: "Moderno",
-  styleCalm: "Tranquilo",
   language: "Idioma",
   staticCard: "Información del vehículo",
   realtimeCard: "Datos en tiempo real",
   currentStop: "Parada actual",
-  vehicleModelLabel: "Modelo",
   vehicleOwnerLabel: "Propietario",
-  destinationLabel: "Destino",
   unknownVehicleModel: "Modelo de vehículo desconocido",
-  followOn: "Seguimiento: activado",
-  followOff: "Seguimiento: desactivado",
   lastUpdate: "Última actualización",
   idlePaused: "El seguimiento en tiempo real se ha pausado tras 5 minutos de inactividad. Interactúa con la pantalla para reanudar.",
   noData: "No hay datos en tiempo real disponibles.",
@@ -663,8 +565,6 @@ es: {
 
 
 ru: {
-  subtitle: "Найдите транспорт и отслеживайте его в режиме реального времени.",
-  appContextLine: "Об автобусах фламандской транспортной компании De Lijn.",
   install: "Установить приложение",
   iosHint: "На iPhone/iPad: нажмите «Поделиться» и выберите «На экран Домой».",
   installGuideTitle: "Установить на iPhone",
@@ -677,7 +577,6 @@ ru: {
   search: "Поиск",
   favoriteAdd: "Добавить в избранное",
   favoriteRemove: "Удалить из избранного",
-  favorites: "Избранное",
   settings: "Настройки",
   settingsSummary: "Настройте приложение под свои предпочтения и комфорт чтения.",
   settingsAboutTitle: "О сайте и данные",
@@ -700,8 +599,6 @@ ru: {
   settingsAppearance: "Внешний вид",
   settingsRealtime: "Реальное время",
   settingsAccessibility: "Специальные возможности",
-  settingsReset: "Сбросить предпочтения",
-  settingsResetConfirm: "Сбросить настройки по умолчанию? Язык, оформление и параметры обновления будут сброшены. Избранное и отслеживаемые автобусы сохранятся.",
   textScale: "Размер текста",
   textScaleNormal: "Обычный",
   textScaleLarge: "Крупный",
@@ -730,21 +627,12 @@ ru: {
   colorPurple: "Фиолетовый",
   colorRed: "Красный",
   colorGta6: "GTA VI",
-  stylePreset: "Стиль",
-  styleStandard: "Стандартный",
-  styleCompact: "Компактный",
-  styleModern: "Современный",
-  styleCalm: "Спокойный",
   language: "Язык",
   staticCard: "Информация о транспорте",
   realtimeCard: "Данные в реальном времени",
   currentStop: "Текущая остановка",
-  vehicleModelLabel: "Модель",
   vehicleOwnerLabel: "Владелец",
-  destinationLabel: "Пункт назначения",
   unknownVehicleModel: "Неизвестная модель транспорта",
-  followOn: "Отслеживание: включено",
-  followOff: "Отслеживание: выключено",
   lastUpdate: "Последнее обновление",
   idlePaused: "Отслеживание в реальном времени приостановлено после 5 минут бездействия. Нажмите на экран, чтобы продолжить.",
   noData: "Нет данных в реальном времени.",
@@ -926,26 +814,14 @@ localeMap: {
 
 Object.assign(window.BB_TRANSLATIONS.i18n.nl, {
   appTitle: "BUSBIB",
-  homePageTitle: "BUSBIB | Bussen en trams van De Lijn live volgen",
   metaDescription: "Ontdek BUSBIB: zoek bussen en trams van De Lijn, volg voertuigen live op de kaart en bekijk lijnen, haltes, foto's en voertuiggegevens.",
   splashAria: "BUSBIB laden",
   splashWelcome: "Welkom",
-  madeBy: "Made by @delijn_busspotter",
-  more: "Meer",
   navHome: "Homepagina",
   primaryNavigation: "Hoofdnavigatie",
-  moreSubtitle: "Snelle functies en extra tools.",
-  functions: "Functies",
   compareTitle: "Vergelijking",
-  compareSummary: "Vergelijk twee voertuigen naast elkaar.",
   compareClose: "Vergelijking sluiten",
   close: "Sluiten",
-  closeWindow: "Venster sluiten",
-  settingsClose: "Sluit instellingen",
-  offlinePill: "Offline",
-  offlineTitle: "Geen internetverbinding",
-  offlineTextPrimary: "BUSBIB kon geen werkende internetverbinding bevestigen.",
-  offlineTextSecondary: "Realtimegegevens en live-opzoekingen zijn tijdelijk niet beschikbaar.",
   offlineRetry: "Opnieuw proberen",
   funnyTitle: "Buswijsheid",
   funnyBody: "De beste bussen komen van Mercedes-Benz.",
@@ -959,7 +835,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.nl, {
   compareConfirm: "Vergelijken",
   infoTitle: "Site-info",
   infoSummary: "Versie en laatste updates van de databronnen.",
-  unknownType: "Onbekend type",
   unknownStop: "Onbekende halte",
   pythonDownloadStarted: "De download van script.py is gestart.",
   vehicleTitlePrefix: "Voertuig",
@@ -968,15 +843,10 @@ Object.assign(window.BB_TRANSLATIONS.i18n.nl, {
   notLoadedYet: "Nog niet geladen",
   infoWebsiteVersion: "Websiteversie",
   infoVehicles: "Voertuigen",
-  infoTrips: "Ritten (trips.txt)",
-  infoRoutes: "Lijnen (routes.txt)",
-  infoStops: "Haltes (stops.txt)",
-  infoFeed: "Feed-info",
   infoRealtimeApi: "Realtime API",
   infoGithubProject: "Dit project op GitHub",
   donationLabel: "Steun BUSBIB",
   donationPrompt: "Vind je BUSBIB handig? Een kleine vrijwillige donatie is welkom.",
-  notInServiceYet: "Bus nog niet in dienst"
 });
 Object.entries({
   nl: ["Favoriete lijnen", "Favoriete haltes", "Volledig scherm", "Volledig scherm sluiten"],
@@ -1007,14 +877,9 @@ Object.entries({
 });
 Object.assign(window.BB_TRANSLATIONS.i18n.fr, {
   confirmPythonDownload: "Telecharger script.py sur cet appareil maintenant ?",
-  missingVehicleBadge: "Introuvable",
-  missingVehicleTitle: "Ce vehicule manque dans notre base de donnees.",
-  missingVehicleText: "Signalez-le via le formulaire ci-dessous.",
-  missingVehicleReportCta: "Signaler via le formulaire",
   searchZone01: "Rechercher sur Zone 01",
   missingVehicleHelp: "Vérifiez le numéro du véhicule. Vous ne le trouvez toujours pas ? Signalez-le avec le formulaire ou poursuivez votre recherche sur Zone 01.",
   photoAlt: "Photo du vehicule {id}",
-  photoCaption: "Vehicule {id}",
   photoFullscreen: "Afficher la photo en plein écran",
   photoFullscreenClose: "Fermer la photo"
 });
@@ -1023,53 +888,33 @@ Object.assign(window.BB_TRANSLATIONS.i18n.en, {
 });
 Object.assign(window.BB_TRANSLATIONS.i18n.de, {
   confirmPythonDownload: "script.py jetzt auf dieses Gerat herunterladen?",
-  missingVehicleBadge: "Nicht gefunden",
-  missingVehicleTitle: "Dieses Fahrzeug fehlt in unserer Datenbank.",
-  missingVehicleText: "Melden Sie es uber das Formular unten.",
-  missingVehicleReportCta: "Per Formular melden",
   searchZone01: "Auf Zone 01 suchen",
   missingVehicleHelp: "Prüfen Sie die Fahrzeugnummer. Wird das Fahrzeug weiterhin nicht gefunden? Melden Sie es über das Formular oder suchen Sie auf Zone 01 weiter.",
   photoAlt: "Foto von Fahrzeug {id}",
-  photoCaption: "Fahrzeug {id}",
   photoFullscreen: "Foto im Vollbild anzeigen",
   photoFullscreenClose: "Foto schließen"
 });
 Object.assign(window.BB_TRANSLATIONS.i18n.pl, {
   confirmPythonDownload: "Pobrac teraz script.py na to urzadzenie?",
-  missingVehicleBadge: "Nie znaleziono",
-  missingVehicleTitle: "Tego pojazdu brakuje w naszej bazie danych.",
-  missingVehicleText: "Zglos go przez ponizszy formularz.",
-  missingVehicleReportCta: "Zglos przez formularz",
   searchZone01: "Szukaj w Zone 01",
   missingVehicleHelp: "Sprawdź numer pojazdu. Nadal go nie ma? Zgłoś go przez formularz lub szukaj dalej w Zone 01.",
   photoAlt: "Zdjecie pojazdu {id}",
-  photoCaption: "Pojazd {id}",
   photoFullscreen: "Wyświetl zdjęcie na pełnym ekranie",
   photoFullscreenClose: "Zamknij zdjęcie"
 });
 Object.assign(window.BB_TRANSLATIONS.i18n.es, {
   confirmPythonDownload: "Descargar ahora script.py en este dispositivo?",
-  missingVehicleBadge: "No encontrado",
-  missingVehicleTitle: "Este vehiculo falta en nuestra base de datos.",
-  missingVehicleText: "Avisanos mediante el formulario de abajo.",
-  missingVehicleReportCta: "Avisar por formulario",
   searchZone01: "Buscar en Zone 01",
   missingVehicleHelp: "Comprueba el número del vehículo. ¿Sigue sin aparecer? Avísanos mediante el formulario o continúa la búsqueda en Zone 01.",
   photoAlt: "Foto del vehiculo {id}",
-  photoCaption: "Vehiculo {id}",
   photoFullscreen: "Ver foto a pantalla completa",
   photoFullscreenClose: "Cerrar foto"
 });
 Object.assign(window.BB_TRANSLATIONS.i18n.ru, {
   confirmPythonDownload: "Skachat' script.py na eto ustroystvo seychas?",
-  missingVehicleBadge: "Ne naydeno",
-  missingVehicleTitle: "Etogo transporta net v nashey baze dannykh.",
-  missingVehicleText: "Soobshchite ob etom cherez formu nizhe.",
-  missingVehicleReportCta: "Soobshchit' cherez formu",
   searchZone01: "Искать на Zone 01",
   missingVehicleHelp: "Проверьте номер транспорта. Если он всё ещё не найден, сообщите о нём через форму или продолжите поиск на Zone 01.",
   photoAlt: "Foto transporta {id}",
-  photoCaption: "Transport {id}",
   photoFullscreen: "Открыть фото на весь экран",
   photoFullscreenClose: "Закрыть фото"
 });
@@ -1132,26 +977,14 @@ Object.assign(window.BB_TRANSLATIONS.i18n.ru, {
 
 Object.assign(window.BB_TRANSLATIONS.i18n.fr, {
   appTitle: "BUSBIB",
-  homePageTitle: "BUSBIB | Suivez les bus et trams De Lijn en direct",
   metaDescription: "Découvrez BUSBIB : recherchez les bus et trams De Lijn, suivez-les sur la carte et consultez les lignes, arrêts, photos et données des véhicules.",
   splashAria: "Chargement de BUSBIB",
   splashWelcome: "Bienvenue",
-  madeBy: "Made by @delijn_busspotter",
-  more: "Plus",
   navHome: "Accueil",
   primaryNavigation: "Navigation principale",
-  moreSubtitle: "Fonctions rapides et outils supplémentaires.",
-  functions: "Fonctions",
   compareTitle: "Comparaison",
-  compareSummary: "Comparez deux véhicules côte à côte.",
   compareClose: "Fermer la comparaison",
   close: "Fermer",
-  closeWindow: "Fermer la fenêtre",
-  settingsClose: "Fermer les paramètres",
-  offlinePill: "Hors ligne",
-  offlineTitle: "Pas de connexion internet",
-  offlineTextPrimary: "BUSBIB n’a pas pu confirmer une connexion internet fonctionnelle.",
-  offlineTextSecondary: "Les données en temps réel et les recherches en direct sont temporairement indisponibles.",
   offlineRetry: "Réessayer",
   funnyTitle: "Sagesse bus",
   funnyBody: "Les meilleurs bus viennent de Mercedes-Benz.",
@@ -1165,7 +998,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.fr, {
   compareConfirm: "Comparer",
   infoTitle: "Infos du site",
   infoSummary: "Version et dernières mises à jour des sources de données.",
-  unknownType: "Type inconnu",
   unknownStop: "Arrêt inconnu",
   pythonDownloadStarted: "Le téléchargement de script.py a commencé.",
   vehicleTitlePrefix: "Véhicule",
@@ -1174,39 +1006,22 @@ Object.assign(window.BB_TRANSLATIONS.i18n.fr, {
   notLoadedYet: "Pas encore chargé",
   infoWebsiteVersion: "Version du site",
   infoVehicles: "Véhicules",
-  infoTrips: "Trajets (trips.txt)",
-  infoRoutes: "Lignes (routes.txt)",
-  infoStops: "Arrêts (stops.txt)",
-  infoFeed: "Infos du feed",
   infoRealtimeApi: "API temps réel",
   infoGithubProject: "Ce projet sur GitHub",
   donationLabel: "Soutenir BUSBIB",
   donationPrompt: "BUSBIB vous est utile ? Un petit don facultatif est apprécié.",
-  notInServiceYet: "Bus pas encore en service"
 });
 
 Object.assign(window.BB_TRANSLATIONS.i18n.en, {
   appTitle: "BUSBIB",
-  homePageTitle: "BUSBIB | Track De Lijn buses and trams live",
   metaDescription: "Discover BUSBIB: find De Lijn buses and trams, track vehicles live on the map, and explore routes, stops, photos and vehicle details.",
   splashAria: "Loading BUSBIB",
   splashWelcome: "Welcome",
-  madeBy: "Made by @delijn_busspotter",
-  more: "More",
   navHome: "Home",
   primaryNavigation: "Main navigation",
-  moreSubtitle: "Quick actions and extra tools.",
-  functions: "Functions",
   compareTitle: "Comparison",
-  compareSummary: "Compare two vehicles side by side.",
   compareClose: "Close comparison",
   close: "Close",
-  closeWindow: "Close window",
-  settingsClose: "Close settings",
-  offlinePill: "Offline",
-  offlineTitle: "No internet connection",
-  offlineTextPrimary: "BUSBIB could not confirm a working internet connection.",
-  offlineTextSecondary: "Realtime data and live lookups are temporarily unavailable.",
   offlineRetry: "Try again",
   funnyTitle: "Bus wisdom",
   funnyBody: "The best buses come from Mercedes-Benz.",
@@ -1220,7 +1035,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.en, {
   compareConfirm: "Compare",
   infoTitle: "Site info",
   infoSummary: "Version and latest updates of the data sources.",
-  unknownType: "Unknown type",
   unknownStop: "Unknown stop",
   pythonDownloadStarted: "The download of script.py has started.",
   vehicleTitlePrefix: "Vehicle",
@@ -1229,39 +1043,22 @@ Object.assign(window.BB_TRANSLATIONS.i18n.en, {
   notLoadedYet: "Not loaded yet",
   infoWebsiteVersion: "Website version",
   infoVehicles: "Vehicles",
-  infoTrips: "Trips (trips.txt)",
-  infoRoutes: "Routes (routes.txt)",
-  infoStops: "Stops (stops.txt)",
-  infoFeed: "Feed info",
   infoRealtimeApi: "Realtime API",
   infoGithubProject: "This project on GitHub",
   donationLabel: "Support BUSBIB",
   donationPrompt: "Find BUSBIB useful? A small voluntary donation is appreciated.",
-  notInServiceYet: "Bus not yet in service"
 });
 
 Object.assign(window.BB_TRANSLATIONS.i18n.de, {
   appTitle: "BUSBIB",
-  homePageTitle: "BUSBIB | Busse und Straßenbahnen von De Lijn live verfolgen",
   metaDescription: "Entdecke BUSBIB: Finde Busse und Straßenbahnen von De Lijn, verfolge Fahrzeuge live auf der Karte und erkunde Linien, Haltestellen und Fotos.",
   splashAria: "BUSBIB wird geladen",
   splashWelcome: "Willkommen",
-  madeBy: "Made by @delijn_busspotter",
-  more: "Mehr",
   navHome: "Startseite",
   primaryNavigation: "Hauptnavigation",
-  moreSubtitle: "Schnellfunktionen und zusätzliche Werkzeuge.",
-  functions: "Funktionen",
   compareTitle: "Vergleich",
-  compareSummary: "Vergleiche zwei Fahrzeuge nebeneinander.",
   compareClose: "Vergleich schließen",
   close: "Schließen",
-  closeWindow: "Fenster schließen",
-  settingsClose: "Einstellungen schließen",
-  offlinePill: "Offline",
-  offlineTitle: "Keine Internetverbindung",
-  offlineTextPrimary: "BUSBIB konnte keine funktionierende Internetverbindung bestätigen.",
-  offlineTextSecondary: "Echtzeitdaten und Live-Abfragen sind vorübergehend nicht verfügbar.",
   offlineRetry: "Erneut versuchen",
   funnyTitle: "Bus-Weisheit",
   funnyBody: "Die besten Busse kommen von Mercedes-Benz.",
@@ -1275,7 +1072,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.de, {
   compareConfirm: "Vergleichen",
   infoTitle: "Seiteninfo",
   infoSummary: "Version und letzte Updates der Datenquellen.",
-  unknownType: "Unbekannter Typ",
   unknownStop: "Unbekannte Haltestelle",
   pythonDownloadStarted: "Der Download von script.py wurde gestartet.",
   vehicleTitlePrefix: "Fahrzeug",
@@ -1284,39 +1080,22 @@ Object.assign(window.BB_TRANSLATIONS.i18n.de, {
   notLoadedYet: "Noch nicht geladen",
   infoWebsiteVersion: "Website-Version",
   infoVehicles: "Fahrzeuge",
-  infoTrips: "Fahrten (trips.txt)",
-  infoRoutes: "Linien (routes.txt)",
-  infoStops: "Haltestellen (stops.txt)",
-  infoFeed: "Feed-Info",
   infoRealtimeApi: "Echtzeit-API",
   infoGithubProject: "Dieses Projekt auf GitHub",
   donationLabel: "BUSBIB unterstützen",
   donationPrompt: "Ist BUSBIB hilfreich? Über eine kleine freiwillige Spende freuen wir uns.",
-  notInServiceYet: "Bus noch nicht im Dienst"
 });
 
 Object.assign(window.BB_TRANSLATIONS.i18n.pl, {
   appTitle: "BUSBIB",
-  homePageTitle: "BUSBIB | Śledź autobusy i tramwaje De Lijn na żywo",
   metaDescription: "Odkryj BUSBIB: znajdź autobusy i tramwaje De Lijn, śledź pojazdy na mapie oraz przeglądaj linie, przystanki, zdjęcia i dane pojazdów.",
   splashAria: "Ładowanie BUSBIB",
   splashWelcome: "Witamy",
-  madeBy: "Made by @delijn_busspotter",
-  more: "Więcej",
   navHome: "Strona główna",
   primaryNavigation: "Nawigacja główna",
-  moreSubtitle: "Szybkie funkcje i dodatkowe narzędzia.",
-  functions: "Funkcje",
   compareTitle: "Porównanie",
-  compareSummary: "Porównaj dwa pojazdy obok siebie.",
   compareClose: "Zamknij porównanie",
   close: "Zamknij",
-  closeWindow: "Zamknij okno",
-  settingsClose: "Zamknij ustawienia",
-  offlinePill: "Offline",
-  offlineTitle: "Brak połączenia z internetem",
-  offlineTextPrimary: "BUSBIB nie mógł potwierdzić działającego połączenia internetowego.",
-  offlineTextSecondary: "Dane czasu rzeczywistego i wyszukiwanie na żywo są tymczasowo niedostępne.",
   offlineRetry: "Spróbuj ponownie",
   funnyTitle: "Mądrość autobusowa",
   funnyBody: "Najlepsze autobusy pochodzą od Mercedes-Benz.",
@@ -1330,7 +1109,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.pl, {
   compareConfirm: "Porównaj",
   infoTitle: "Informacje o stronie",
   infoSummary: "Wersja i ostatnie aktualizacje źródeł danych.",
-  unknownType: "Nieznany typ",
   unknownStop: "Nieznany przystanek",
   pythonDownloadStarted: "Rozpoczęto pobieranie pliku script.py.",
   vehicleTitlePrefix: "Pojazd",
@@ -1339,39 +1117,22 @@ Object.assign(window.BB_TRANSLATIONS.i18n.pl, {
   notLoadedYet: "Jeszcze nie załadowano",
   infoWebsiteVersion: "Wersja strony",
   infoVehicles: "Pojazdy",
-  infoTrips: "Kursy (trips.txt)",
-  infoRoutes: "Linie (routes.txt)",
-  infoStops: "Przystanki (stops.txt)",
-  infoFeed: "Informacje feedu",
   infoRealtimeApi: "API realtime",
   infoGithubProject: "Ten projekt na GitHubie",
   donationLabel: "Wesprzyj BUSBIB",
   donationPrompt: "Przydaje Ci się BUSBIB? Będziemy wdzięczni za drobną, dobrowolną wpłatę.",
-  notInServiceYet: "Autobus jeszcze nie jest w służbie"
 });
 
 Object.assign(window.BB_TRANSLATIONS.i18n.es, {
   appTitle: "BUSBIB",
-  homePageTitle: "BUSBIB | Sigue los autobuses y tranvías de De Lijn en directo",
   metaDescription: "Descubre BUSBIB: busca autobuses y tranvías de De Lijn, sigue vehículos en directo en el mapa y consulta líneas, paradas, fotos y datos.",
   splashAria: "Cargando BUSBIB",
   splashWelcome: "Bienvenido",
-  madeBy: "Made by @delijn_busspotter",
-  more: "Más",
   navHome: "Inicio",
   primaryNavigation: "Navegación principal",
-  moreSubtitle: "Funciones rápidas y herramientas extra.",
-  functions: "Funciones",
   compareTitle: "Comparación",
-  compareSummary: "Compara dos vehículos lado a lado.",
   compareClose: "Cerrar comparación",
   close: "Cerrar",
-  closeWindow: "Cerrar ventana",
-  settingsClose: "Cerrar ajustes",
-  offlinePill: "Sin conexión",
-  offlineTitle: "Sin conexión a internet",
-  offlineTextPrimary: "BUSBIB no pudo confirmar una conexión a internet funcional.",
-  offlineTextSecondary: "Los datos en tiempo real y las búsquedas en vivo no están disponibles temporalmente.",
   offlineRetry: "Volver a intentar",
   funnyTitle: "Sabiduría bus",
   funnyBody: "Los mejores autobuses vienen de Mercedes-Benz.",
@@ -1385,7 +1146,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.es, {
   compareConfirm: "Comparar",
   infoTitle: "Información del sitio",
   infoSummary: "Versión y últimas actualizaciones de las fuentes de datos.",
-  unknownType: "Tipo desconocido",
   unknownStop: "Parada desconocida",
   pythonDownloadStarted: "La descarga de script.py ha comenzado.",
   vehicleTitlePrefix: "Vehículo",
@@ -1394,39 +1154,22 @@ Object.assign(window.BB_TRANSLATIONS.i18n.es, {
   notLoadedYet: "Aún no cargado",
   infoWebsiteVersion: "Versión del sitio",
   infoVehicles: "Vehículos",
-  infoTrips: "Viajes (trips.txt)",
-  infoRoutes: "Líneas (routes.txt)",
-  infoStops: "Paradas (stops.txt)",
-  infoFeed: "Información del feed",
   infoRealtimeApi: "API en tiempo real",
   infoGithubProject: "Este proyecto en GitHub",
   donationLabel: "Apoya a BUSBIB",
   donationPrompt: "¿Te resulta útil BUSBIB? Agradecemos una pequeña donación voluntaria.",
-  notInServiceYet: "El autobús aún no está en servicio"
 });
 
 Object.assign(window.BB_TRANSLATIONS.i18n.ru, {
   appTitle: "BUSBIB",
-  homePageTitle: "BUSBIB | Автобусы и трамваи De Lijn в реальном времени",
   metaDescription: "Откройте BUSBIB: ищите автобусы и трамваи De Lijn, следите за ними на карте и изучайте маршруты, остановки, фотографии и данные транспорта.",
   splashAria: "Загрузка BUSBIB",
   splashWelcome: "Добро пожаловать",
-  madeBy: "Made by @delijn_busspotter",
-  more: "Еще",
   navHome: "Главная",
   primaryNavigation: "Главная навигация",
-  moreSubtitle: "Быстрые функции и дополнительные инструменты.",
-  functions: "Функции",
   compareTitle: "Сравнение",
-  compareSummary: "Сравните два транспортных средства рядом.",
   compareClose: "Закрыть сравнение",
   close: "Закрыть",
-  closeWindow: "Закрыть окно",
-  settingsClose: "Закрыть настройки",
-  offlinePill: "Офлайн",
-  offlineTitle: "Нет подключения к интернету",
-  offlineTextPrimary: "BUSBIB не смог подтвердить рабочее подключение к интернету.",
-  offlineTextSecondary: "Данные в реальном времени и живой поиск временно недоступны.",
   offlineRetry: "Повторить",
   funnyTitle: "Автобусная мудрость",
   funnyBody: "Лучшие автобусы делает Mercedes-Benz.",
@@ -1440,7 +1183,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.ru, {
   compareConfirm: "Сравнить",
   infoTitle: "Информация о сайте",
   infoSummary: "Версия и последние обновления источников данных.",
-  unknownType: "Неизвестный тип",
   unknownStop: "Неизвестная остановка",
   pythonDownloadStarted: "Загрузка script.py началась.",
   vehicleTitlePrefix: "Транспорт",
@@ -1449,37 +1191,25 @@ Object.assign(window.BB_TRANSLATIONS.i18n.ru, {
   notLoadedYet: "Еще не загружено",
   infoWebsiteVersion: "Версия сайта",
   infoVehicles: "Транспорт",
-  infoTrips: "Рейсы (trips.txt)",
-  infoRoutes: "Маршруты (routes.txt)",
-  infoStops: "Остановки (stops.txt)",
-  infoFeed: "Информация feed",
   infoRealtimeApi: "API реального времени",
   infoGithubProject: "Этот проект на GitHub",
   donationLabel: "Поддержать BUSBIB",
   donationPrompt: "Вам полезен BUSBIB? Будем благодарны за небольшое добровольное пожертвование.",
-  notInServiceYet: "Автобус еще не введен в эксплуатацию"
 });
 
 Object.assign(window.BB_TRANSLATIONS.i18n.nl, {
-  compareActiveSummary: "{left} naast {right}"
 });
 Object.assign(window.BB_TRANSLATIONS.i18n.fr, {
-  compareActiveSummary: "{left} à côté de {right}"
 });
 Object.assign(window.BB_TRANSLATIONS.i18n.en, {
-  compareActiveSummary: "{left} next to {right}"
 });
 Object.assign(window.BB_TRANSLATIONS.i18n.de, {
-  compareActiveSummary: "{left} neben {right}"
 });
 Object.assign(window.BB_TRANSLATIONS.i18n.pl, {
-  compareActiveSummary: "{left} obok {right}"
 });
 Object.assign(window.BB_TRANSLATIONS.i18n.es, {
-  compareActiveSummary: "{left} junto a {right}"
 });
 Object.assign(window.BB_TRANSLATIONS.i18n.ru, {
-  compareActiveSummary: "{left} рядом с {right}"
 });
 
 Object.assign(window.BB_TRANSLATIONS.i18n.nl, {
@@ -1623,37 +1353,31 @@ Object.assign(window.BB_TRANSLATIONS.i18n.ru, {
   compareDurationDayOther: "дней"
 });
 Object.assign(window.BB_TRANSLATIONS.i18n.fr, {
-  copyrightNotice: "© Busspotter 95, 2023-{year}",
   menuClose: "Fermer le menu",
   reportFormTitle: "Formulaire de signalement BUSBIB",
   reviewFormTitle: "Formulaire d'avis BUSBIB"
 });
 Object.assign(window.BB_TRANSLATIONS.i18n.en, {
-  copyrightNotice: "© Busspotter 95, 2023-{year}",
   menuClose: "Close menu",
   reportFormTitle: "BUSBIB report form",
   reviewFormTitle: "BUSBIB review form"
 });
 Object.assign(window.BB_TRANSLATIONS.i18n.de, {
-  copyrightNotice: "© Busspotter 95, 2023-{year}",
   menuClose: "Menü schließen",
   reportFormTitle: "BUSBIB Meldeformular",
   reviewFormTitle: "BUSBIB Bewertungsformular"
 });
 Object.assign(window.BB_TRANSLATIONS.i18n.pl, {
-  copyrightNotice: "© Busspotter 95, 2023-{year}",
   menuClose: "Zamknij menu",
   reportFormTitle: "Formularz zgłoszenia BUSBIB",
   reviewFormTitle: "Formularz opinii BUSBIB"
 });
 Object.assign(window.BB_TRANSLATIONS.i18n.es, {
-  copyrightNotice: "© Busspotter 95, 2023-{year}",
   menuClose: "Cerrar menú",
   reportFormTitle: "Formulario de aviso de BUSBIB",
   reviewFormTitle: "Formulario de reseña de BUSBIB"
 });
 Object.assign(window.BB_TRANSLATIONS.i18n.ru, {
-  copyrightNotice: "© Busspotter 95, 2023-{year}",
   menuClose: "Закрыть меню",
   reportFormTitle: "Форма сообщения BUSBIB",
   reviewFormTitle: "Форма отзыва BUSBIB"
@@ -1662,26 +1386,14 @@ Object.assign(window.BB_TRANSLATIONS.i18n.nl, {
   back: "Terug",
   compareEditVehicle: "Klik om te wijzigen",
   confirmPythonDownload: "Download script.py nu naar dit toestel?",
-  copyrightNotice: "© Busspotter 95, 2023-{year}",
   dialogConfirmTitle: "Bevestiging",
   dialogInfoTitle: "Melding",
   dialogOk: "OK",
-  firstRunTitle: "Welkom bij BUSBIB",
-  firstRunSummary: "Je persoonlijke startpunt voor alles wat rijdt.",
-  firstRunIntroTitle: "Volg voertuigen van De Lijn in realtime.",
-  firstRunDescription: "BUSBIB helpt je snel een voertuig terugvinden, live volgen en extra info bekijken zoals foto's, favorieten en vergelijking.",
-  firstRunSkip: "Standaard gebruiken",
   firstRunConfirm: "BUSBIB starten",
-  firstRunNext: "Verder",
-  firstRunLanguageSummary: "Kies de taal waarin je BUSBIB wilt gebruiken.",
-  firstRunAppearanceSummary: "Kies een thema en kleur die bij je passen.",
-  firstRunTimeFormatSummary: "Kies hoe je tijden op de website wilt zien.",
   firstRunStepOf: "Stap {step} van {total}",
-  firstRunHeroKicker: "Ontdek BUSBIB",
   footerSocials: "Volg ons op sociale media",
   footerReview: "Feedback achterlaten",
   footerTerms: "Gebruiksvoorwaarden",
-  footerContact: "Contact opnemen",
   haltCodePlaceholder: "Haltecode of naam",
   haltSearch: "Halte zoeken",
   haltSearchDescription: "Voer een haltecode of haltenaam in om een halte van De Lijn te zoeken.",
@@ -1725,8 +1437,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.nl, {
   lineSearchTram: "Tram {vehicle}",
   lineSearchError: "Lijngegevens konden niet worden opgehaald. Probeer het later opnieuw.",
   lineSearchRoutesHeading: "Lijnen",
-  lineSearchStopsHeading: "Haltes en stations",
-  lineSearchStopLabel: "Halte of station",
   lineSearchSuggestionsLabel: "Lijn- en haltesuggesties",
   photoCredit: "Credits",
   photoDate: "Datum",
@@ -1736,25 +1446,12 @@ Object.assign(window.BB_TRANSLATIONS.i18n.nl, {
   photoPlace: "Plaats",
   photoPlaceLoading: "Locatie wordt opgezocht…",
   photoPrevious: "Vorige foto",
-  photoUploadCta: "Jouw foto hier? Upload hier.",
-  photoUploadEmptyBadge: "Nog geen foto",
   photoUploadEmptyText: "Deel jouw foto van voertuig {id} via het formulier en help BUSBIB de fotobibliotheek aan te vullen.",
   photoUploadEmptyTextGeneric: "Deel jouw foto van deze bus via het formulier en help BUSBIB de fotobibliotheek aan te vullen.",
   photoUploadEmptyTitle: "Foto niet beschikbaar",
-  photoUploadEmptyTitleGeneric: "Foto niet beschikbaar",
-  photoUploadModalBadge: "Voertuigfoto ontbreekt",
-  photoUploadNote: "We zoeken nog een duidelijke foto van voertuig {id}. Heb jij er eentje? Dan kan je die hieronder doorsturen.",
-  photoUploadNoteGeneric: "We zoeken nog een duidelijke foto van dit voertuig. Heb jij er eentje? Dan kan je die hieronder doorsturen.",
   photoUploadOpen: "Foto insturen",
-  photoUploadStep1: "Open het formulier in je browser.",
-  photoUploadStep2: "Voeg je foto toe en vermeld voertuig {id}.",
-  photoUploadStep2Generic: "Voeg je foto toe en vermeld het voertuignummer.",
-  photoUploadStep3: "Na controle kan de foto op BUSBIB verschijnen.",
   photoUploadSummary: "Met jouw foto maken we de fotobibliotheek van voertuig {id} compleet.",
-  photoUploadSummaryGeneric: "Met jouw foto help je onze fotobibliotheek compleet te maken.",
-  photoUploadTitle: "Foto uploaden",
   realtimeTimeout: "Realtime laden duurde te lang. Probeer de officiële tracker van De Lijn.",
-  realtimeTrackerCta: "Zoek op vehicletracking.delijn.be",
   realtimeTrackerHelp: "Geen realtime gevonden. Probeer voertuig {id} op de officiële tracker van De Lijn te zoeken.",
   realtimeTrackerHelpGeneric: "Geen realtime gevonden. Probeer op de officiële tracker van De Lijn te zoeken.",
   realtimeUnavailableOperator: "Realtime locatie is niet beschikbaar voor deze vervoersmaatschappij.",
@@ -1766,13 +1463,7 @@ Object.assign(window.BB_TRANSLATIONS.i18n.nl, {
   resetSiteDataConfirm: "Alles van BUSBIB op dit toestel resetten?",
   reviewFormTitle: "BUSBIB reviewformulier",
   reviewSummary: "Laat weten wat beter kan of wat je goed vindt aan BUSBIB.",
-  termsPhotosBody: "Sommige knoppen openen externe websites zoals Instagram of Google Forms. Die diensten hebben hun eigen voorwaarden, kunnen anders werken op smartphone en kunnen vereisen dat je bent ingelogd.",
-  termsPrivacyBody: "Als je vrijwillig feedback of een review indient, gebeurt dat via externe formulieren. Deel geen gevoelige persoonsgegevens tenzij dat echt nodig is.",
-  termsSectionPhotos: "Externe links en media",
-  termsSectionPrivacy: "Privacy en contact",
-  termsSectionUse: "Gebruik van de website",
   termsSummary: "Korte standaardvoorwaarden voor het gebruik van BUSBIB.",
-  termsUseBody: "BUSBIB is een onafhankelijk project en is niet verbonden aan De Lijn of een officiële vertegenwoordiger ervan. De website is bedoeld voor informatief persoonlijk gebruik; misbruik, overbelasting of onwettig gebruik is niet toegestaan. Informatie op de site, waaronder realtimegegevens en voertuiginfo, wordt zonder garanties aangeboden en kan vertragingen, fouten of onvolledigheden bevatten. BUSBIB is niet aansprakelijk voor onnauwkeurigheden; gebruik is op eigen risico en aan de informatie kunnen geen rechten worden ontleend. Raadpleeg voor officiële ritinformatie de bevoegde vervoersmaatschappij.",
   unknownProvince: "Onbekende provincie",
   weatherApiSource: "Bron: Open-Meteo via BUSBIB",
   weatherClear: "Helder",
@@ -1787,7 +1478,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.nl, {
   weatherHeavyShowers: "Zware buien",
   weatherHeavySnow: "Stevige sneeuw",
   weatherMainlyClear: "Licht bewolkt",
-  weatherModalSubtitle: "Huidige weersituatie",
   weatherModalSummary: "Weergegevens van dezelfde bron als de weerkaart.",
   weatherModalTitle: "Weer op locatie",
   weatherNow: "Toestand",
@@ -1798,96 +1488,34 @@ Object.assign(window.BB_TRANSLATIONS.i18n.nl, {
   weatherSnow: "Sneeuw",
   weatherSnowGrains: "Sneeuwkorrels",
   weatherSnowShowers: "Sneeuwbuien",
-  weatherSource: "Tik voor meer weerinfo",
-  weatherTemperature: "Temperatuur",
   weatherThunder: "Onweer",
   weatherThunderHail: "Onweer met hagel",
   weatherUnknown: "Weer",
   weatherWind: "Wind"
 });
 Object.assign(window.BB_TRANSLATIONS.i18n.fr, {
-  firstRunTitle: "Bienvenue sur BUSBIB",
-  firstRunSummary: "Votre point de départ pour tout ce qui roule.",
-  firstRunIntroTitle: "Suivez les véhicules de De Lijn en temps réel.",
-  firstRunDescription: "BUSBIB vous aide à retrouver rapidement un véhicule, à le suivre en direct et à consulter des informations supplémentaires comme des photos, des favoris et des comparaisons.",
-  firstRunSkip: "Utiliser par défaut",
   firstRunConfirm: "Ouvrir BUSBIB",
-  firstRunNext: "Continuer",
-  firstRunLanguageSummary: "Choisissez la langue de BUSBIB.",
-  firstRunAppearanceSummary: "Choisissez un thème et une couleur qui vous correspondent.",
-  firstRunTimeFormatSummary: "Choisissez le format d’affichage des heures.",
   firstRunStepOf: "Étape {step} sur {total}",
-  firstRunHeroKicker: "Découvrez BUSBIB"
 });
 Object.assign(window.BB_TRANSLATIONS.i18n.en, {
-  firstRunTitle: "Welcome to BUSBIB",
-  firstRunSummary: "Your starting point for everything on the move.",
-  firstRunIntroTitle: "Follow De Lijn vehicles in realtime.",
-  firstRunDescription: "BUSBIB helps you quickly find a vehicle, follow it live, and view extra info like photos, favorites, and comparisons.",
-  firstRunSkip: "Use defaults",
   firstRunConfirm: "Start BUSBIB",
-  firstRunNext: "Continue",
-  firstRunLanguageSummary: "Choose the language you want to use in BUSBIB.",
-  firstRunAppearanceSummary: "Choose a theme and color that suit you.",
-  firstRunTimeFormatSummary: "Choose how times are displayed on the website.",
   firstRunStepOf: "Step {step} of {total}",
-  firstRunHeroKicker: "Discover BUSBIB"
 });
 Object.assign(window.BB_TRANSLATIONS.i18n.de, {
-  firstRunTitle: "Willkommen bei BUSBIB",
-  firstRunSummary: "Dein Startpunkt für alles, was unterwegs ist.",
-  firstRunIntroTitle: "Verfolge Fahrzeuge von De Lijn in Echtzeit.",
-  firstRunDescription: "BUSBIB hilft dir, schnell ein Fahrzeug zu finden, es live zu verfolgen und zusätzliche Infos wie Fotos, Favoriten und Vergleiche anzusehen.",
-  firstRunSkip: "Standard verwenden",
   firstRunConfirm: "BUSBIB starten",
-  firstRunNext: "Weiter",
-  firstRunLanguageSummary: "Wähle die Sprache für BUSBIB.",
-  firstRunAppearanceSummary: "Wähle ein passendes Design und eine passende Farbe.",
-  firstRunTimeFormatSummary: "Wähle, wie Uhrzeiten auf der Website angezeigt werden.",
   firstRunStepOf: "Schritt {step} von {total}",
-  firstRunHeroKicker: "BUSBIB entdecken"
 });
 Object.assign(window.BB_TRANSLATIONS.i18n.pl, {
-  firstRunTitle: "Witaj w BUSBIB",
-  firstRunSummary: "Twój punkt startowy dla wszystkiego, co jest w ruchu.",
-  firstRunIntroTitle: "Śledź pojazdy De Lijn w czasie rzeczywistym.",
-  firstRunDescription: "BUSBIB pomaga szybko znaleźć pojazd, śledzić go na żywo i przeglądać dodatkowe informacje, takie jak zdjęcia, ulubione i porównania.",
-  firstRunSkip: "Użyj domyślnych",
   firstRunConfirm: "Uruchom BUSBIB",
-  firstRunNext: "Dalej",
-  firstRunLanguageSummary: "Wybierz język, w którym chcesz korzystać z BUSBIB.",
-  firstRunAppearanceSummary: "Wybierz motyw i kolor, które Ci odpowiadają.",
-  firstRunTimeFormatSummary: "Wybierz sposób wyświetlania godzin na stronie.",
   firstRunStepOf: "Krok {step} z {total}",
-  firstRunHeroKicker: "Poznaj BUSBIB"
 });
 Object.assign(window.BB_TRANSLATIONS.i18n.es, {
-  firstRunTitle: "Bienvenido a BUSBIB",
-  firstRunSummary: "Tu punto de partida para todo lo que está en movimiento.",
-  firstRunIntroTitle: "Sigue los vehículos de De Lijn en tiempo real.",
-  firstRunDescription: "BUSBIB te ayuda a encontrar rápidamente un vehículo, seguirlo en directo y ver información extra como fotos, favoritos y comparaciones.",
-  firstRunSkip: "Usar valores predeterminados",
   firstRunConfirm: "Iniciar BUSBIB",
-  firstRunNext: "Continuar",
-  firstRunLanguageSummary: "Elige el idioma en el que quieres usar BUSBIB.",
-  firstRunAppearanceSummary: "Elige un tema y un color que te gusten.",
-  firstRunTimeFormatSummary: "Elige cómo se muestran las horas en la web.",
   firstRunStepOf: "Paso {step} de {total}",
-  firstRunHeroKicker: "Descubre BUSBIB"
 });
 Object.assign(window.BB_TRANSLATIONS.i18n.ru, {
-  firstRunTitle: "Добро пожаловать в BUSBIB",
-  firstRunSummary: "Ваша отправная точка для всего, что движется.",
-  firstRunIntroTitle: "Следите за транспортом De Lijn в реальном времени.",
-  firstRunDescription: "BUSBIB помогает быстро найти транспорт, следить за ним вживую и смотреть дополнительную информацию, такую как фотографии, избранное и сравнение.",
-  firstRunSkip: "Использовать по умолчанию",
   firstRunConfirm: "Открыть BUSBIB",
-  firstRunNext: "Далее",
-  firstRunLanguageSummary: "Выберите язык для BUSBIB.",
-  firstRunAppearanceSummary: "Выберите подходящую тему и цвет.",
-  firstRunTimeFormatSummary: "Выберите формат отображения времени на сайте.",
   firstRunStepOf: "Шаг {step} из {total}",
-  firstRunHeroKicker: "Откройте для себя BUSBIB"
 });
 Object.assign(window.BB_TRANSLATIONS.i18n.de, { menu: "Menü" });
 Object.assign(window.BB_TRANSLATIONS.i18n.pl, { menu: "Menu" });
@@ -1949,7 +1577,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.fr, {
   footerReview: "Laisser un avis",
   footerSocials: "Suivez-nous sur les réseaux sociaux",
   footerTerms: "Conditions d'utilisation",
-  footerContact: "Nous contacter",
   haltCodePlaceholder: "Code ou nom d'arrêt",
   haltSearch: "Rechercher un arrêt",
   haltSearchDescription: "Saisissez un code d'arrêt ou un nom d'arrêt pour rechercher un arrêt De Lijn.",
@@ -1975,8 +1602,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.fr, {
   lineSearchTram: "Tram {vehicle}",
   lineSearchError: "Impossible de récupérer les données des lignes. Réessayez plus tard.",
   lineSearchRoutesHeading: "Lignes",
-  lineSearchStopsHeading: "Arrêts et gares",
-  lineSearchStopLabel: "Arrêt ou gare",
   lineSearchSuggestionsLabel: "Suggestions de lignes et d’arrêts",
   photoCredit: "Crédits",
   photoDate: "Date",
@@ -1986,25 +1611,12 @@ Object.assign(window.BB_TRANSLATIONS.i18n.fr, {
   photoPlace: "Lieu",
   photoPlaceLoading: "Recherche du lieu…",
   photoPrevious: "Photo précédente",
-  photoUploadCta: "Votre photo ici ? Envoyez-la ici.",
-  photoUploadEmptyBadge: "Pas encore de photo",
   photoUploadEmptyText: "Partagez une belle photo du véhicule {id} via le formulaire et aidez BUSBIB à enrichir sa photothèque.",
   photoUploadEmptyTextGeneric: "Partagez une belle photo de ce véhicule via le formulaire et aidez BUSBIB à enrichir sa photothèque.",
   photoUploadEmptyTitle: "Photo indisponible",
-  photoUploadEmptyTitleGeneric: "Photo indisponible",
-  photoUploadModalBadge: "Photo du véhicule manquante",
-  photoUploadNote: "Nous cherchons encore une photo claire du véhicule {id}. Vous en avez une ? Vous pouvez l'envoyer ci-dessous.",
-  photoUploadNoteGeneric: "Nous cherchons encore une photo claire de ce véhicule. Vous en avez une ? Vous pouvez l'envoyer ci-dessous.",
   photoUploadOpen: "Ouvrir le formulaire d'envoi",
-  photoUploadStep1: "Ouvrez le formulaire dans votre navigateur.",
-  photoUploadStep2: "Ajoutez votre photo et mentionnez le véhicule {id}.",
-  photoUploadStep2Generic: "Ajoutez votre photo et indiquez le numéro du véhicule.",
-  photoUploadStep3: "Après vérification, la photo pourra apparaître sur BUSBIB.",
   photoUploadSummary: "Aidez BUSBIB en ajoutant une photo du véhicule {id}.",
-  photoUploadSummaryGeneric: "Aidez BUSBIB en ajoutant une photo de ce véhicule.",
-  photoUploadTitle: "Envoyer une photo",
   realtimeTimeout: "Le chargement en temps réel a pris trop de temps. Essayez le tracker officiel de De Lijn.",
-  realtimeTrackerCta: "Rechercher sur vehicletracking.delijn.be",
   realtimeTrackerHelp: "Aucune donnée en temps réel trouvée. Essayez de rechercher le véhicule {id} sur le tracker officiel de De Lijn.",
   realtimeTrackerHelpGeneric: "Aucune donnée en temps réel trouvée. Essayez le tracker officiel de De Lijn.",
   realtimeUnavailableOperator: "La localisation en temps réel n'est pas disponible pour cet opérateur.",
@@ -2014,13 +1626,7 @@ Object.assign(window.BB_TRANSLATIONS.i18n.fr, {
   resetSiteData: "Réinitialiser le site",
   resetSiteDataConfirm: "Réinitialiser toutes les données de BUSBIB sur cet appareil ?",
   reviewSummary: "Dites ce qui peut être amélioré ou ce que vous aimez dans BUSBIB.",
-  termsPhotosBody: "Certains boutons ouvrent des sites externes comme Instagram ou Google Forms. Ces services ont leurs propres conditions, peuvent fonctionner différemment sur smartphone et peuvent demander une connexion.",
-  termsPrivacyBody: "Si vous laissez volontairement un avis ou un retour, cela se fait via des formulaires externes. Ne partagez pas de données personnelles sensibles sauf si c'est vraiment nécessaire.",
-  termsSectionPhotos: "Liens externes et médias",
-  termsSectionPrivacy: "Confidentialité et contact",
-  termsSectionUse: "Utilisation du site",
   termsSummary: "Courtes conditions standard pour l'utilisation de BUSBIB.",
-  termsUseBody: "BUSBIB est un projet indépendant, sans lien avec De Lijn et ne représentant pas l’opérateur. Le site est destiné à un usage informatif personnel ; les abus, la surcharge du site et toute utilisation illégale sont interdits. Les informations, notamment les données en temps réel et les informations sur les véhicules, sont fournies sans garantie et peuvent contenir des retards, erreurs ou omissions. BUSBIB décline toute responsabilité en cas d’inexactitude ; l’utilisation se fait à vos risques et aucun droit ne peut être tiré de ces informations. Pour les informations officielles sur les trajets, consultez l’opérateur de transport compétent.",
   unknownProvince: "Province inconnue",
   weatherApiSource: "Source : Open-Meteo via BUSBIB",
   weatherClear: "Dégagé",
@@ -2035,7 +1641,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.fr, {
   weatherHeavyShowers: "Fortes averses",
   weatherHeavySnow: "Forte neige",
   weatherMainlyClear: "Peu nuageux",
-  weatherModalSubtitle: "Situation météo actuelle",
   weatherModalSummary: "Données météo issues de la même source que la carte météo.",
   weatherModalTitle: "Météo sur place",
   weatherNow: "Conditions",
@@ -2046,8 +1651,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.fr, {
   weatherSnow: "Neige",
   weatherSnowGrains: "Neige en grains",
   weatherSnowShowers: "Averses de neige",
-  weatherSource: "Touchez pour plus d'infos météo",
-  weatherTemperature: "Température",
   weatherThunder: "Orage",
   weatherThunderHail: "Orage avec grêle",
   weatherUnknown: "Météo",
@@ -2062,7 +1665,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.en, {
   footerReview: "Leave feedback",
   footerSocials: "Follow us on social media",
   footerTerms: "Terms of use",
-  footerContact: "Contact us",
   haltCodePlaceholder: "Stop code or name",
   haltSearch: "Search stop",
   haltSearchDescription: "Enter a stop code or stop name to search for a De Lijn stop.",
@@ -2106,8 +1708,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.en, {
   lineSearchTram: "Tram {vehicle}",
   lineSearchError: "Line data could not be loaded. Please try again later.",
   lineSearchRoutesHeading: "Lines",
-  lineSearchStopsHeading: "Stops and stations",
-  lineSearchStopLabel: "Stop or station",
   lineSearchSuggestionsLabel: "Line and stop suggestions",
   photoCredit: "Credits",
   photoDate: "Date",
@@ -2117,25 +1717,12 @@ Object.assign(window.BB_TRANSLATIONS.i18n.en, {
   photoPlace: "Location",
   photoPlaceLoading: "Looking up location…",
   photoPrevious: "Previous photo",
-  photoUploadCta: "Your photo here? Upload it here.",
-  photoUploadEmptyBadge: "No photo yet",
   photoUploadEmptyText: "Share a great photo of vehicle {id} through the form and help complete BUSBIB's photo library.",
   photoUploadEmptyTextGeneric: "Share a great photo of this vehicle through the form and help complete BUSBIB's photo library.",
   photoUploadEmptyTitle: "Photo unavailable",
-  photoUploadEmptyTitleGeneric: "Photo unavailable",
-  photoUploadModalBadge: "Vehicle photo missing",
-  photoUploadNote: "We are still looking for a clear photo of vehicle {id}. Do you have one? You can send it below.",
-  photoUploadNoteGeneric: "We are still looking for a clear photo of this vehicle. Do you have one? You can send it below.",
   photoUploadOpen: "Open upload form",
-  photoUploadStep1: "Open the form in your browser.",
-  photoUploadStep2: "Add your photo and mention vehicle {id}.",
-  photoUploadStep2Generic: "Add your photo and mention the vehicle number.",
-  photoUploadStep3: "After review, the photo may appear on BUSBIB.",
   photoUploadSummary: "Help BUSBIB by adding a photo of vehicle {id}.",
-  photoUploadSummaryGeneric: "Help BUSBIB by adding a photo of this vehicle.",
-  photoUploadTitle: "Upload photo",
   realtimeTimeout: "Realtime loading took too long. Try De Lijn's official tracker.",
-  realtimeTrackerCta: "Search on vehicletracking.delijn.be",
   realtimeTrackerHelp: "No realtime data found. Try searching for vehicle {id} on De Lijn's official tracker.",
   realtimeTrackerHelpGeneric: "No realtime data found. Try De Lijn's official tracker.",
   realtimeUnavailableOperator: "Realtime location is not available for this operator.",
@@ -2145,13 +1732,7 @@ Object.assign(window.BB_TRANSLATIONS.i18n.en, {
   resetSiteData: "Reset website",
   resetSiteDataConfirm: "Reset all BUSBIB data on this device?",
   reviewSummary: "Let us know what could be better or what you like about BUSBIB.",
-  termsPhotosBody: "Some buttons open external websites such as Instagram or Google Forms. These services have their own terms, may behave differently on smartphone and may require you to be signed in.",
-  termsPrivacyBody: "If you voluntarily submit feedback or a review, this is done via external forms. Do not share sensitive personal data unless it is really necessary.",
-  termsSectionPhotos: "External links and media",
-  termsSectionPrivacy: "Privacy and contact",
-  termsSectionUse: "Use of the website",
   termsSummary: "Short standard terms for using BUSBIB.",
-  termsUseBody: "BUSBIB is an independent project and is not affiliated with or representative of De Lijn. The website is intended for personal informational use; abuse, overloading the site, or unlawful use is not allowed. Information on the site, including realtime data and vehicle information, is provided without guarantees and may contain delays, errors, or omissions. BUSBIB is not liable for inaccuracies; use is at your own risk, and no rights can be derived from this information. For official trip information, consult the relevant transport operator.",
   unknownProvince: "Unknown province",
   weatherApiSource: "Source: Open-Meteo via BUSBIB",
   weatherClear: "Clear",
@@ -2166,7 +1747,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.en, {
   weatherHeavyShowers: "Heavy showers",
   weatherHeavySnow: "Heavy snow",
   weatherMainlyClear: "Mainly clear",
-  weatherModalSubtitle: "Current weather situation",
   weatherModalSummary: "Weather data from the same source as the weather card.",
   weatherModalTitle: "Weather on location",
   weatherNow: "Conditions",
@@ -2177,8 +1757,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.en, {
   weatherSnow: "Snow",
   weatherSnowGrains: "Snow grains",
   weatherSnowShowers: "Snow showers",
-  weatherSource: "Tap for more weather info",
-  weatherTemperature: "Temperature",
   weatherThunder: "Thunderstorm",
   weatherThunderHail: "Thunderstorm with hail",
   weatherUnknown: "Weather",
@@ -2194,7 +1772,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.de, {
   footerReview: "Feedback hinterlassen",
   footerSocials: "Folge uns in den sozialen Medien",
   footerTerms: "Nutzungsbedingungen",
-  footerContact: "Kontakt aufnehmen",
   haltCodePlaceholder: "Haltecode oder Name",
   haltSearch: "Haltestelle suchen",
   haltSearchDescription: "Gib einen Haltecode oder Haltenamen ein, um eine De-Lijn-Haltestelle zu suchen.",
@@ -2220,8 +1797,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.de, {
   lineSearchTram: "Straßenbahn {vehicle}",
   lineSearchError: "Liniendaten konnten nicht geladen werden. Bitte später erneut versuchen.",
   lineSearchRoutesHeading: "Linien",
-  lineSearchStopsHeading: "Haltestellen und Bahnhöfe",
-  lineSearchStopLabel: "Haltestelle oder Bahnhof",
   lineSearchSuggestionsLabel: "Linien- und Haltestellenvorschläge",
   photoCredit: "Credits",
   photoDate: "Datum",
@@ -2231,25 +1806,12 @@ Object.assign(window.BB_TRANSLATIONS.i18n.de, {
   photoPlace: "Ort",
   photoPlaceLoading: "Ort wird gesucht…",
   photoPrevious: "Vorheriges Foto",
-  photoUploadCta: "Dein Foto hier? Hier hochladen.",
-  photoUploadEmptyBadge: "Noch kein Foto",
   photoUploadEmptyText: "Teile ein schönes Foto von Fahrzeug {id} über das Formular und hilf BUSBIB, die Fotobibliothek zu vervollständigen.",
   photoUploadEmptyTextGeneric: "Teile ein schönes Foto dieses Fahrzeugs über das Formular und hilf BUSBIB, die Fotobibliothek zu vervollständigen.",
   photoUploadEmptyTitle: "Foto nicht verfügbar",
-  photoUploadEmptyTitleGeneric: "Foto nicht verfügbar",
-  photoUploadModalBadge: "Fahrzeugfoto fehlt",
-  photoUploadNote: "Wir suchen noch ein deutliches Foto von Fahrzeug {id}. Hast du eins? Dann kannst du es unten senden.",
-  photoUploadNoteGeneric: "Wir suchen noch ein deutliches Foto dieses Fahrzeugs. Hast du eins? Dann kannst du es unten senden.",
   photoUploadOpen: "Upload-Formular öffnen",
-  photoUploadStep1: "Öffne das Formular in deinem Browser.",
-  photoUploadStep2: "Füge dein Foto hinzu und nenne Fahrzeug {id}.",
-  photoUploadStep2Generic: "Füge dein Foto hinzu und nenne die Fahrzeugnummer.",
-  photoUploadStep3: "Nach Prüfung kann das Foto auf BUSBIB erscheinen.",
   photoUploadSummary: "Hilf BUSBIB mit einem Foto von Fahrzeug {id}.",
-  photoUploadSummaryGeneric: "Hilf BUSBIB mit einem Foto dieses Fahrzeugs.",
-  photoUploadTitle: "Foto hochladen",
   realtimeTimeout: "Das Laden der Echtzeitdaten dauerte zu lange. Probiere den offiziellen De-Lijn-Tracker.",
-  realtimeTrackerCta: "Auf vehicletracking.delijn.be suchen",
   realtimeTrackerHelp: "Keine Echtzeitdaten gefunden. Suche Fahrzeug {id} im offiziellen De-Lijn-Tracker.",
   realtimeTrackerHelpGeneric: "Keine Echtzeitdaten gefunden. Probiere den offiziellen De-Lijn-Tracker.",
   realtimeUnavailableOperator: "Echtzeitposition ist für dieses Verkehrsunternehmen nicht verfügbar.",
@@ -2259,13 +1821,7 @@ Object.assign(window.BB_TRANSLATIONS.i18n.de, {
   resetSiteData: "Website zurücksetzen",
   resetSiteDataConfirm: "Alle BUSBIB-Daten auf diesem Gerät zurücksetzen?",
   reviewSummary: "Sag uns, was besser sein kann oder was dir an BUSBIB gefällt.",
-  termsPhotosBody: "Einige Schaltflächen öffnen externe Websites wie Instagram oder Google Forms. Diese Dienste haben eigene Bedingungen, können sich auf Smartphones anders verhalten und erfordern möglicherweise eine Anmeldung.",
-  termsPrivacyBody: "Wenn du freiwillig Feedback oder eine Bewertung einreichst, geschieht das über externe Formulare. Teile keine sensiblen personenbezogenen Daten, außer wenn es wirklich nötig ist.",
-  termsSectionPhotos: "Externe Links und Medien",
-  termsSectionPrivacy: "Datenschutz und Kontakt",
-  termsSectionUse: "Nutzung der Website",
   termsSummary: "Kurze Standardbedingungen für die Nutzung von BUSBIB.",
-  termsUseBody: "BUSBIB ist ein unabhängiges Projekt und weder mit De Lijn verbunden noch deren offizielle Vertretung. Die Website dient der persönlichen Information; Missbrauch, Überlastung und rechtswidrige Nutzung sind untersagt. Informationen auf der Website, einschließlich Echtzeitdaten und Fahrzeuginformationen, werden ohne Gewähr bereitgestellt und können Verspätungen, Fehler oder Lücken enthalten. BUSBIB haftet nicht für Ungenauigkeiten; die Nutzung erfolgt auf eigenes Risiko, und aus diesen Informationen können keine Rechte abgeleitet werden. Für offizielle Fahrtauskunft wenden Sie sich bitte an das zuständige Verkehrsunternehmen.",
   unknownProvince: "Unbekannte Provinz",
   weatherApiSource: "Quelle: Open-Meteo via BUSBIB",
   weatherClear: "Klar",
@@ -2280,7 +1836,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.de, {
   weatherHeavyShowers: "Starke Schauer",
   weatherHeavySnow: "Starker Schneefall",
   weatherMainlyClear: "Leicht bewölkt",
-  weatherModalSubtitle: "Aktuelle Wettersituation",
   weatherModalSummary: "Wetterdaten aus derselben Quelle wie die Wetterkarte.",
   weatherModalTitle: "Wetter am Standort",
   weatherNow: "Zustand",
@@ -2291,8 +1846,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.de, {
   weatherSnow: "Schnee",
   weatherSnowGrains: "Schneekörner",
   weatherSnowShowers: "Schneeschauer",
-  weatherSource: "Tippe für mehr Wetterinfos",
-  weatherTemperature: "Temperatur",
   weatherThunder: "Gewitter",
   weatherThunderHail: "Gewitter mit Hagel",
   weatherUnknown: "Wetter",
@@ -2308,7 +1861,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.pl, {
   footerReview: "Zostaw opinię",
   footerSocials: "Obserwuj nas w mediach społecznościowych",
   footerTerms: "Warunki użytkowania",
-  footerContact: "Skontaktuj się",
   haltCodePlaceholder: "Kod przystanku lub nazwa",
   haltSearch: "Szukaj przystanku",
   haltSearchDescription: "Wpisz kod przystanku lub nazwę przystanku, aby wyszukać przystanek De Lijn.",
@@ -2334,8 +1886,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.pl, {
   lineSearchTram: "Tramwaj {vehicle}",
   lineSearchError: "Nie udało się pobrać danych linii. Spróbuj ponownie później.",
   lineSearchRoutesHeading: "Linie",
-  lineSearchStopsHeading: "Przystanki i stacje",
-  lineSearchStopLabel: "Przystanek lub stacja",
   lineSearchSuggestionsLabel: "Sugestie linii i przystanków",
   photoCredit: "Autor",
   photoDate: "Data",
@@ -2345,25 +1895,12 @@ Object.assign(window.BB_TRANSLATIONS.i18n.pl, {
   photoPlace: "Miejsce",
   photoPlaceLoading: "Wyszukiwanie lokalizacji…",
   photoPrevious: "Poprzednie zdjęcie",
-  photoUploadCta: "Masz tu zdjęcie? Prześlij je tutaj.",
-  photoUploadEmptyBadge: "Brak zdjęcia",
   photoUploadEmptyText: "Prześlij dobre zdjęcie pojazdu {id} za pomocą formularza i pomóż uzupełnić bibliotekę zdjęć BUSBIB.",
   photoUploadEmptyTextGeneric: "Prześlij dobre zdjęcie tego pojazdu za pomocą formularza i pomóż uzupełnić bibliotekę zdjęć BUSBIB.",
   photoUploadEmptyTitle: "Zdjęcie niedostępne",
-  photoUploadEmptyTitleGeneric: "Zdjęcie niedostępne",
-  photoUploadModalBadge: "Brakuje zdjęcia pojazdu",
-  photoUploadNote: "Nadal szukamy wyraźnego zdjęcia pojazdu {id}. Masz takie? Możesz je wysłać poniżej.",
-  photoUploadNoteGeneric: "Nadal szukamy wyraźnego zdjęcia tego pojazdu. Masz takie? Możesz je wysłać poniżej.",
   photoUploadOpen: "Otwórz formularz przesyłania",
-  photoUploadStep1: "Otwórz formularz w swojej przeglądarce.",
-  photoUploadStep2: "Dodaj zdjęcie i podaj pojazd {id}.",
-  photoUploadStep2Generic: "Dodaj zdjęcie i podaj numer pojazdu.",
-  photoUploadStep3: "Po sprawdzeniu zdjęcie może pojawić się w BUSBIB.",
   photoUploadSummary: "Pomóż BUSBIB, dodając zdjęcie pojazdu {id}.",
-  photoUploadSummaryGeneric: "Pomóż BUSBIB, dodając zdjęcie tego pojazdu.",
-  photoUploadTitle: "Prześlij zdjęcie",
   realtimeTimeout: "Ładowanie danych realtime trwało zbyt długo. Spróbuj oficjalnego trackera De Lijn.",
-  realtimeTrackerCta: "Szukaj na vehicletracking.delijn.be",
   realtimeTrackerHelp: "Nie znaleziono danych realtime. Spróbuj wyszukać pojazd {id} w oficjalnym trackerze De Lijn.",
   realtimeTrackerHelpGeneric: "Nie znaleziono danych realtime. Spróbuj oficjalnego trackera De Lijn.",
   realtimeUnavailableOperator: "Pozycja w czasie rzeczywistym nie jest dostępna dla tego operatora.",
@@ -2373,13 +1910,7 @@ Object.assign(window.BB_TRANSLATIONS.i18n.pl, {
   resetSiteData: "Zresetuj stronę",
   resetSiteDataConfirm: "Zresetować wszystkie dane BUSBIB na tym urządzeniu?",
   reviewSummary: "Napisz, co można poprawić lub co podoba Ci się w BUSBIB.",
-  termsPhotosBody: "Niektóre przyciski otwierają zewnętrzne strony, takie jak Instagram lub Google Forms. Usługi te mają własne warunki, mogą działać inaczej na smartfonie i mogą wymagać zalogowania.",
-  termsPrivacyBody: "Jeśli dobrowolnie przesyłasz opinię lub recenzję, odbywa się to przez zewnętrzne formularze. Nie udostępniaj wrażliwych danych osobowych, chyba że to naprawdę konieczne.",
-  termsSectionPhotos: "Linki zewnętrzne i media",
-  termsSectionPrivacy: "Prywatność i kontakt",
-  termsSectionUse: "Korzystanie ze strony",
   termsSummary: "Krótkie standardowe warunki korzystania z BUSBIB.",
-  termsUseBody: "BUSBIB to niezależny projekt, który nie jest powiązany z De Lijn ani jej oficjalnym przedstawicielem. Strona służy do osobistego użytku informacyjnego; nadużywanie, przeciążanie strony i korzystanie z niej niezgodnie z prawem jest zabronione. Informacje na stronie, w tym dane w czasie rzeczywistym i informacje o pojazdach, są udostępniane bez gwarancji i mogą zawierać opóźnienia, błędy lub braki. BUSBIB nie ponosi odpowiedzialności za nieścisłości; korzystasz ze strony na własne ryzyko, a informacje nie stanowią podstawy do roszczeń. Oficjalnych informacji o kursach szukaj u właściwego przewoźnika.",
   unknownProvince: "Nieznana prowincja",
   weatherApiSource: "Źródło: Open-Meteo przez BUSBIB",
   weatherClear: "Bezchmurnie",
@@ -2394,7 +1925,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.pl, {
   weatherHeavyShowers: "Silne przelotne opady",
   weatherHeavySnow: "Silny śnieg",
   weatherMainlyClear: "Lekko pochmurno",
-  weatherModalSubtitle: "Aktualna sytuacja pogodowa",
   weatherModalSummary: "Dane pogodowe z tego samego źródła co karta pogody.",
   weatherModalTitle: "Pogoda na miejscu",
   weatherNow: "Warunki",
@@ -2405,8 +1935,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.pl, {
   weatherSnow: "Śnieg",
   weatherSnowGrains: "Ziarnisty śnieg",
   weatherSnowShowers: "Przelotny śnieg",
-  weatherSource: "Dotknij, aby uzyskać więcej informacji o pogodzie",
-  weatherTemperature: "Temperatura",
   weatherThunder: "Burza",
   weatherThunderHail: "Burza z gradem",
   weatherUnknown: "Pogoda",
@@ -2422,7 +1950,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.es, {
   footerReview: "Dejar comentarios",
   footerSocials: "Síguenos en las redes sociales",
   footerTerms: "Condiciones de uso",
-  footerContact: "Contactar",
   haltCodePlaceholder: "Código o nombre de parada",
   haltSearch: "Buscar parada",
   haltSearchDescription: "Introduce un código de parada o un nombre de parada para buscar una parada de De Lijn.",
@@ -2448,8 +1975,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.es, {
   lineSearchTram: "Tranvía {vehicle}",
   lineSearchError: "No se pudieron cargar los datos de las líneas. Inténtalo más tarde.",
   lineSearchRoutesHeading: "Líneas",
-  lineSearchStopsHeading: "Paradas y estaciones",
-  lineSearchStopLabel: "Parada o estación",
   lineSearchSuggestionsLabel: "Sugerencias de líneas y paradas",
   photoCredit: "Créditos",
   photoDate: "Fecha",
@@ -2459,25 +1984,12 @@ Object.assign(window.BB_TRANSLATIONS.i18n.es, {
   photoPlace: "Lugar",
   photoPlaceLoading: "Buscando ubicación…",
   photoPrevious: "Foto anterior",
-  photoUploadCta: "¿Tu foto aquí? Súbela aquí.",
-  photoUploadEmptyBadge: "Aún sin foto",
   photoUploadEmptyText: "Comparte una buena foto del vehículo {id} a través del formulario y ayuda a completar la fototeca de BUSBIB.",
   photoUploadEmptyTextGeneric: "Comparte una buena foto de este vehículo a través del formulario y ayuda a completar la fototeca de BUSBIB.",
   photoUploadEmptyTitle: "Foto no disponible",
-  photoUploadEmptyTitleGeneric: "Foto no disponible",
-  photoUploadModalBadge: "Falta la foto del vehículo",
-  photoUploadNote: "Seguimos buscando una foto clara del vehículo {id}. ¿Tienes una? Puedes enviarla abajo.",
-  photoUploadNoteGeneric: "Seguimos buscando una foto clara de este vehículo. ¿Tienes una? Puedes enviarla abajo.",
   photoUploadOpen: "Abrir formulario de subida",
-  photoUploadStep1: "Abre el formulario en tu navegador.",
-  photoUploadStep2: "Añade tu foto y menciona el vehículo {id}.",
-  photoUploadStep2Generic: "Añade tu foto y menciona el número del vehículo.",
-  photoUploadStep3: "Tras la revisión, la foto podrá aparecer en BUSBIB.",
   photoUploadSummary: "Ayuda a BUSBIB añadiendo una foto del vehículo {id}.",
-  photoUploadSummaryGeneric: "Ayuda a BUSBIB añadiendo una foto de este vehículo.",
-  photoUploadTitle: "Subir foto",
   realtimeTimeout: "La carga en tiempo real tardó demasiado. Prueba el rastreador oficial de De Lijn.",
-  realtimeTrackerCta: "Buscar en vehicletracking.delijn.be",
   realtimeTrackerHelp: "No se encontraron datos en tiempo real. Prueba a buscar el vehículo {id} en el rastreador oficial de De Lijn.",
   realtimeTrackerHelpGeneric: "No se encontraron datos en tiempo real. Prueba el rastreador oficial de De Lijn.",
   realtimeUnavailableOperator: "La ubicación en tiempo real no está disponible para este operador.",
@@ -2487,13 +1999,7 @@ Object.assign(window.BB_TRANSLATIONS.i18n.es, {
   resetSiteData: "Restablecer sitio web",
   resetSiteDataConfirm: "¿Restablecer todos los datos de BUSBIB en este dispositivo?",
   reviewSummary: "Cuéntanos qué puede mejorar o qué te gusta de BUSBIB.",
-  termsPhotosBody: "Algunos botones abren sitios web externos como Instagram o Google Forms. Estos servicios tienen sus propias condiciones, pueden funcionar de forma diferente en smartphone y pueden requerir que inicies sesión.",
-  termsPrivacyBody: "Si envías voluntariamente comentarios o una reseña, esto se hace mediante formularios externos. No compartas datos personales sensibles salvo que sea realmente necesario.",
-  termsSectionPhotos: "Enlaces externos y medios",
-  termsSectionPrivacy: "Privacidad y contacto",
-  termsSectionUse: "Uso del sitio web",
   termsSummary: "Condiciones estándar breves para el uso de BUSBIB.",
-  termsUseBody: "BUSBIB es un proyecto independiente, no está afiliado a De Lijn ni la representa oficialmente. El sitio está destinado al uso informativo personal; no se permite abusar del sitio, sobrecargarlo ni usarlo de forma ilegal. La información, incluidos los datos en tiempo real y la información de los vehículos, se ofrece sin garantías y puede contener retrasos, errores u omisiones. BUSBIB no se hace responsable de las inexactitudes; el uso es bajo tu propio riesgo y esta información no genera derechos. Para información oficial sobre los servicios, consulta al operador de transporte correspondiente.",
   unknownProvince: "Provincia desconocida",
   weatherApiSource: "Fuente: Open-Meteo vía BUSBIB",
   weatherClear: "Despejado",
@@ -2508,7 +2014,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.es, {
   weatherHeavyShowers: "Chubascos fuertes",
   weatherHeavySnow: "Nieve intensa",
   weatherMainlyClear: "Poco nuboso",
-  weatherModalSubtitle: "Situación meteorológica actual",
   weatherModalSummary: "Datos meteorológicos de la misma fuente que la tarjeta del tiempo.",
   weatherModalTitle: "Tiempo en la ubicación",
   weatherNow: "Estado",
@@ -2519,8 +2024,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.es, {
   weatherSnow: "Nieve",
   weatherSnowGrains: "Granos de nieve",
   weatherSnowShowers: "Chubascos de nieve",
-  weatherSource: "Toca para más información del tiempo",
-  weatherTemperature: "Temperatura",
   weatherThunder: "Tormenta",
   weatherThunderHail: "Tormenta con granizo",
   weatherUnknown: "Tiempo",
@@ -2536,7 +2039,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.ru, {
   footerReview: "Оставить отзыв",
   footerSocials: "Подписывайтесь на нас в соцсетях",
   footerTerms: "Условия использования",
-  footerContact: "Связаться с нами",
   haltCodePlaceholder: "Код остановки или название",
   haltSearch: "Поиск остановки",
   haltSearchDescription: "Введите код остановки или её название, чтобы найти остановку De Lijn.",
@@ -2562,8 +2064,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.ru, {
   lineSearchTram: "Трамвай {vehicle}",
   lineSearchError: "Не удалось загрузить данные линий. Попробуйте позже.",
   lineSearchRoutesHeading: "Линии",
-  lineSearchStopsHeading: "Остановки и станции",
-  lineSearchStopLabel: "Остановка или станция",
   lineSearchSuggestionsLabel: "Предложения линий и остановок",
   photoCredit: "Автор",
   photoDate: "Дата",
@@ -2573,25 +2073,12 @@ Object.assign(window.BB_TRANSLATIONS.i18n.ru, {
   photoPlace: "Место",
   photoPlaceLoading: "Поиск местоположения…",
   photoPrevious: "Предыдущее фото",
-  photoUploadCta: "Ваше фото сюда? Загрузите его здесь.",
-  photoUploadEmptyBadge: "Фото ещё нет",
   photoUploadEmptyText: "Отправьте хорошее фото транспорта {id} через форму и помогите дополнить фотобиблиотеку BUSBIB.",
   photoUploadEmptyTextGeneric: "Отправьте хорошее фото этого транспорта через форму и помогите дополнить фотобиблиотеку BUSBIB.",
   photoUploadEmptyTitle: "Фото недоступно",
-  photoUploadEmptyTitleGeneric: "Фото недоступно",
-  photoUploadModalBadge: "Не хватает фото транспорта",
-  photoUploadNote: "Мы всё ещё ищем чёткое фото транспорта {id}. У вас есть такое? Вы можете отправить его ниже.",
-  photoUploadNoteGeneric: "Мы всё ещё ищем чёткое фото этого транспорта. У вас есть такое? Вы можете отправить его ниже.",
   photoUploadOpen: "Открыть форму загрузки",
-  photoUploadStep1: "Откройте форму в браузере.",
-  photoUploadStep2: "Добавьте фото и укажите транспорт {id}.",
-  photoUploadStep2Generic: "Добавьте фото и укажите номер транспорта.",
-  photoUploadStep3: "После проверки фото может появиться в BUSBIB.",
   photoUploadSummary: "Помогите BUSBIB, добавив фото транспорта {id}.",
-  photoUploadSummaryGeneric: "Помогите BUSBIB, добавив фото этого транспорта.",
-  photoUploadTitle: "Загрузить фото",
   realtimeTimeout: "Загрузка данных в реальном времени заняла слишком много времени. Попробуйте официальный трекер De Lijn.",
-  realtimeTrackerCta: "Искать на vehicletracking.delijn.be",
   realtimeTrackerHelp: "Данные в реальном времени не найдены. Попробуйте найти транспорт {id} в официальном трекере De Lijn.",
   realtimeTrackerHelpGeneric: "Данные в реальном времени не найдены. Попробуйте официальный трекер De Lijn.",
   realtimeUnavailableOperator: "Положение в реальном времени недоступно для этого перевозчика.",
@@ -2601,13 +2088,7 @@ Object.assign(window.BB_TRANSLATIONS.i18n.ru, {
   resetSiteData: "Сбросить сайт",
   resetSiteDataConfirm: "Сбросить все данные BUSBIB на этом устройстве?",
   reviewSummary: "Сообщите, что можно улучшить или что вам нравится в BUSBIB.",
-  termsPhotosBody: "Некоторые кнопки открывают внешние сайты, такие как Instagram или Google Forms. Эти сервисы имеют собственные условия, могут работать иначе на смартфоне и могут требовать входа в аккаунт.",
-  termsPrivacyBody: "Если вы добровольно оставляете отзыв или обратную связь, это происходит через внешние формы. Не делитесь чувствительными персональными данными, если это действительно не нужно.",
-  termsSectionPhotos: "Внешние ссылки и медиа",
-  termsSectionPrivacy: "Конфиденциальность и контакт",
-  termsSectionUse: "Использование сайта",
   termsSummary: "Краткие стандартные условия использования BUSBIB.",
-  termsUseBody: "BUSBIB — независимый проект, не связанный с De Lijn и не являющийся её официальным представителем. Сайт предназначен для личного ознакомительного использования; злоупотребление, перегрузка сайта и незаконное использование запрещены. Информация на сайте, включая данные в реальном времени и сведения о транспорте, предоставляется без гарантий и может содержать задержки, ошибки или пропуски. BUSBIB не несёт ответственности за неточности; вы используете сайт на свой риск, и на основании этой информации нельзя предъявлять права. За официальной информацией о рейсах обращайтесь к соответствующему перевозчику.",
   unknownProvince: "Неизвестная провинция",
   weatherApiSource: "Источник: Open-Meteo через BUSBIB",
   weatherClear: "Ясно",
@@ -2622,7 +2103,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.ru, {
   weatherHeavyShowers: "Сильные ливни",
   weatherHeavySnow: "Сильный снег",
   weatherMainlyClear: "Небольшая облачность",
-  weatherModalSubtitle: "Текущая погодная ситуация",
   weatherModalSummary: "Погодные данные из того же источника, что и погодная карточка.",
   weatherModalTitle: "Погода на месте",
   weatherNow: "Состояние",
@@ -2633,8 +2113,6 @@ Object.assign(window.BB_TRANSLATIONS.i18n.ru, {
   weatherSnow: "Снег",
   weatherSnowGrains: "Снежная крупа",
   weatherSnowShowers: "Снежные заряды",
-  weatherSource: "Нажмите для подробной информации о погоде",
-  weatherTemperature: "Температура",
   weatherThunder: "Гроза",
   weatherThunderHail: "Гроза с градом",
   weatherUnknown: "Погода",
@@ -2774,7 +2252,6 @@ Object.entries({
       photoDownloadFailed: "Foto downloaden is mislukt. Probeer het opnieuw.",
       photoDownloadUnavailable: "Deze foto kan niet worden gedownload.",
       photoWidgetAddUnavailable: "Deze foto kan niet aan de widget worden toegevoegd.",
-      photoWidgetFull: "De fotowidget is vol. Verwijder eerst een foto via Instellingen.",
       photoWidgetAdded: "Foto toegevoegd aan de widget op de startpagina."
     },
     fr: {
@@ -2785,7 +2262,6 @@ Object.entries({
       photoDownloadFailed: "Le téléchargement a échoué. Réessayez.",
       photoDownloadUnavailable: "Cette photo ne peut pas être téléchargée.",
       photoWidgetAddUnavailable: "Cette photo ne peut pas être ajoutée au widget.",
-      photoWidgetFull: "Le widget photo est plein. Supprimez d’abord une photo dans les paramètres.",
       photoWidgetAdded: "Photo ajoutée au widget de la page d’accueil."
     },
     en: {
@@ -2796,7 +2272,6 @@ Object.entries({
       photoDownloadFailed: "The photo could not be downloaded. Please try again.",
       photoDownloadUnavailable: "This photo is unavailable for download.",
       photoWidgetAddUnavailable: "This photo could not be added to the widget.",
-      photoWidgetFull: "The photo widget is full. Remove a photo in Settings first.",
       photoWidgetAdded: "Photo added to the home page widget."
     },
     de: {
@@ -2807,7 +2282,6 @@ Object.entries({
       photoDownloadFailed: "Das Foto konnte nicht heruntergeladen werden. Bitte erneut versuchen.",
       photoDownloadUnavailable: "Dieses Foto kann nicht heruntergeladen werden.",
       photoWidgetAddUnavailable: "Dieses Foto konnte nicht zum Widget hinzugefügt werden.",
-      photoWidgetFull: "Das Foto-Widget ist voll. Entferne zuerst ein Foto in den Einstellungen.",
       photoWidgetAdded: "Foto zum Widget auf der Startseite hinzugefügt."
     },
     pl: {
@@ -2818,7 +2292,6 @@ Object.entries({
       photoDownloadFailed: "Nie udało się pobrać zdjęcia. Spróbuj ponownie.",
       photoDownloadUnavailable: "Tego zdjęcia nie można pobrać.",
       photoWidgetAddUnavailable: "Nie można dodać tego zdjęcia do widżetu.",
-      photoWidgetFull: "Widżet zdjęć jest pełny. Najpierw usuń zdjęcie w ustawieniach.",
       photoWidgetAdded: "Zdjęcie dodano do widżetu na stronie głównej."
     },
     es: {
@@ -2829,7 +2302,6 @@ Object.entries({
       photoDownloadFailed: "No se pudo descargar la foto. Inténtalo de nuevo.",
       photoDownloadUnavailable: "Esta foto no se puede descargar.",
       photoWidgetAddUnavailable: "No se pudo añadir esta foto al widget.",
-      photoWidgetFull: "El widget de fotos está lleno. Elimina una foto en Ajustes primero.",
       photoWidgetAdded: "Foto añadida al widget de la página principal."
     },
     ru: {
@@ -2840,7 +2312,6 @@ Object.entries({
       photoDownloadFailed: "Не удалось скачать фото. Попробуйте ещё раз.",
       photoDownloadUnavailable: "Это фото нельзя скачать.",
       photoWidgetAddUnavailable: "Не удалось добавить это фото в виджет.",
-      photoWidgetFull: "Виджет фото заполнен. Сначала удалите фото в настройках.",
       photoWidgetAdded: "Фото добавлено в виджет на главной странице."
     }
   }).forEach(([language, labels]) => {
@@ -2886,9 +2357,7 @@ Object.assign(window.BB_TRANSLATIONS.i18n.nl, {
   "widgetChooseVehicles": "Voertuigen kiezen",
   "widgetAddVehicle": "Voertuig toevoegen",
   "widgetOpenVehicle": "Open voertuig {id}",
-  "widgetSinglePhoto": "Er is één foto van dit voertuig.",
   "widgetRemove": "Verwijderen",
-  "widgetVehicleLabel": "Voertuig",
   "photoWidgetFullAsk": "De fotowidget is vol (drie voertuigen). Wil je in de instellingen een plek vrijmaken?",
   "widgetOpenSettings": "Naar instellingen",
   "termsSummary": "Wat je van BUSBIB mag verwachten en wat we van jou verwachten.",
@@ -2989,9 +2458,7 @@ Object.assign(window.BB_TRANSLATIONS.i18n.en, {
   "widgetChooseVehicles": "Choose vehicles",
   "widgetAddVehicle": "Add vehicle",
   "widgetOpenVehicle": "Open vehicle {id}",
-  "widgetSinglePhoto": "There is one photo of this vehicle.",
   "widgetRemove": "Remove",
-  "widgetVehicleLabel": "Vehicle",
   "photoWidgetFullAsk": "The photo widget is full (three vehicles). Do you want to free up a spot in the settings?",
   "widgetOpenSettings": "Go to settings",
   "termsSummary": "What you can expect from BUSBIB and what we expect from you.",
@@ -3092,9 +2559,7 @@ Object.assign(window.BB_TRANSLATIONS.i18n.fr, {
   "widgetChooseVehicles": "Choisir des véhicules",
   "widgetAddVehicle": "Ajouter un véhicule",
   "widgetOpenVehicle": "Ouvrir le véhicule {id}",
-  "widgetSinglePhoto": "Il y a une photo de ce véhicule.",
   "widgetRemove": "Retirer",
-  "widgetVehicleLabel": "Véhicule",
   "photoWidgetFullAsk": "Le widget photo est plein (trois véhicules). Voulez-vous libérer une place dans les réglages ?",
   "widgetOpenSettings": "Vers les réglages",
   "termsSummary": "Ce que vous pouvez attendre de BUSBIB et ce que nous attendons de vous.",
@@ -3195,9 +2660,7 @@ Object.assign(window.BB_TRANSLATIONS.i18n.de, {
   "widgetChooseVehicles": "Fahrzeuge auswählen",
   "widgetAddVehicle": "Fahrzeug hinzufügen",
   "widgetOpenVehicle": "Fahrzeug {id} öffnen",
-  "widgetSinglePhoto": "Es gibt ein Foto von diesem Fahrzeug.",
   "widgetRemove": "Entfernen",
-  "widgetVehicleLabel": "Fahrzeug",
   "photoWidgetFullAsk": "Das Foto-Widget ist voll (drei Fahrzeuge). Möchtest du in den Einstellungen einen Platz freimachen?",
   "widgetOpenSettings": "Zu den Einstellungen",
   "termsSummary": "Was du von BUSBIB erwarten kannst und was wir von dir erwarten.",
@@ -3266,13 +2729,13 @@ Object.assign(window.BB_TRANSLATIONS.i18n.de, {
 /* Huisstijl: slogans, homepagina en welkomstscherm */
 (function () {
   var brand = {
-    nl: { splashWelcomeTo: "Welkom bij", brandSlogan: "Elk voertuig. Elk verhaal.", brandSloganDatabase: "De databank van het openbaar vervoer", brandSloganDetails: "Gegevens, foto's en geschiedenis van elk voertuig.", heroLead: "Zoek een bus of tram op voertuignummer, nummerplaat of intern nummer.", heroTry: "Probeer", heroMap: "Live kaart", heroLive: "live", copyrightNoticeBrand: "© BUSBIB · Anzor Salajev, 2023-{year}", homePageTitleBrand: "BUSBIB – Elk voertuig. Elk verhaal.", footerSlogan: "Samen houden we elk voertuig in beeld." },
-    en: { splashWelcomeTo: "Welcome to", brandSlogan: "Every vehicle. Every story.", brandSloganDatabase: "The public transport database", brandSloganDetails: "Data, photos and history of every vehicle.", heroLead: "Find a bus or tram by fleet number, license plate or internal number.", heroTry: "Try", heroMap: "Live map", heroLive: "live", copyrightNoticeBrand: "© BUSBIB · Anzor Salajev, 2023-{year}", homePageTitleBrand: "BUSBIB – Every vehicle. Every story.", footerSlogan: "Together we keep every vehicle in the picture." },
-    fr: { splashWelcomeTo: "Bienvenue sur", brandSlogan: "Chaque véhicule. Chaque histoire.", brandSloganDatabase: "La base de données des transports publics", brandSloganDetails: "Données, photos et historique de chaque véhicule.", heroLead: "Recherchez un bus ou un tram par numéro de véhicule, plaque ou numéro interne.", heroTry: "Essayez", heroMap: "Carte en direct", heroLive: "en direct", copyrightNoticeBrand: "© BUSBIB · Anzor Salajev, 2023-{year}", homePageTitleBrand: "BUSBIB – Chaque véhicule. Chaque histoire.", footerSlogan: "Ensemble, nous gardons chaque véhicule en vue." },
-    de: { splashWelcomeTo: "Willkommen bei", brandSlogan: "Jedes Fahrzeug. Jede Geschichte.", brandSloganDatabase: "Die Datenbank des öffentlichen Verkehrs", brandSloganDetails: "Daten, Fotos und Geschichte jedes Fahrzeugs.", heroLead: "Suche einen Bus oder eine Straßenbahn nach Wagennummer, Kennzeichen oder interner Nummer.", heroTry: "Probiere", heroMap: "Live-Karte", heroLive: "live", copyrightNoticeBrand: "© BUSBIB · Anzor Salajev, 2023-{year}", homePageTitleBrand: "BUSBIB – Jedes Fahrzeug. Jede Geschichte.", footerSlogan: "Gemeinsam behalten wir jedes Fahrzeug im Blick." },
-    pl: { splashWelcomeTo: "Witamy w", brandSlogan: "Każdy pojazd. Każda historia.", brandSloganDatabase: "Baza danych transportu publicznego", brandSloganDetails: "Dane, zdjęcia i historia każdego pojazdu.", heroLead: "Znajdź autobus lub tramwaj po numerze taborowym, tablicy rejestracyjnej lub numerze wewnętrznym.", heroTry: "Wypróbuj", heroMap: "Mapa na żywo", heroLive: "na żywo", copyrightNoticeBrand: "© BUSBIB · Anzor Salajev, 2023-{year}", homePageTitleBrand: "BUSBIB – Każdy pojazd. Każda historia.", footerSlogan: "Razem mamy każdy pojazd na oku." },
-    es: { splashWelcomeTo: "Bienvenido a", brandSlogan: "Cada vehículo. Cada historia.", brandSloganDatabase: "La base de datos del transporte público", brandSloganDetails: "Datos, fotos e historia de cada vehículo.", heroLead: "Busca un autobús o tranvía por número de vehículo, matrícula o número interno.", heroTry: "Prueba", heroMap: "Mapa en vivo", heroLive: "en vivo", copyrightNoticeBrand: "© BUSBIB · Anzor Salajev, 2023-{year}", homePageTitleBrand: "BUSBIB – Cada vehículo. Cada historia.", footerSlogan: "Juntos mantenemos cada vehículo a la vista." },
-    ru: { splashWelcomeTo: "Добро пожаловать в", brandSlogan: "Каждый транспорт. Каждая история.", brandSloganDatabase: "База данных общественного транспорта", brandSloganDetails: "Данные, фото и история каждого транспортного средства.", heroLead: "Найдите автобус или трамвай по бортовому номеру, госномеру или внутреннему номеру.", heroTry: "Попробуйте", heroMap: "Карта онлайн", heroLive: "онлайн", copyrightNoticeBrand: "© BUSBIB · Anzor Salajev, 2023-{year}", homePageTitleBrand: "BUSBIB – Каждый транспорт. Каждая история.", footerSlogan: "Вместе мы держим каждый транспорт в поле зрения." }
+    nl: { splashWelcomeTo: "Welkom bij", brandSlogan: "Elk voertuig. Elk verhaal.", brandSloganDatabase: "De databank van het openbaar vervoer", brandSloganDetails: "Gegevens, foto's en geschiedenis van elk voertuig.", heroLead: "Zoek een bus of tram op voertuignummer, nummerplaat of intern nummer.", heroTry: "Probeer", heroMap: "Live kaart", homePageTitleBrand: "BUSBIB – Elk voertuig. Elk verhaal.", footerSlogan: "Samen houden we elk voertuig in beeld." },
+    en: { splashWelcomeTo: "Welcome to", brandSlogan: "Every vehicle. Every story.", brandSloganDatabase: "The public transport database", brandSloganDetails: "Data, photos and history of every vehicle.", heroLead: "Find a bus or tram by fleet number, license plate or internal number.", heroTry: "Try", heroMap: "Live map", homePageTitleBrand: "BUSBIB – Every vehicle. Every story.", footerSlogan: "Together we keep every vehicle in the picture." },
+    fr: { splashWelcomeTo: "Bienvenue sur", brandSlogan: "Chaque véhicule. Chaque histoire.", brandSloganDatabase: "La base de données des transports publics", brandSloganDetails: "Données, photos et historique de chaque véhicule.", heroLead: "Recherchez un bus ou un tram par numéro de véhicule, plaque ou numéro interne.", heroTry: "Essayez", heroMap: "Carte en direct", homePageTitleBrand: "BUSBIB – Chaque véhicule. Chaque histoire.", footerSlogan: "Ensemble, nous gardons chaque véhicule en vue." },
+    de: { splashWelcomeTo: "Willkommen bei", brandSlogan: "Jedes Fahrzeug. Jede Geschichte.", brandSloganDatabase: "Die Datenbank des öffentlichen Verkehrs", brandSloganDetails: "Daten, Fotos und Geschichte jedes Fahrzeugs.", heroLead: "Suche einen Bus oder eine Straßenbahn nach Wagennummer, Kennzeichen oder interner Nummer.", heroTry: "Probiere", heroMap: "Live-Karte", homePageTitleBrand: "BUSBIB – Jedes Fahrzeug. Jede Geschichte.", footerSlogan: "Gemeinsam behalten wir jedes Fahrzeug im Blick." },
+    pl: { splashWelcomeTo: "Witamy w", brandSlogan: "Każdy pojazd. Każda historia.", brandSloganDatabase: "Baza danych transportu publicznego", brandSloganDetails: "Dane, zdjęcia i historia każdego pojazdu.", heroLead: "Znajdź autobus lub tramwaj po numerze taborowym, tablicy rejestracyjnej lub numerze wewnętrznym.", heroTry: "Wypróbuj", heroMap: "Mapa na żywo", homePageTitleBrand: "BUSBIB – Każdy pojazd. Każda historia.", footerSlogan: "Razem mamy każdy pojazd na oku." },
+    es: { splashWelcomeTo: "Bienvenido a", brandSlogan: "Cada vehículo. Cada historia.", brandSloganDatabase: "La base de datos del transporte público", brandSloganDetails: "Datos, fotos e historia de cada vehículo.", heroLead: "Busca un autobús o tranvía por número de vehículo, matrícula o número interno.", heroTry: "Prueba", heroMap: "Mapa en vivo", homePageTitleBrand: "BUSBIB – Cada vehículo. Cada historia.", footerSlogan: "Juntos mantenemos cada vehículo a la vista." },
+    ru: { splashWelcomeTo: "Добро пожаловать в", brandSlogan: "Каждый транспорт. Каждая история.", brandSloganDatabase: "База данных общественного транспорта", brandSloganDetails: "Данные, фото и история каждого транспортного средства.", heroLead: "Найдите автобус или трамвай по бортовому номеру, госномеру или внутреннему номеру.", heroTry: "Попробуйте", heroMap: "Карта онлайн", homePageTitleBrand: "BUSBIB – Каждый транспорт. Каждая история.", footerSlogan: "Вместе мы держим каждый транспорт в поле зрения." }
   };
   Object.keys(brand).forEach(function (language) {
     if (window.BB_TRANSLATIONS.i18n[language]) Object.assign(window.BB_TRANSLATIONS.i18n[language], brand[language]);
@@ -3282,19 +2745,19 @@ Object.assign(window.BB_TRANSLATIONS.i18n.de, {
 /* Foto insturen, fotowidget, gebruiksvoorwaarden en kaart – PL / ES / RU */
 Object.assign(window.BB_TRANSLATIONS.i18n.pl, {
   uploadTitle: "Prześlij zdjęcie", uploadSummaryFree: "Masz zdjęcie autobusu lub tramwaju? Prześlij je i pomóż uzupełnić BUSBIB.", uploadLockedLabel: "Zdjęcie pojazdu", uploadVehicleHint: "Numer widoczny na pojeździe. Tylko litery, cyfry, spacje i myślniki.", uploadPhotographerHint: "Wyświetlane przy zdjęciu, np. Twoje imię lub nazwa na Instagramie.", uploadFileTitle: "Zdjęcie", uploadDropTitle: "Wybierz zdjęcie", uploadDropHint: "lub przeciągnij je tutaj · JPEG, PNG lub WebP · maks. 8 MB", uploadChangeFile: "Wybierz inne zdjęcie", uploadConsentText: "Sam zrobiłem to zdjęcie lub mogę je udostępnić, a BUSBIB może je opublikować z moim imieniem.", uploadPrivacyText: "Każde zdjęcie jest sprawdzane przed publikacją. Zdjęcia mogą zawierać dane o lokalizacji; usuń je, jeśli nie chcesz ich udostępniać.", uploadSuccessTitle: "Dziękujemy!", uploadSuccessText: "Twoje zdjęcie zostało odebrane. Sprawdzimy je, a następnie opublikujemy.", uploadSuccessVehicle: "Twoje zdjęcie pojazdu {id} zostało odebrane. Sprawdzimy je, a następnie opublikujemy.", uploadAnother: "Prześlij kolejne zdjęcie", uploadVehiclePlaceholder: "np. 4452 lub 689030", uploadOtherVehicle: "Przesłać zdjęcie innego pojazdu?", uploadBackToVehicle: "Wróć do pojazdu {id}", uploadChooseFile: "Wybierz zdjęcie do przesłania.", uploadWrongType: "Ten typ pliku nie jest obsługiwany. Wybierz zdjęcie JPEG, PNG lub WebP.", uploadTooLarge: "To zdjęcie ma ponad 8 MB. Wybierz mniejszą wersję.", uploadVehicleInvalid: "Używaj tylko liter, cyfr, spacji i myślników (maks. 30 znaków).", uploadVehicleRequired: "Podaj numer pojazdu.", uploadNameRequired: "Podaj imię składające się z co najmniej 2 znaków.", uploadConsentRequired: "Potwierdź, że możesz udostępnić to zdjęcie.", uploadVerifyFirst: "Poczekaj na zakończenie weryfikacji bezpieczeństwa i spróbuj ponownie.", uploadInvalidFields: "Nie wszystkie pola są poprawnie wypełnione. Sprawdź formularz.", uploadOffline: "Jesteś offline. Sprawdź połączenie i spróbuj ponownie.",
-  widgetPhotoSummaryFilled: "Dotknij zdjęcia, aby otworzyć pojazd.", widgetPhotoSummaryEmpty: "Wybierz maksymalnie trzy pojazdy ze zdjęciem, które mają się tu pojawić.", widgetEdit: "Edytuj", widgetChooseVehicles: "Wybierz pojazdy", widgetAddVehicle: "Dodaj pojazd", widgetOpenVehicle: "Otwórz pojazd {id}", widgetSinglePhoto: "Jest jedno zdjęcie tego pojazdu.", widgetRemove: "Usuń", widgetVehicleLabel: "Pojazd", photoWidgetFullAsk: "Widżet zdjęć jest pełny (trzy pojazdy). Czy chcesz zwolnić miejsce w ustawieniach?", widgetOpenSettings: "Przejdź do ustawień",
+  widgetPhotoSummaryFilled: "Dotknij zdjęcia, aby otworzyć pojazd.", widgetPhotoSummaryEmpty: "Wybierz maksymalnie trzy pojazdy ze zdjęciem, które mają się tu pojawić.", widgetEdit: "Edytuj", widgetChooseVehicles: "Wybierz pojazdy", widgetAddVehicle: "Dodaj pojazd", widgetOpenVehicle: "Otwórz pojazd {id}", widgetRemove: "Usuń", photoWidgetFullAsk: "Widżet zdjęć jest pełny (trzy pojazdy). Czy chcesz zwolnić miejsce w ustawieniach?", widgetOpenSettings: "Przejdź do ustawień",
   termsV2Summary: "Czego możesz oczekiwać od BUSBIB i czego oczekujemy od Ciebie.", termsV2Intro: "Niniejsze warunki dotyczą każdego, kto korzysta z BUSBIB. Korzystając ze strony, akceptujesz je.", termsV2AboutTitle: "O BUSBIB", termsV2AboutBody: "BUSBIB to niezależny projekt Anzora Salajeva. Pozwala wyszukiwać autobusy, tramwaje i inne pojazdy transportu publicznego oraz śledzić je na żywo. BUSBIB nie jest powiązany z De Lijn ani żadnym innym przewoźnikiem i nie wypowiada się w ich imieniu.", termsV2InfoTitle: "Dokładność informacji", termsV2Info1: "Pozycje na żywo i godziny odjazdów pochodzą z publicznych źródeł danych i mogą być opóźnione, niepełne lub błędne.", termsV2Info2: "Dane pojazdów i zdjęcia są zbierane starannie, ale bez gwarancji kompletności i poprawności.", termsV2Info3: "Zawsze planuj podróż na podstawie oficjalnych informacji przewoźnika. Z informacji na BUSBIB nie wynikają żadne prawa.", termsV2UseTitle: "Dozwolone użycie", termsV2UseBody: "BUSBIB służy do osobistego, informacyjnego użytku. Nie wolno:", termsV2Use1: "automatycznie i masowo pobierać strony lub jej danych ani jej przeciążać;", termsV2Use2: "omijać zabezpieczeń ani zakłócać działania strony;", termsV2Use3: "kopiować zdjęć bez zgody fotografa;", termsV2Use4: "używać strony do celów niezgodnych z prawem.", termsV2UseAfter: "W przypadku nadużyć BUSBIB może ograniczyć dostęp do (części) strony.", termsV2PhotosTitle: "Przesyłanie zdjęć", termsV2Photos1: "Przesyłaj tylko zdjęcia zrobione przez siebie lub takie, które możesz udostępniać.", termsV2Photos2: "Pozostajesz właścicielem zdjęcia. Przesyłając je, zezwalasz BUSBIB na pokazanie go na stronie z podanym imieniem.", termsV2Photos3: "Każde zdjęcie jest najpierw sprawdzane. BUSBIB może odrzucić zdjęcie lub później je usunąć.", termsV2Photos4: "Unikaj zdjęć, na których wyraźnie widać rozpoznawalne osoby.", termsV2Photos5: "Zdjęcia można pobrać tylko za zgodą fotografa.", termsV2Photos6: "Chcesz usunąć zdjęcie? Napisz na {email}, podając numer pojazdu.", termsV2PrivacyTitle: "Prywatność", termsV2Privacy1: "BUSBIB działa bez kont. Twoje ustawienia i ulubione są przechowywane tylko w przeglądarce na Twoim urządzeniu. Usuniesz je w Ustawienia › Zresetuj stronę.", termsV2Privacy2: "Gdy przesyłasz zdjęcie, zapisujemy zdjęcie, numer pojazdu i imię fotografa.", termsV2Privacy3: "Aby ograniczyć nadużycia, obowiązuje miesięczny limit przesyłania. W tym celu Twój adres IP jest anonimizowany (haszowany); sam adres IP nie jest zapisywany.", termsV2Privacy4: "Zdjęcia mogą zawierać dane o lokalizacji. Usuń je, jeśli nie chcesz ich udostępniać.", termsV2Privacy5: "Opinie i kontakt odbywają się przez Formularze Google, które podlegają polityce prywatności Google.", termsV2ExternalTitle: "Usługi zewnętrzne", termsV2ExternalBody: "BUSBIB korzysta z usług zewnętrznych, takich jak mapy OpenStreetMap i ÖPNVKarte, weryfikacja bezpieczeństwa Cloudflare przy przesyłaniu zdjęć oraz linki do mediów społecznościowych, np. Instagrama i Facebooka. Obowiązują ich własne warunki i polityki prywatności.", termsV2LiabilityTitle: "Odpowiedzialność", termsV2LiabilityBody: "BUSBIB jest udostępniany w takim stanie, w jakim jest. Nie ma gwarancji, że strona jest zawsze dostępna lub wolna od błędów. BUSBIB nie odpowiada za szkody wynikające z korzystania ze strony lub jej informacji.", termsV2ChangesTitle: "Zmiany i kontakt", termsV2ChangesBody: "Warunki mogą się zmieniać. Najnowsza wersja jest zawsze dostępna na stronie. Pytania lub uwagi? Napisz na {email}.", termsV2Updated: "Ostatnia aktualizacja", termsV2Contact: "Kontakt",
   mapAgeSeconds: "{id} s temu", mapAgeMinutes: "{id} min temu", mapUnknownDestination: "Cel nieznany", mapTram: "Tramwaj", mapBus: "Autobus", mapDirection: "Kierunek", mapOpenVehicle: "Szczegóły pojazdu", mapFollowHint: "Mapa pozostaje wyśrodkowana na tym pojeździe", mapFollowing: "Śledzisz", mapFollow: "Śledź", mapFavoriteRemove: "Usuń z ulubionych", mapFavoriteAdd: "Dodaj do ulubionych", mapShare: "Udostępnij", mapFollowingBar: "Śledzisz pojazd {id}", mapFollowStop: "Zakończ", mapFollowLost: "Pojazd {id} nie jest już widoczny na mapie. Śledzenie zakończone.", mapLinkCopied: "Link skopiowany.", mapShareFallback: "Skopiuj ten link: {id}", mapKindAll: "Wszystkie", mapFindEmpty: "Podaj numer pojazdu.", mapFindNotFound: "Pojazdu {id} nie ma teraz na mapie.", mapFindPlaceholder: "Szukaj na mapie, np. 2154", mapFindLabel: "Znajdź pojazd na mapie", mapKindGroup: "Rodzaj pojazdu"
 });
 Object.assign(window.BB_TRANSLATIONS.i18n.es, {
   uploadTitle: "Enviar una foto", uploadSummaryFree: "¿Tienes una foto de un autobús o tranvía? Envíala y ayuda a completar BUSBIB.", uploadLockedLabel: "Foto del vehículo", uploadVehicleHint: "El número que aparece en el vehículo. Solo letras, cifras, espacios y guiones.", uploadPhotographerHint: "Se muestra junto a la foto, por ejemplo tu nombre o usuario de Instagram.", uploadFileTitle: "Foto", uploadDropTitle: "Elige una foto", uploadDropHint: "o arrástrala aquí · JPEG, PNG o WebP · máx. 8 MB", uploadChangeFile: "Elegir otra foto", uploadConsentText: "Hice esta foto yo mismo o puedo compartirla, y BUSBIB puede publicarla con mi nombre.", uploadPrivacyText: "Cada foto se revisa antes de publicarse. Las fotos pueden contener datos de ubicación; elimínalos antes si no quieres compartirlos.", uploadSuccessTitle: "¡Gracias!", uploadSuccessText: "Hemos recibido tu foto. La revisaremos y después la publicaremos.", uploadSuccessVehicle: "Hemos recibido tu foto del vehículo {id}. La revisaremos y después la publicaremos.", uploadAnother: "Enviar otra foto", uploadVehiclePlaceholder: "p. ej. 4452 o 689030", uploadOtherVehicle: "¿Enviar una foto de otro vehículo?", uploadBackToVehicle: "Volver al vehículo {id}", uploadChooseFile: "Elige una foto para enviar.", uploadWrongType: "Este tipo de archivo no es compatible. Elige una foto JPEG, PNG o WebP.", uploadTooLarge: "Esta foto supera los 8 MB. Elige una versión más pequeña.", uploadVehicleInvalid: "Usa solo letras, cifras, espacios y guiones (máx. 30 caracteres).", uploadVehicleRequired: "Introduce el número del vehículo.", uploadNameRequired: "Introduce un nombre de al menos 2 caracteres.", uploadConsentRequired: "Confirma que puedes compartir esta foto.", uploadVerifyFirst: "Espera a que termine la verificación de seguridad e inténtalo de nuevo.", uploadInvalidFields: "No todos los campos están bien rellenados. Revisa el formulario.", uploadOffline: "Estás sin conexión. Comprueba tu conexión e inténtalo de nuevo.",
-  widgetPhotoSummaryFilled: "Toca una foto para abrir el vehículo.", widgetPhotoSummaryEmpty: "Elige hasta tres vehículos con foto para mostrarlos aquí.", widgetEdit: "Editar", widgetChooseVehicles: "Elegir vehículos", widgetAddVehicle: "Añadir vehículo", widgetOpenVehicle: "Abrir vehículo {id}", widgetSinglePhoto: "Hay una foto de este vehículo.", widgetRemove: "Quitar", widgetVehicleLabel: "Vehículo", photoWidgetFullAsk: "El widget de fotos está lleno (tres vehículos). ¿Quieres liberar un hueco en los ajustes?", widgetOpenSettings: "Ir a ajustes",
+  widgetPhotoSummaryFilled: "Toca una foto para abrir el vehículo.", widgetPhotoSummaryEmpty: "Elige hasta tres vehículos con foto para mostrarlos aquí.", widgetEdit: "Editar", widgetChooseVehicles: "Elegir vehículos", widgetAddVehicle: "Añadir vehículo", widgetOpenVehicle: "Abrir vehículo {id}", widgetRemove: "Quitar", photoWidgetFullAsk: "El widget de fotos está lleno (tres vehículos). ¿Quieres liberar un hueco en los ajustes?", widgetOpenSettings: "Ir a ajustes",
   termsV2Summary: "Qué puedes esperar de BUSBIB y qué esperamos de ti.", termsV2Intro: "Estas condiciones se aplican a todas las personas que usan BUSBIB. Al usar el sitio web, las aceptas.", termsV2AboutTitle: "Sobre BUSBIB", termsV2AboutBody: "BUSBIB es un proyecto independiente de Anzor Salajev. Permite buscar autobuses, tranvías y otros vehículos de transporte público y seguirlos en tiempo real. BUSBIB no está vinculado a De Lijn ni a ningún otro operador y no habla en su nombre.", termsV2InfoTitle: "Exactitud de la información", termsV2Info1: "Las posiciones en tiempo real y los horarios proceden de fuentes de datos públicas y pueden estar retrasados, incompletos o ser erróneos.", termsV2Info2: "Los datos de los vehículos y las fotos se recopilan con cuidado, pero sin garantía de que sean completos o correctos.", termsV2Info3: "Planifica siempre tu viaje con la información oficial del operador. La información de BUSBIB no genera ningún derecho.", termsV2UseTitle: "Uso permitido", termsV2UseBody: "BUSBIB está pensado para un uso personal e informativo. No está permitido:", termsV2Use1: "consultar el sitio web o sus datos de forma automática y masiva, ni sobrecargarlo;", termsV2Use2: "eludir las medidas de seguridad o perturbar el sitio web;", termsV2Use3: "copiar fotos sin permiso del fotógrafo;", termsV2Use4: "usar el sitio web para fines ilícitos.", termsV2UseAfter: "En caso de abuso, BUSBIB puede limitar el acceso a (partes de) el sitio web.", termsV2PhotosTitle: "Envío de fotos", termsV2Photos1: "Envía solo fotos que hayas hecho tú o que puedas compartir.", termsV2Photos2: "Sigues siendo el propietario de tu foto. Al enviarla, permites que BUSBIB la muestre en el sitio web con el nombre que indiques.", termsV2Photos3: "Cada foto se revisa primero. BUSBIB puede rechazar una foto o retirarla más adelante.", termsV2Photos4: "Evita fotos en las que se reconozca claramente a personas.", termsV2Photos5: "Las fotos solo se pueden descargar si el fotógrafo lo ha permitido.", termsV2Photos6: "¿Quieres que se retire una foto? Escribe a {email} indicando el número del vehículo.", termsV2PrivacyTitle: "Privacidad", termsV2Privacy1: "BUSBIB funciona sin cuentas. Tus ajustes y favoritos solo se guardan en el navegador de tu propio dispositivo. Bórralos en Ajustes › Restablecer sitio web.", termsV2Privacy2: "Cuando envías una foto, guardamos la foto, el número del vehículo y el nombre del fotógrafo.", termsV2Privacy3: "Para limitar abusos hay un límite mensual de envíos. Para ello tu dirección IP se hace irreconocible (hash); la dirección IP en sí no se guarda.", termsV2Privacy4: "Las fotos pueden contener datos de ubicación. Elimínalos antes si no quieres compartirlos.", termsV2Privacy5: "Los comentarios y el contacto se gestionan mediante Formularios de Google, sujetos a la política de privacidad de Google.", termsV2ExternalTitle: "Servicios externos", termsV2ExternalBody: "BUSBIB utiliza servicios externos, como mapas de OpenStreetMap y ÖPNVKarte, una verificación de seguridad de Cloudflare al enviar fotos y enlaces a redes sociales como Instagram y Facebook. Se aplican sus propias condiciones y políticas de privacidad.", termsV2LiabilityTitle: "Responsabilidad", termsV2LiabilityBody: "BUSBIB se ofrece tal cual. No se garantiza que el sitio web esté siempre disponible o libre de errores. BUSBIB no es responsable de los daños derivados del uso del sitio web o de su información.", termsV2ChangesTitle: "Cambios y contacto", termsV2ChangesBody: "Estas condiciones pueden cambiar. La versión más reciente está siempre en el sitio web. ¿Preguntas o comentarios? Escribe a {email}.", termsV2Updated: "Última actualización", termsV2Contact: "Contacto",
   mapAgeSeconds: "hace {id} s", mapAgeMinutes: "hace {id} min", mapUnknownDestination: "Destino desconocido", mapTram: "Tranvía", mapBus: "Autobús", mapDirection: "Dirección", mapOpenVehicle: "Detalles del vehículo", mapFollowHint: "El mapa se mantiene centrado en este vehículo", mapFollowing: "Siguiendo", mapFollow: "Seguir", mapFavoriteRemove: "Quitar de favoritos", mapFavoriteAdd: "Añadir a favoritos", mapShare: "Compartir", mapFollowingBar: "Estás siguiendo el vehículo {id}", mapFollowStop: "Detener", mapFollowLost: "El vehículo {id} ya no es visible en el mapa. Se ha dejado de seguir.", mapLinkCopied: "Enlace copiado.", mapShareFallback: "Copia este enlace: {id}", mapKindAll: "Todos", mapFindEmpty: "Introduce un número de vehículo.", mapFindNotFound: "El vehículo {id} no está ahora en el mapa.", mapFindPlaceholder: "Buscar en el mapa, p. ej. 2154", mapFindLabel: "Buscar un vehículo en el mapa", mapKindGroup: "Tipo de vehículo"
 });
 Object.assign(window.BB_TRANSLATIONS.i18n.ru, {
   uploadTitle: "Отправить фото", uploadSummaryFree: "Есть фото автобуса или трамвая? Отправьте его и помогите дополнить BUSBIB.", uploadLockedLabel: "Фото транспортного средства", uploadVehicleHint: "Номер, указанный на транспорте. Только буквы, цифры, пробелы и дефисы.", uploadPhotographerHint: "Показывается рядом с фото, например ваше имя или ник в Instagram.", uploadFileTitle: "Фото", uploadDropTitle: "Выберите фото", uploadDropHint: "или перетащите его сюда · JPEG, PNG или WebP · макс. 8 МБ", uploadChangeFile: "Выбрать другое фото", uploadConsentText: "Я сделал это фото сам или имею право им делиться, и BUSBIB может опубликовать его с моим именем.", uploadPrivacyText: "Каждое фото проверяется перед публикацией. Фото могут содержать данные о местоположении; удалите их, если не хотите ими делиться.", uploadSuccessTitle: "Спасибо!", uploadSuccessText: "Ваше фото получено. Мы проверим его и затем опубликуем.", uploadSuccessVehicle: "Ваше фото транспорта {id} получено. Мы проверим его и затем опубликуем.", uploadAnother: "Отправить ещё фото", uploadVehiclePlaceholder: "напр. 4452 или 689030", uploadOtherVehicle: "Отправить фото другого транспорта?", uploadBackToVehicle: "Назад к транспорту {id}", uploadChooseFile: "Выберите фото для отправки.", uploadWrongType: "Этот тип файла не поддерживается. Выберите фото JPEG, PNG или WebP.", uploadTooLarge: "Это фото больше 8 МБ. Выберите версию меньшего размера.", uploadVehicleInvalid: "Используйте только буквы, цифры, пробелы и дефисы (макс. 30 символов).", uploadVehicleRequired: "Введите номер транспорта.", uploadNameRequired: "Введите имя не короче 2 символов.", uploadConsentRequired: "Подтвердите, что вы можете делиться этим фото.", uploadVerifyFirst: "Дождитесь окончания проверки безопасности и попробуйте снова.", uploadInvalidFields: "Не все поля заполнены правильно. Проверьте форму.", uploadOffline: "Нет подключения к интернету. Проверьте соединение и попробуйте снова.",
-  widgetPhotoSummaryFilled: "Нажмите на фото, чтобы открыть транспорт.", widgetPhotoSummaryEmpty: "Выберите до трёх транспортных средств с фото, чтобы показать их здесь.", widgetEdit: "Изменить", widgetChooseVehicles: "Выбрать транспорт", widgetAddVehicle: "Добавить транспорт", widgetOpenVehicle: "Открыть транспорт {id}", widgetSinglePhoto: "Есть одно фото этого транспорта.", widgetRemove: "Убрать", widgetVehicleLabel: "Транспорт", photoWidgetFullAsk: "Виджет фото заполнен (три транспортных средства). Освободить место в настройках?", widgetOpenSettings: "Перейти в настройки",
+  widgetPhotoSummaryFilled: "Нажмите на фото, чтобы открыть транспорт.", widgetPhotoSummaryEmpty: "Выберите до трёх транспортных средств с фото, чтобы показать их здесь.", widgetEdit: "Изменить", widgetChooseVehicles: "Выбрать транспорт", widgetAddVehicle: "Добавить транспорт", widgetOpenVehicle: "Открыть транспорт {id}", widgetRemove: "Убрать", photoWidgetFullAsk: "Виджет фото заполнен (три транспортных средства). Освободить место в настройках?", widgetOpenSettings: "Перейти в настройки",
   termsV2Summary: "Чего ожидать от BUSBIB и чего мы ожидаем от вас.", termsV2Intro: "Эти условия действуют для всех, кто пользуется BUSBIB. Пользуясь сайтом, вы принимаете их.", termsV2AboutTitle: "О BUSBIB", termsV2AboutBody: "BUSBIB — независимый проект Анзора Салаева. Здесь можно искать автобусы, трамваи и другой общественный транспорт и следить за ним в реальном времени. BUSBIB не связан с De Lijn или другими перевозчиками и не выступает от их имени.", termsV2InfoTitle: "Точность информации", termsV2Info1: "Позиции в реальном времени и время отправления берутся из открытых источников и могут быть задержаны, неполными или неверными.", termsV2Info2: "Данные о транспорте и фото собираются тщательно, но без гарантии полноты и точности.", termsV2Info3: "Всегда планируйте поездку по официальной информации перевозчика. Информация на BUSBIB не порождает никаких прав.", termsV2UseTitle: "Допустимое использование", termsV2UseBody: "BUSBIB предназначен для личного, информационного использования. Запрещается:", termsV2Use1: "автоматически и массово запрашивать сайт или его данные либо перегружать его;", termsV2Use2: "обходить меры защиты или нарушать работу сайта;", termsV2Use3: "копировать фото без разрешения фотографа;", termsV2Use4: "использовать сайт в незаконных целях.", termsV2UseAfter: "При злоупотреблениях BUSBIB может ограничить доступ к сайту или его частям.", termsV2PhotosTitle: "Отправка фото", termsV2Photos1: "Отправляйте только фото, сделанные вами или которыми вы вправе делиться.", termsV2Photos2: "Вы остаётесь владельцем фото. Отправляя его, вы разрешаете BUSBIB показывать его на сайте с указанным именем.", termsV2Photos3: "Каждое фото сначала проверяется. BUSBIB может отклонить фото или удалить его позже.", termsV2Photos4: "Избегайте фото, на которых чётко узнаваемы люди.", termsV2Photos5: "Фото можно скачать только с разрешения фотографа.", termsV2Photos6: "Хотите удалить фото? Напишите на {email}, указав номер транспорта.", termsV2PrivacyTitle: "Конфиденциальность", termsV2Privacy1: "BUSBIB работает без учётных записей. Настройки и избранное хранятся только в браузере на вашем устройстве. Удалить их можно в Настройки › Сбросить сайт.", termsV2Privacy2: "При отправке фото мы сохраняем фото, номер транспорта и имя фотографа.", termsV2Privacy3: "Чтобы ограничить злоупотребления, действует месячный лимит загрузок. Для этого ваш IP-адрес обезличивается (хешируется); сам IP-адрес не сохраняется.", termsV2Privacy4: "Фото могут содержать данные о местоположении. Удалите их, если не хотите ими делиться.", termsV2Privacy5: "Отзывы и обращения проходят через Google Формы, на которые распространяется политика конфиденциальности Google.", termsV2ExternalTitle: "Внешние сервисы", termsV2ExternalBody: "BUSBIB использует внешние сервисы: карты OpenStreetMap и ÖPNVKarte, проверку безопасности Cloudflare при отправке фото и ссылки на соцсети, например Instagram и Facebook. На них распространяются их собственные условия и политики конфиденциальности.", termsV2LiabilityTitle: "Ответственность", termsV2LiabilityBody: "BUSBIB предоставляется «как есть». Нет гарантии, что сайт всегда доступен или работает без ошибок. BUSBIB не несёт ответственности за ущерб от использования сайта или его информации.", termsV2ChangesTitle: "Изменения и контакты", termsV2ChangesBody: "Условия могут меняться. Актуальная версия всегда на сайте. Вопросы или замечания? Напишите на {email}.", termsV2Updated: "Последнее обновление", termsV2Contact: "Связаться с нами",
   mapAgeSeconds: "{id} с назад", mapAgeMinutes: "{id} мин назад", mapUnknownDestination: "Направление неизвестно", mapTram: "Трамвай", mapBus: "Автобус", mapDirection: "Направление", mapOpenVehicle: "Данные транспорта", mapFollowHint: "Карта остаётся по центру этого транспорта", mapFollowing: "Слежение", mapFollow: "Следить", mapFavoriteRemove: "Удалить из избранного", mapFavoriteAdd: "Добавить в избранное", mapShare: "Поделиться", mapFollowingBar: "Вы следите за транспортом {id}", mapFollowStop: "Остановить", mapFollowLost: "Транспорт {id} больше не виден на карте. Слежение остановлено.", mapLinkCopied: "Ссылка скопирована.", mapShareFallback: "Скопируйте эту ссылку: {id}", mapKindAll: "Все", mapFindEmpty: "Введите номер транспорта.", mapFindNotFound: "Транспорта {id} сейчас нет на карте.", mapFindPlaceholder: "Найти на карте, напр. 2154", mapFindLabel: "Найти транспорт на карте", mapKindGroup: "Тип транспорта"
 });
@@ -3334,18 +2797,18 @@ Object.assign(window.BB_TRANSLATIONS.i18n.ru, {
 /* Ontbrekende en nog niet vertaalde teksten (kaart, favorieten, haltes in de buurt) */
 (function () {
   var x = {
-    nl: { termsSourcesButton: "Bekijk bronnen", yes: "Ja", no: "Nee", homeGtfsMapIdlePaused: "De live kaart is gepauzeerd na 8 minuten zonder activiteit. Raak de pagina aan om verder te gaan.", homeGtfsMapLoading: "Kaart wordt geladen…", homeGtfsMapError: "De live kaart kon niet worden geladen.", homeGtfsMapTitle: "Live kaart", refresh: "Vernieuwen", homeGtfsMapAria: "Kaart met alle voertuigen die nu rijden", homeGtfsMapPrompt: "Tik op Vernieuwen om de live kaart te laden.", madeBy: "Elk voertuig. Elk verhaal.", trackingStatusBanner: "Live-informatie is tijdelijk niet beschikbaar.", photoDelayBanner: "Foto's worden later online gezet dan normaal.", footerNavLabel: "Voettekst", photosLabel: "Foto's", emailLabel: "E-mail" },
-    en: { termsSourcesButton: "View sources", yes: "Yes", no: "No", homeGtfsMapIdlePaused: "The live map was paused after 8 minutes without activity. Tap the page to continue.", homeGtfsMapLoading: "Loading map…", homeGtfsMapError: "The live map could not be loaded.", homeGtfsMapTitle: "Live map", refresh: "Refresh", homeGtfsMapAria: "Map with all vehicles currently running", homeGtfsMapPrompt: "Tap Refresh to load the live map.", madeBy: "Every vehicle. Every story.", trackingStatusBanner: "Live information is temporarily unavailable.", photoDelayBanner: "Photos are being published later than usual.", footerNavLabel: "Footer", photosLabel: "Photos", emailLabel: "Email" },
-    fr: { termsSourcesButton: "Voir les sources", yes: "Oui", no: "Non", homeGtfsMapIdlePaused: "La carte en direct a été mise en pause après 8 minutes d'inactivité. Touchez la page pour continuer.", homeGtfsMapLoading: "Chargement de la carte…", homeGtfsMapError: "Impossible de charger la carte en direct.", homeGtfsMapTitle: "Carte en direct", refresh: "Actualiser", homeGtfsMapAria: "Carte de tous les véhicules en circulation", homeGtfsMapPrompt: "Touchez Actualiser pour charger la carte en direct.", madeBy: "Chaque véhicule. Chaque histoire.", trackingStatusBanner: "Les informations en direct sont temporairement indisponibles.", photoDelayBanner: "Les photos sont publiées plus tard que d'habitude.", footerNavLabel: "Pied de page", photosLabel: "Photos", emailLabel: "E-mail",
-      homeFavoritesTitle: "Mes favoris", homeFavoritesSummary: "Vos véhicules, lignes et arrêts favoris au même endroit.", favoriteVehicles: "Véhicules", favoriteLines: "Lignes", favoriteStops: "Arrêts", favoriteVehicle: "Véhicule", haltNearbyTitle: "Arrêts à proximité", haltNearbyDescription: "Ne partagez votre position que si vous voulez trouver des arrêts proches.", haltNearbyButton: "Utiliser ma position", haltNearbyLoading: "Recherche de votre position et des arrêts…", haltNearbyUnsupported: "Ce navigateur ne permet pas de partager la position.", haltNearbyDenied: "Accès à la position refusé. Vous pouvez aussi chercher un arrêt par son nom ci-dessus.", haltNearbyTimeout: "La localisation a pris trop de temps. Réessayez.", haltNearbyPositionError: "Votre position n'a pas pu être déterminée. Vérifiez les réglages de votre appareil.", haltNearbyFailed: "Impossible de charger les arrêts proches. Réessayez plus tard.", haltNearbyNone: "Aucun arrêt trouvé dans un rayon de 2,5 km.", haltNearbyShow: "Voir l'arrêt", haltNearbyRealtime: "Départ en direct", haltNearbyNoDepartures: "Aucun départ en direct connu.", haltNearbyUnavailable: "Les départs en direct sont temporairement indisponibles.", haltNearbyRealtimeError: "Arrêts trouvés, mais les départs en direct sont indisponibles.", favoriteLineUnavailable: "Cette ligne ne figure plus dans les horaires actuels." },
-    de: { termsSourcesButton: "Quellen ansehen", yes: "Ja", no: "Nein", homeGtfsMapIdlePaused: "Die Live-Karte wurde nach 8 Minuten ohne Aktivität pausiert. Tippe auf die Seite, um fortzufahren.", homeGtfsMapLoading: "Karte wird geladen…", homeGtfsMapError: "Die Live-Karte konnte nicht geladen werden.", homeGtfsMapTitle: "Live-Karte", refresh: "Aktualisieren", homeGtfsMapAria: "Karte mit allen Fahrzeugen, die gerade fahren", homeGtfsMapPrompt: "Tippe auf Aktualisieren, um die Live-Karte zu laden.", madeBy: "Jedes Fahrzeug. Jede Geschichte.", trackingStatusBanner: "Live-Informationen sind vorübergehend nicht verfügbar.", photoDelayBanner: "Fotos werden später als üblich veröffentlicht.", footerNavLabel: "Fußzeile", photosLabel: "Fotos", emailLabel: "E-Mail",
-      homeFavoritesTitle: "Meine Favoriten", homeFavoritesSummary: "Deine Lieblingsfahrzeuge, -linien und -haltestellen an einem Ort.", favoriteVehicles: "Fahrzeuge", favoriteLines: "Linien", favoriteStops: "Haltestellen", favoriteVehicle: "Fahrzeug", haltNearbyTitle: "Haltestellen in der Nähe", haltNearbyDescription: "Teile deinen Standort nur, wenn du Haltestellen in der Nähe suchen möchtest.", haltNearbyButton: "Meinen Standort verwenden", haltNearbyLoading: "Standort und Haltestellen werden gesucht…", haltNearbyUnsupported: "Dieser Browser unterstützt keine Standortfreigabe.", haltNearbyDenied: "Standortzugriff verweigert. Du kannst Haltestellen auch oben nach Namen suchen.", haltNearbyTimeout: "Die Standortbestimmung hat zu lange gedauert. Bitte versuche es erneut.", haltNearbyPositionError: "Dein Standort konnte nicht bestimmt werden. Prüfe die Einstellungen deines Geräts.", haltNearbyFailed: "Haltestellen in der Nähe konnten nicht geladen werden. Versuche es später erneut.", haltNearbyNone: "Keine Haltestellen im Umkreis von 2,5 km gefunden.", haltNearbyShow: "Haltestelle ansehen", haltNearbyRealtime: "Live-Abfahrt", haltNearbyNoDepartures: "Keine aktuellen Abfahrten bekannt.", haltNearbyUnavailable: "Live-Abfahrten sind vorübergehend nicht verfügbar.", haltNearbyRealtimeError: "Haltestellen gefunden, aber Live-Abfahrten sind nicht verfügbar.", favoriteLineUnavailable: "Diese Linie ist nicht mehr im aktuellen Fahrplan." },
-    pl: { termsSourcesButton: "Zobacz źródła", yes: "Tak", no: "Nie", homeGtfsMapIdlePaused: "Mapa na żywo została wstrzymana po 8 minutach bezczynności. Dotknij strony, aby kontynuować.", homeGtfsMapLoading: "Ładowanie mapy…", homeGtfsMapError: "Nie udało się załadować mapy na żywo.", homeGtfsMapTitle: "Mapa na żywo", refresh: "Odśwież", homeGtfsMapAria: "Mapa wszystkich kursujących teraz pojazdów", homeGtfsMapPrompt: "Dotknij Odśwież, aby załadować mapę na żywo.", madeBy: "Każdy pojazd. Każda historia.", trackingStatusBanner: "Informacje na żywo są chwilowo niedostępne.", photoDelayBanner: "Zdjęcia są publikowane później niż zwykle.", footerNavLabel: "Stopka", photosLabel: "Zdjęcia", emailLabel: "E-mail",
-      homeFavoritesTitle: "Moje ulubione", homeFavoritesSummary: "Twoje ulubione pojazdy, linie i przystanki w jednym miejscu.", favoriteVehicles: "Pojazdy", favoriteLines: "Linie", favoriteStops: "Przystanki", favoriteVehicle: "Pojazd", haltNearbyTitle: "Przystanki w pobliżu", haltNearbyDescription: "Udostępniaj lokalizację tylko wtedy, gdy chcesz znaleźć pobliskie przystanki.", haltNearbyButton: "Użyj mojej lokalizacji", haltNearbyLoading: "Ustalanie lokalizacji i przystanków…", haltNearbyUnsupported: "Ta przeglądarka nie obsługuje udostępniania lokalizacji.", haltNearbyDenied: "Odmówiono dostępu do lokalizacji. Możesz też wyszukać przystanek po nazwie powyżej.", haltNearbyTimeout: "Ustalanie lokalizacji trwało zbyt długo. Spróbuj ponownie.", haltNearbyPositionError: "Nie udało się ustalić Twojej lokalizacji. Sprawdź ustawienia urządzenia.", haltNearbyFailed: "Nie udało się załadować pobliskich przystanków. Spróbuj później.", haltNearbyNone: "Nie znaleziono przystanków w promieniu 2,5 km.", haltNearbyShow: "Zobacz przystanek", haltNearbyRealtime: "Odjazd na żywo", haltNearbyNoDepartures: "Brak aktualnych odjazdów.", haltNearbyUnavailable: "Odjazdy na żywo są chwilowo niedostępne.", haltNearbyRealtimeError: "Znaleziono przystanki, ale odjazdy na żywo są niedostępne.", favoriteLineUnavailable: "Tej linii nie ma już w aktualnym rozkładzie jazdy." },
-    es: { termsSourcesButton: "Ver fuentes", yes: "Sí", no: "No", homeGtfsMapIdlePaused: "El mapa en vivo se pausó tras 8 minutos sin actividad. Toca la página para continuar.", homeGtfsMapLoading: "Cargando mapa…", homeGtfsMapError: "No se pudo cargar el mapa en vivo.", homeGtfsMapTitle: "Mapa en vivo", refresh: "Actualizar", homeGtfsMapAria: "Mapa con todos los vehículos que circulan ahora", homeGtfsMapPrompt: "Toca Actualizar para cargar el mapa en vivo.", madeBy: "Cada vehículo. Cada historia.", trackingStatusBanner: "La información en vivo no está disponible temporalmente.", photoDelayBanner: "Las fotos se publican más tarde de lo habitual.", footerNavLabel: "Pie de página", photosLabel: "Fotos", emailLabel: "Correo electrónico",
-      homeFavoritesTitle: "Mis favoritos", homeFavoritesSummary: "Tus vehículos, líneas y paradas favoritos en un solo lugar.", favoriteVehicles: "Vehículos", favoriteLines: "Líneas", favoriteStops: "Paradas", favoriteVehicle: "Vehículo", haltNearbyTitle: "Paradas cercanas", haltNearbyDescription: "Comparte tu ubicación solo cuando quieras buscar paradas cercanas.", haltNearbyButton: "Usar mi ubicación", haltNearbyLoading: "Buscando tu ubicación y las paradas…", haltNearbyUnsupported: "Este navegador no permite compartir la ubicación.", haltNearbyDenied: "Acceso a la ubicación denegado. También puedes buscar paradas por nombre arriba.", haltNearbyTimeout: "Determinar la ubicación tardó demasiado. Inténtalo de nuevo.", haltNearbyPositionError: "No se pudo determinar tu ubicación. Revisa los ajustes del dispositivo.", haltNearbyFailed: "No se pudieron cargar las paradas cercanas. Inténtalo más tarde.", haltNearbyNone: "No se encontraron paradas en un radio de 2,5 km.", haltNearbyShow: "Ver parada", haltNearbyRealtime: "Salida en vivo", haltNearbyNoDepartures: "No hay salidas actuales.", haltNearbyUnavailable: "Las salidas en vivo no están disponibles temporalmente.", haltNearbyRealtimeError: "Se encontraron paradas, pero las salidas en vivo no están disponibles.", favoriteLineUnavailable: "Esta línea ya no figura en el horario actual." },
-    ru: { termsSourcesButton: "Источники", yes: "Да", no: "Нет", homeGtfsMapIdlePaused: "Карта онлайн приостановлена после 8 минут бездействия. Коснитесь страницы, чтобы продолжить.", homeGtfsMapLoading: "Загрузка карты…", homeGtfsMapError: "Не удалось загрузить карту онлайн.", homeGtfsMapTitle: "Карта онлайн", refresh: "Обновить", homeGtfsMapAria: "Карта всех транспортных средств на линии", homeGtfsMapPrompt: "Нажмите «Обновить», чтобы загрузить карту онлайн.", madeBy: "Каждый транспорт. Каждая история.", trackingStatusBanner: "Онлайн-информация временно недоступна.", photoDelayBanner: "Фото публикуются позже обычного.", footerNavLabel: "Нижний колонтитул", photosLabel: "Фото", emailLabel: "Эл. почта",
-      homeFavoritesTitle: "Моё избранное", homeFavoritesSummary: "Избранные транспортные средства, линии и остановки в одном месте.", favoriteVehicles: "Транспорт", favoriteLines: "Линии", favoriteStops: "Остановки", favoriteVehicle: "Транспорт", haltNearbyTitle: "Остановки рядом", haltNearbyDescription: "Делитесь местоположением, только если хотите найти ближайшие остановки.", haltNearbyButton: "Использовать моё местоположение", haltNearbyLoading: "Определяем местоположение и ищем остановки…", haltNearbyUnsupported: "Этот браузер не поддерживает передачу местоположения.", haltNearbyDenied: "Доступ к местоположению запрещён. Остановку можно найти по названию выше.", haltNearbyTimeout: "Определение местоположения заняло слишком много времени. Попробуйте ещё раз.", haltNearbyPositionError: "Не удалось определить местоположение. Проверьте настройки устройства.", haltNearbyFailed: "Не удалось загрузить ближайшие остановки. Попробуйте позже.", haltNearbyNone: "В радиусе 2,5 км остановок не найдено.", haltNearbyShow: "Открыть остановку", haltNearbyRealtime: "Отправление онлайн", haltNearbyNoDepartures: "Актуальных отправлений нет.", haltNearbyUnavailable: "Отправления онлайн временно недоступны.", haltNearbyRealtimeError: "Остановки найдены, но отправления онлайн недоступны.", favoriteLineUnavailable: "Этой линии больше нет в действующем расписании." }
+    nl: { termsSourcesButton: "Bekijk bronnen", yes: "Ja", no: "Nee", homeGtfsMapIdlePaused: "De live kaart is gepauzeerd na 8 minuten zonder activiteit. Raak de pagina aan om verder te gaan.", homeGtfsMapLoading: "Kaart wordt geladen…", homeGtfsMapError: "De live kaart kon niet worden geladen.", homeGtfsMapTitle: "Live kaart", refresh: "Vernieuwen", homeGtfsMapAria: "Kaart met alle voertuigen die nu rijden", homeGtfsMapPrompt: "Tik op Vernieuwen om de live kaart te laden.", trackingStatusBanner: "Live-informatie is tijdelijk niet beschikbaar.", photoDelayBanner: "Foto's worden later online gezet dan normaal.", footerNavLabel: "Voettekst", photosLabel: "Foto's", emailLabel: "E-mail" },
+    en: { termsSourcesButton: "View sources", yes: "Yes", no: "No", homeGtfsMapIdlePaused: "The live map was paused after 8 minutes without activity. Tap the page to continue.", homeGtfsMapLoading: "Loading map…", homeGtfsMapError: "The live map could not be loaded.", homeGtfsMapTitle: "Live map", refresh: "Refresh", homeGtfsMapAria: "Map with all vehicles currently running", homeGtfsMapPrompt: "Tap Refresh to load the live map.", trackingStatusBanner: "Live information is temporarily unavailable.", photoDelayBanner: "Photos are being published later than usual.", footerNavLabel: "Footer", photosLabel: "Photos", emailLabel: "Email" },
+    fr: { termsSourcesButton: "Voir les sources", yes: "Oui", no: "Non", homeGtfsMapIdlePaused: "La carte en direct a été mise en pause après 8 minutes d'inactivité. Touchez la page pour continuer.", homeGtfsMapLoading: "Chargement de la carte…", homeGtfsMapError: "Impossible de charger la carte en direct.", homeGtfsMapTitle: "Carte en direct", refresh: "Actualiser", homeGtfsMapAria: "Carte de tous les véhicules en circulation", homeGtfsMapPrompt: "Touchez Actualiser pour charger la carte en direct.", trackingStatusBanner: "Les informations en direct sont temporairement indisponibles.", photoDelayBanner: "Les photos sont publiées plus tard que d'habitude.", footerNavLabel: "Pied de page", photosLabel: "Photos", emailLabel: "E-mail",
+      homeFavoritesTitle: "Mes favoris", homeFavoritesSummary: "Vos véhicules, lignes et arrêts favoris au même endroit.", favoriteVehicles: "Véhicules", favoriteVehicle: "Véhicule", haltNearbyTitle: "Arrêts à proximité", haltNearbyDescription: "Ne partagez votre position que si vous voulez trouver des arrêts proches.", haltNearbyButton: "Utiliser ma position", haltNearbyLoading: "Recherche de votre position et des arrêts…", haltNearbyUnsupported: "Ce navigateur ne permet pas de partager la position.", haltNearbyDenied: "Accès à la position refusé. Vous pouvez aussi chercher un arrêt par son nom ci-dessus.", haltNearbyTimeout: "La localisation a pris trop de temps. Réessayez.", haltNearbyPositionError: "Votre position n'a pas pu être déterminée. Vérifiez les réglages de votre appareil.", haltNearbyFailed: "Impossible de charger les arrêts proches. Réessayez plus tard.", haltNearbyNone: "Aucun arrêt trouvé dans un rayon de 2,5 km.", haltNearbyShow: "Voir l'arrêt", haltNearbyRealtime: "Départ en direct", haltNearbyNoDepartures: "Aucun départ en direct connu.", haltNearbyUnavailable: "Les départs en direct sont temporairement indisponibles.", haltNearbyRealtimeError: "Arrêts trouvés, mais les départs en direct sont indisponibles.", favoriteLineUnavailable: "Cette ligne ne figure plus dans les horaires actuels." },
+    de: { termsSourcesButton: "Quellen ansehen", yes: "Ja", no: "Nein", homeGtfsMapIdlePaused: "Die Live-Karte wurde nach 8 Minuten ohne Aktivität pausiert. Tippe auf die Seite, um fortzufahren.", homeGtfsMapLoading: "Karte wird geladen…", homeGtfsMapError: "Die Live-Karte konnte nicht geladen werden.", homeGtfsMapTitle: "Live-Karte", refresh: "Aktualisieren", homeGtfsMapAria: "Karte mit allen Fahrzeugen, die gerade fahren", homeGtfsMapPrompt: "Tippe auf Aktualisieren, um die Live-Karte zu laden.", trackingStatusBanner: "Live-Informationen sind vorübergehend nicht verfügbar.", photoDelayBanner: "Fotos werden später als üblich veröffentlicht.", footerNavLabel: "Fußzeile", photosLabel: "Fotos", emailLabel: "E-Mail",
+      homeFavoritesTitle: "Meine Favoriten", homeFavoritesSummary: "Deine Lieblingsfahrzeuge, -linien und -haltestellen an einem Ort.", favoriteVehicles: "Fahrzeuge", favoriteVehicle: "Fahrzeug", haltNearbyTitle: "Haltestellen in der Nähe", haltNearbyDescription: "Teile deinen Standort nur, wenn du Haltestellen in der Nähe suchen möchtest.", haltNearbyButton: "Meinen Standort verwenden", haltNearbyLoading: "Standort und Haltestellen werden gesucht…", haltNearbyUnsupported: "Dieser Browser unterstützt keine Standortfreigabe.", haltNearbyDenied: "Standortzugriff verweigert. Du kannst Haltestellen auch oben nach Namen suchen.", haltNearbyTimeout: "Die Standortbestimmung hat zu lange gedauert. Bitte versuche es erneut.", haltNearbyPositionError: "Dein Standort konnte nicht bestimmt werden. Prüfe die Einstellungen deines Geräts.", haltNearbyFailed: "Haltestellen in der Nähe konnten nicht geladen werden. Versuche es später erneut.", haltNearbyNone: "Keine Haltestellen im Umkreis von 2,5 km gefunden.", haltNearbyShow: "Haltestelle ansehen", haltNearbyRealtime: "Live-Abfahrt", haltNearbyNoDepartures: "Keine aktuellen Abfahrten bekannt.", haltNearbyUnavailable: "Live-Abfahrten sind vorübergehend nicht verfügbar.", haltNearbyRealtimeError: "Haltestellen gefunden, aber Live-Abfahrten sind nicht verfügbar.", favoriteLineUnavailable: "Diese Linie ist nicht mehr im aktuellen Fahrplan." },
+    pl: { termsSourcesButton: "Zobacz źródła", yes: "Tak", no: "Nie", homeGtfsMapIdlePaused: "Mapa na żywo została wstrzymana po 8 minutach bezczynności. Dotknij strony, aby kontynuować.", homeGtfsMapLoading: "Ładowanie mapy…", homeGtfsMapError: "Nie udało się załadować mapy na żywo.", homeGtfsMapTitle: "Mapa na żywo", refresh: "Odśwież", homeGtfsMapAria: "Mapa wszystkich kursujących teraz pojazdów", homeGtfsMapPrompt: "Dotknij Odśwież, aby załadować mapę na żywo.", trackingStatusBanner: "Informacje na żywo są chwilowo niedostępne.", photoDelayBanner: "Zdjęcia są publikowane później niż zwykle.", footerNavLabel: "Stopka", photosLabel: "Zdjęcia", emailLabel: "E-mail",
+      homeFavoritesTitle: "Moje ulubione", homeFavoritesSummary: "Twoje ulubione pojazdy, linie i przystanki w jednym miejscu.", favoriteVehicles: "Pojazdy", favoriteVehicle: "Pojazd", haltNearbyTitle: "Przystanki w pobliżu", haltNearbyDescription: "Udostępniaj lokalizację tylko wtedy, gdy chcesz znaleźć pobliskie przystanki.", haltNearbyButton: "Użyj mojej lokalizacji", haltNearbyLoading: "Ustalanie lokalizacji i przystanków…", haltNearbyUnsupported: "Ta przeglądarka nie obsługuje udostępniania lokalizacji.", haltNearbyDenied: "Odmówiono dostępu do lokalizacji. Możesz też wyszukać przystanek po nazwie powyżej.", haltNearbyTimeout: "Ustalanie lokalizacji trwało zbyt długo. Spróbuj ponownie.", haltNearbyPositionError: "Nie udało się ustalić Twojej lokalizacji. Sprawdź ustawienia urządzenia.", haltNearbyFailed: "Nie udało się załadować pobliskich przystanków. Spróbuj później.", haltNearbyNone: "Nie znaleziono przystanków w promieniu 2,5 km.", haltNearbyShow: "Zobacz przystanek", haltNearbyRealtime: "Odjazd na żywo", haltNearbyNoDepartures: "Brak aktualnych odjazdów.", haltNearbyUnavailable: "Odjazdy na żywo są chwilowo niedostępne.", haltNearbyRealtimeError: "Znaleziono przystanki, ale odjazdy na żywo są niedostępne.", favoriteLineUnavailable: "Tej linii nie ma już w aktualnym rozkładzie jazdy." },
+    es: { termsSourcesButton: "Ver fuentes", yes: "Sí", no: "No", homeGtfsMapIdlePaused: "El mapa en vivo se pausó tras 8 minutos sin actividad. Toca la página para continuar.", homeGtfsMapLoading: "Cargando mapa…", homeGtfsMapError: "No se pudo cargar el mapa en vivo.", homeGtfsMapTitle: "Mapa en vivo", refresh: "Actualizar", homeGtfsMapAria: "Mapa con todos los vehículos que circulan ahora", homeGtfsMapPrompt: "Toca Actualizar para cargar el mapa en vivo.", trackingStatusBanner: "La información en vivo no está disponible temporalmente.", photoDelayBanner: "Las fotos se publican más tarde de lo habitual.", footerNavLabel: "Pie de página", photosLabel: "Fotos", emailLabel: "Correo electrónico",
+      homeFavoritesTitle: "Mis favoritos", homeFavoritesSummary: "Tus vehículos, líneas y paradas favoritos en un solo lugar.", favoriteVehicles: "Vehículos", favoriteVehicle: "Vehículo", haltNearbyTitle: "Paradas cercanas", haltNearbyDescription: "Comparte tu ubicación solo cuando quieras buscar paradas cercanas.", haltNearbyButton: "Usar mi ubicación", haltNearbyLoading: "Buscando tu ubicación y las paradas…", haltNearbyUnsupported: "Este navegador no permite compartir la ubicación.", haltNearbyDenied: "Acceso a la ubicación denegado. También puedes buscar paradas por nombre arriba.", haltNearbyTimeout: "Determinar la ubicación tardó demasiado. Inténtalo de nuevo.", haltNearbyPositionError: "No se pudo determinar tu ubicación. Revisa los ajustes del dispositivo.", haltNearbyFailed: "No se pudieron cargar las paradas cercanas. Inténtalo más tarde.", haltNearbyNone: "No se encontraron paradas en un radio de 2,5 km.", haltNearbyShow: "Ver parada", haltNearbyRealtime: "Salida en vivo", haltNearbyNoDepartures: "No hay salidas actuales.", haltNearbyUnavailable: "Las salidas en vivo no están disponibles temporalmente.", haltNearbyRealtimeError: "Se encontraron paradas, pero las salidas en vivo no están disponibles.", favoriteLineUnavailable: "Esta línea ya no figura en el horario actual." },
+    ru: { termsSourcesButton: "Источники", yes: "Да", no: "Нет", homeGtfsMapIdlePaused: "Карта онлайн приостановлена после 8 минут бездействия. Коснитесь страницы, чтобы продолжить.", homeGtfsMapLoading: "Загрузка карты…", homeGtfsMapError: "Не удалось загрузить карту онлайн.", homeGtfsMapTitle: "Карта онлайн", refresh: "Обновить", homeGtfsMapAria: "Карта всех транспортных средств на линии", homeGtfsMapPrompt: "Нажмите «Обновить», чтобы загрузить карту онлайн.", trackingStatusBanner: "Онлайн-информация временно недоступна.", photoDelayBanner: "Фото публикуются позже обычного.", footerNavLabel: "Нижний колонтитул", photosLabel: "Фото", emailLabel: "Эл. почта",
+      homeFavoritesTitle: "Моё избранное", homeFavoritesSummary: "Избранные транспортные средства, линии и остановки в одном месте.", favoriteVehicles: "Транспорт", favoriteVehicle: "Транспорт", haltNearbyTitle: "Остановки рядом", haltNearbyDescription: "Делитесь местоположением, только если хотите найти ближайшие остановки.", haltNearbyButton: "Использовать моё местоположение", haltNearbyLoading: "Определяем местоположение и ищем остановки…", haltNearbyUnsupported: "Этот браузер не поддерживает передачу местоположения.", haltNearbyDenied: "Доступ к местоположению запрещён. Остановку можно найти по названию выше.", haltNearbyTimeout: "Определение местоположения заняло слишком много времени. Попробуйте ещё раз.", haltNearbyPositionError: "Не удалось определить местоположение. Проверьте настройки устройства.", haltNearbyFailed: "Не удалось загрузить ближайшие остановки. Попробуйте позже.", haltNearbyNone: "В радиусе 2,5 км остановок не найдено.", haltNearbyShow: "Открыть остановку", haltNearbyRealtime: "Отправление онлайн", haltNearbyNoDepartures: "Актуальных отправлений нет.", haltNearbyUnavailable: "Отправления онлайн временно недоступны.", haltNearbyRealtimeError: "Остановки найдены, но отправления онлайн недоступны.", favoriteLineUnavailable: "Этой линии больше нет в действующем расписании." }
   };
   Object.keys(x).forEach(function (l) { if (window.BB_TRANSLATIONS.i18n[l]) Object.assign(window.BB_TRANSLATIONS.i18n[l], x[l]); });
 })();
@@ -3428,25 +2891,25 @@ Object.assign(window.BB_TRANSLATIONS.i18n.en, { settingsRealtime: "Real-time" })
 })();
 (function () {
   var p = {
-    nl: { menuQuickTitle: "Snel naar", menuTileLineText: "Lijnen en voertuigen", menuTileStopText: "Vertrekken per halte", menuTilePhotoText: "Help de databank", menuTileSettingsText: "Thema, kaart en taal", menuMoreTitle: "Meer" },
-    en: { menuQuickTitle: "Go to", menuTileLineText: "Lines and vehicles", menuTileStopText: "Departures per stop", menuTilePhotoText: "Help the database", menuTileSettingsText: "Theme, map and language", menuMoreTitle: "More" },
-    fr: { menuQuickTitle: "Accès rapide", menuTileLineText: "Lignes et véhicules", menuTileStopText: "Départs par arrêt", menuTilePhotoText: "Aidez la base de données", menuTileSettingsText: "Thème, carte et langue", menuMoreTitle: "Plus" },
-    de: { menuQuickTitle: "Schnellzugriff", menuTileLineText: "Linien und Fahrzeuge", menuTileStopText: "Abfahrten je Haltestelle", menuTilePhotoText: "Hilf der Datenbank", menuTileSettingsText: "Design, Karte und Sprache", menuMoreTitle: "Mehr" },
-    pl: { menuQuickTitle: "Szybki dostęp", menuTileLineText: "Linie i pojazdy", menuTileStopText: "Odjazdy z przystanku", menuTilePhotoText: "Pomóż bazie danych", menuTileSettingsText: "Motyw, mapa i język", menuMoreTitle: "Więcej" },
-    es: { menuQuickTitle: "Acceso rápido", menuTileLineText: "Líneas y vehículos", menuTileStopText: "Salidas por parada", menuTilePhotoText: "Ayuda a la base de datos", menuTileSettingsText: "Tema, mapa e idioma", menuMoreTitle: "Más" },
-    ru: { menuQuickTitle: "Быстрый доступ", menuTileLineText: "Линии и транспорт", menuTileStopText: "Отправления по остановке", menuTilePhotoText: "Помогите базе данных", menuTileSettingsText: "Тема, карта и язык", menuMoreTitle: "Ещё" }
+    nl: { menuQuickTitle: "Snel naar", menuTilePhotoText: "Help de databank", menuTileSettingsText: "Thema, kaart en taal", menuMoreTitle: "Meer" },
+    en: { menuQuickTitle: "Go to", menuTilePhotoText: "Help the database", menuTileSettingsText: "Theme, map and language", menuMoreTitle: "More" },
+    fr: { menuQuickTitle: "Accès rapide", menuTilePhotoText: "Aidez la base de données", menuTileSettingsText: "Thème, carte et langue", menuMoreTitle: "Plus" },
+    de: { menuQuickTitle: "Schnellzugriff", menuTilePhotoText: "Hilf der Datenbank", menuTileSettingsText: "Design, Karte und Sprache", menuMoreTitle: "Mehr" },
+    pl: { menuQuickTitle: "Szybki dostęp", menuTilePhotoText: "Pomóż bazie danych", menuTileSettingsText: "Motyw, mapa i język", menuMoreTitle: "Więcej" },
+    es: { menuQuickTitle: "Acceso rápido", menuTilePhotoText: "Ayuda a la base de datos", menuTileSettingsText: "Tema, mapa e idioma", menuMoreTitle: "Más" },
+    ru: { menuQuickTitle: "Быстрый доступ", menuTilePhotoText: "Помогите базе данных", menuTileSettingsText: "Тема, карта и язык", menuMoreTitle: "Ещё" }
   };
   Object.keys(p).forEach(function (l) { if (window.BB_TRANSLATIONS.i18n[l]) Object.assign(window.BB_TRANSLATIONS.i18n[l], p[l]); });
 })();
 (function () {
   var p = {
-    nl: { liveNowTitle: "Nu live onderweg", heroLive: "voertuigen" },
-    en: { liveNowTitle: "Live right now", heroLive: "vehicles" },
-    fr: { liveNowTitle: "En circulation", heroLive: "véhicules" },
-    de: { liveNowTitle: "Jetzt live unterwegs", heroLive: "Fahrzeuge" },
-    pl: { liveNowTitle: "Teraz na trasie", heroLive: "pojazdów" },
-    es: { liveNowTitle: "En circulación ahora", heroLive: "vehículos" },
-    ru: { liveNowTitle: "Сейчас на линии", heroLive: "единиц транспорта" }
+    nl: { liveNowTitle: "Nu live onderweg" },
+    en: { liveNowTitle: "Live right now" },
+    fr: { liveNowTitle: "En circulation" },
+    de: { liveNowTitle: "Jetzt live unterwegs" },
+    pl: { liveNowTitle: "Teraz na trasie" },
+    es: { liveNowTitle: "En circulación ahora" },
+    ru: { liveNowTitle: "Сейчас на линии" }
   };
   Object.keys(p).forEach(function (l) { if (window.BB_TRANSLATIONS.i18n[l]) Object.assign(window.BB_TRANSLATIONS.i18n[l], p[l]); });
 })();
@@ -3615,4 +3078,88 @@ Object.assign(window.BB_TRANSLATIONS.i18n.en, { settingsRealtime: "Real-time" })
   Object.assign(i18n.pl || (i18n.pl = {}), {"weatherRainCondition": "Deszcz"});
   Object.assign(i18n.es || (i18n.es = {}), {"weatherRainCondition": "Lluvia"});
   Object.assign(i18n.ru || (i18n.ru = {}), {"weatherRainCondition": "Дождь"});
+})();
+
+// Statusmeldingen
+(function () {
+  const i18n = window.BB_TRANSLATIONS.i18n;
+  Object.assign(i18n.nl || (i18n.nl = {}), {"updateReady": "Er is een nieuwe versie van BUSBIB.", "updateNow": "Vernieuwen", "offlineBanner": "Je bent offline. Je ziet de laatst geladen gegevens.", "onlineBanner": "Je bent weer online."});
+  Object.assign(i18n.fr || (i18n.fr = {}), {"updateReady": "Une nouvelle version de BUSBIB est disponible.", "updateNow": "Actualiser", "offlineBanner": "Vous êtes hors ligne. Vous voyez les dernières données chargées.", "onlineBanner": "Vous êtes de nouveau en ligne."});
+  Object.assign(i18n.en || (i18n.en = {}), {"updateReady": "A new version of BUSBIB is ready.", "updateNow": "Refresh", "offlineBanner": "You're offline. You're seeing the last loaded data.", "onlineBanner": "You're back online."});
+  Object.assign(i18n.de || (i18n.de = {}), {"updateReady": "Eine neue Version von BUSBIB ist da.", "updateNow": "Aktualisieren", "offlineBanner": "Du bist offline. Du siehst die zuletzt geladenen Daten.", "onlineBanner": "Du bist wieder online."});
+  Object.assign(i18n.pl || (i18n.pl = {}), {"updateReady": "Dostępna jest nowa wersja BUSBIB.", "updateNow": "Odśwież", "offlineBanner": "Jesteś offline. Widzisz ostatnio wczytane dane.", "onlineBanner": "Znów jesteś online."});
+  Object.assign(i18n.es || (i18n.es = {}), {"updateReady": "Hay una nueva versión de BUSBIB.", "updateNow": "Actualizar", "offlineBanner": "Estás sin conexión. Ves los últimos datos cargados.", "onlineBanner": "Vuelves a estar en línea."});
+  Object.assign(i18n.ru || (i18n.ru = {}), {"updateReady": "Доступна новая версия BUSBIB.", "updateNow": "Обновить", "offlineBanner": "Вы офлайн. Показаны последние загруженные данные.", "onlineBanner": "Вы снова онлайн."});
+})();
+
+// Realtime: geen live positie
+(function () {
+  const i18n = window.BB_TRANSLATIONS.i18n;
+  Object.assign(i18n.nl || (i18n.nl = {}), {"rtOfflineTitle": "Nu niet live", "rtOfflineTextTracker": "Voertuig {id} geeft nu geen positie door. Bekijk het eventueel in de officiële tracker hieronder.", "rtOfflineText": "Dit voertuig geeft nu geen positie door."});
+  Object.assign(i18n.fr || (i18n.fr = {}), {"rtOfflineTitle": "Pas en direct", "rtOfflineTextTracker": "Le véhicule {id} ne transmet pas sa position. Consultez éventuellement le suivi officiel ci-dessous.", "rtOfflineText": "Ce véhicule ne transmet pas sa position."});
+  Object.assign(i18n.en || (i18n.en = {}), {"rtOfflineTitle": "Not live right now", "rtOfflineTextTracker": "Vehicle {id} isn't sharing its position right now. You can check the official tracker below.", "rtOfflineText": "This vehicle isn't sharing its position right now."});
+  Object.assign(i18n.de || (i18n.de = {}), {"rtOfflineTitle": "Gerade nicht live", "rtOfflineTextTracker": "Fahrzeug {id} sendet gerade keine Position. Schau ggf. im offiziellen Tracker unten nach.", "rtOfflineText": "Dieses Fahrzeug sendet gerade keine Position."});
+  Object.assign(i18n.pl || (i18n.pl = {}), {"rtOfflineTitle": "Teraz nie na żywo", "rtOfflineTextTracker": "Pojazd {id} nie przesyła teraz pozycji. Sprawdź oficjalny tracker poniżej.", "rtOfflineText": "Ten pojazd nie przesyła teraz pozycji."});
+  Object.assign(i18n.es || (i18n.es = {}), {"rtOfflineTitle": "Ahora no en directo", "rtOfflineTextTracker": "El vehículo {id} no envía su posición ahora. Puedes consultar el seguimiento oficial abajo.", "rtOfflineText": "Este vehículo no envía su posición ahora."});
+  Object.assign(i18n.ru || (i18n.ru = {}), {"rtOfflineTitle": "Сейчас не в сети", "rtOfflineTextTracker": "Транспорт {id} сейчас не передаёт позицию. Проверьте официальный трекер ниже.", "rtOfflineText": "Этот транспорт сейчас не передаёт позицию."});
+})();
+
+// Zoekpagina en PDF
+(function () {
+  const i18n = window.BB_TRANSLATIONS.i18n;
+  Object.assign(i18n.nl || (i18n.nl = {}), {"searchOwner": "Eigenaar", "searchModel": "Model", "searchOwners": "Eigenaars", "searchModels": "Modellen", "searchVehiclesTitle": "Voertuigen", "searchVehicles": "voertuigen", "searchInService": "in dienst", "searchOutOfService": "uit dienst", "searchActiveCount": "{n} in dienst", "searchSince": "In dienst", "searchRetired": "Uit dienst", "searchShowRetired": "Uit dienst tonen", "searchDownloadPdf": "PDF-lijst downloaden", "searchBack": "Alle zoekresultaten", "searchResultsFor": "Zoekresultaten", "searchHits": "resultaten", "searchAll": "Alles", "searchNothing": "Niets gevonden", "searchNothingHelp": "Probeer een voertuignummer, nummerplaat, eigenaar of model.", "pdfVehicle": "PDF-fiche", "pdfVehicleKicker": "VOERTUIGFICHE", "pdfPage": "pagina", "pdfExported": "Geëxporteerd op", "pdfDetails": "Gegevens", "pdfColVehicle": "Voertuig", "pdfColType": "Type", "pdfColPlate": "Nummerplaat", "pdfFailed": "De PDF kon niet gemaakt worden."});
+  Object.assign(i18n.fr || (i18n.fr = {}), {"searchOwner": "Propriétaire", "searchModel": "Modèle", "searchOwners": "Propriétaires", "searchModels": "Modèles", "searchVehiclesTitle": "Véhicules", "searchVehicles": "véhicules", "searchInService": "en service", "searchOutOfService": "hors service", "searchActiveCount": "{n} en service", "searchSince": "En service", "searchRetired": "Hors service", "searchShowRetired": "Afficher hors service", "searchDownloadPdf": "Télécharger la liste PDF", "searchBack": "Tous les résultats", "searchResultsFor": "Résultats", "searchHits": "résultats", "searchAll": "Tout", "searchNothing": "Aucun résultat", "searchNothingHelp": "Essayez un numéro, une plaque, un propriétaire ou un modèle.", "pdfVehicle": "Fiche PDF", "pdfVehicleKicker": "FICHE VÉHICULE", "pdfPage": "page", "pdfExported": "Exporté le", "pdfDetails": "Données", "pdfColVehicle": "Véhicule", "pdfColType": "Type", "pdfColPlate": "Plaque", "pdfFailed": "Impossible de créer le PDF."});
+  Object.assign(i18n.en || (i18n.en = {}), {"searchOwner": "Owner", "searchModel": "Model", "searchOwners": "Owners", "searchModels": "Models", "searchVehiclesTitle": "Vehicles", "searchVehicles": "vehicles", "searchInService": "in service", "searchOutOfService": "withdrawn", "searchActiveCount": "{n} in service", "searchSince": "In service", "searchRetired": "Withdrawn", "searchShowRetired": "Show withdrawn", "searchDownloadPdf": "Download PDF list", "searchBack": "All search results", "searchResultsFor": "Search results", "searchHits": "results", "searchAll": "All", "searchNothing": "Nothing found", "searchNothingHelp": "Try a fleet number, licence plate, owner or model.", "pdfVehicle": "PDF sheet", "pdfVehicleKicker": "VEHICLE SHEET", "pdfPage": "page", "pdfExported": "Exported on", "pdfDetails": "Details", "pdfColVehicle": "Vehicle", "pdfColType": "Type", "pdfColPlate": "Licence plate", "pdfFailed": "The PDF could not be created."});
+  Object.assign(i18n.de || (i18n.de = {}), {"searchOwner": "Eigentümer", "searchModel": "Modell", "searchOwners": "Eigentümer", "searchModels": "Modelle", "searchVehiclesTitle": "Fahrzeuge", "searchVehicles": "Fahrzeuge", "searchInService": "im Dienst", "searchOutOfService": "außer Dienst", "searchActiveCount": "{n} im Dienst", "searchSince": "Im Dienst", "searchRetired": "Außer Dienst", "searchShowRetired": "Außer Dienst anzeigen", "searchDownloadPdf": "PDF-Liste herunterladen", "searchBack": "Alle Suchergebnisse", "searchResultsFor": "Suchergebnisse", "searchHits": "Ergebnisse", "searchAll": "Alle", "searchNothing": "Nichts gefunden", "searchNothingHelp": "Versuche eine Nummer, ein Kennzeichen, einen Eigentümer oder ein Modell.", "pdfVehicle": "PDF-Datenblatt", "pdfVehicleKicker": "FAHRZEUGBLATT", "pdfPage": "Seite", "pdfExported": "Exportiert am", "pdfDetails": "Daten", "pdfColVehicle": "Fahrzeug", "pdfColType": "Typ", "pdfColPlate": "Kennzeichen", "pdfFailed": "Das PDF konnte nicht erstellt werden."});
+  Object.assign(i18n.pl || (i18n.pl = {}), {"searchOwner": "Właściciel", "searchModel": "Model", "searchOwners": "Właściciele", "searchModels": "Modele", "searchVehiclesTitle": "Pojazdy", "searchVehicles": "pojazdów", "searchInService": "w służbie", "searchOutOfService": "wycofane", "searchActiveCount": "{n} w służbie", "searchSince": "W służbie", "searchRetired": "Wycofany", "searchShowRetired": "Pokaż wycofane", "searchDownloadPdf": "Pobierz listę PDF", "searchBack": "Wszystkie wyniki", "searchResultsFor": "Wyniki wyszukiwania", "searchHits": "wyników", "searchAll": "Wszystko", "searchNothing": "Nic nie znaleziono", "searchNothingHelp": "Spróbuj numeru, rejestracji, właściciela lub modelu.", "pdfVehicle": "Karta PDF", "pdfVehicleKicker": "KARTA POJAZDU", "pdfPage": "strona", "pdfExported": "Wyeksportowano", "pdfDetails": "Dane", "pdfColVehicle": "Pojazd", "pdfColType": "Typ", "pdfColPlate": "Rejestracja", "pdfFailed": "Nie udało się utworzyć PDF."});
+  Object.assign(i18n.es || (i18n.es = {}), {"searchOwner": "Propietario", "searchModel": "Modelo", "searchOwners": "Propietarios", "searchModels": "Modelos", "searchVehiclesTitle": "Vehículos", "searchVehicles": "vehículos", "searchInService": "en servicio", "searchOutOfService": "fuera de servicio", "searchActiveCount": "{n} en servicio", "searchSince": "En servicio", "searchRetired": "Fuera de servicio", "searchShowRetired": "Mostrar fuera de servicio", "searchDownloadPdf": "Descargar lista PDF", "searchBack": "Todos los resultados", "searchResultsFor": "Resultados", "searchHits": "resultados", "searchAll": "Todo", "searchNothing": "No se encontró nada", "searchNothingHelp": "Prueba un número, matrícula, propietario o modelo.", "pdfVehicle": "Ficha PDF", "pdfVehicleKicker": "FICHA DEL VEHÍCULO", "pdfPage": "página", "pdfExported": "Exportado el", "pdfDetails": "Datos", "pdfColVehicle": "Vehículo", "pdfColType": "Tipo", "pdfColPlate": "Matrícula", "pdfFailed": "No se pudo crear el PDF."});
+  Object.assign(i18n.ru || (i18n.ru = {}), {"searchOwner": "Владелец", "searchModel": "Модель", "searchOwners": "Владельцы", "searchModels": "Модели", "searchVehiclesTitle": "Транспорт", "searchVehicles": "ед.", "searchInService": "в работе", "searchOutOfService": "списано", "searchActiveCount": "{n} в работе", "searchSince": "В работе", "searchRetired": "Списано", "searchShowRetired": "Показать списанные", "searchDownloadPdf": "Скачать PDF-список", "searchBack": "Все результаты", "searchResultsFor": "Результаты поиска", "searchHits": "результатов", "searchAll": "Все", "searchNothing": "Ничего не найдено", "searchNothingHelp": "Попробуйте номер, госномер, владельца или модель.", "pdfVehicle": "PDF-карточка", "pdfVehicleKicker": "VOERTUIGFICHE", "pdfPage": "pagina", "pdfExported": "Geëxporteerd op", "pdfDetails": "Gegevens", "pdfColVehicle": "Voertuig", "pdfColType": "Type", "pdfColPlate": "Nummerplaat", "pdfFailed": "Не удалось создать PDF."});
+})();
+
+// Zoekbalk: ook eigenaar en model
+(function () {
+  const i18n = window.BB_TRANSLATIONS.i18n;
+  Object.assign(i18n.nl || (i18n.nl = {}), {"vehiclePlaceholder": "Zoek op nummer, nummerplaat, eigenaar of model"});
+  Object.assign(i18n.fr || (i18n.fr = {}), {"vehiclePlaceholder": "Numéro, plaque, propriétaire ou modèle"});
+  Object.assign(i18n.en || (i18n.en = {}), {"vehiclePlaceholder": "Search number, plate, owner or model"});
+  Object.assign(i18n.de || (i18n.de = {}), {"vehiclePlaceholder": "Nummer, Kennzeichen, Eigentümer oder Modell"});
+  Object.assign(i18n.pl || (i18n.pl = {}), {"vehiclePlaceholder": "Numer, rejestracja, właściciel lub model"});
+  Object.assign(i18n.es || (i18n.es = {}), {"vehiclePlaceholder": "Número, matrícula, propietario o modelo"});
+  Object.assign(i18n.ru || (i18n.ru = {}), {"vehiclePlaceholder": "Номер, госномер, владелец или модель"});
+})();
+
+// Vergelijken
+(function () {
+  const i18n = window.BB_TRANSLATIONS.i18n;
+  Object.assign(i18n.nl || (i18n.nl = {}), {"cmpSameModel": "Zelfde model", "cmpSameOwner": "Zelfde eigenaar", "cmpOlder": "{id} is {diff}", "cmpChange": "Wijzig", "cmpOpen": "Open", "cmpSwap": "Wissel om", "cmpSummary": "{same} van {total} gegevens zijn gelijk", "cmpOnlyDiff": "Alleen verschillen", "cmpSame": "Gelijk"});
+  Object.assign(i18n.fr || (i18n.fr = {}), {"cmpSameModel": "Même modèle", "cmpSameOwner": "Même propriétaire", "cmpOlder": "{id} est {diff}", "cmpChange": "Modifier", "cmpOpen": "Ouvrir", "cmpSwap": "Inverser", "cmpSummary": "{same} sur {total} données identiques", "cmpOnlyDiff": "Seulement les différences", "cmpSame": "Identique"});
+  Object.assign(i18n.en || (i18n.en = {}), {"cmpSameModel": "Same model", "cmpSameOwner": "Same owner", "cmpOlder": "{id} is {diff}", "cmpChange": "Change", "cmpOpen": "Open", "cmpSwap": "Swap", "cmpSummary": "{same} of {total} details match", "cmpOnlyDiff": "Differences only", "cmpSame": "Same"});
+  Object.assign(i18n.de || (i18n.de = {}), {"cmpSameModel": "Gleiches Modell", "cmpSameOwner": "Gleicher Eigentümer", "cmpOlder": "{id} ist {diff}", "cmpChange": "Ändern", "cmpOpen": "Öffnen", "cmpSwap": "Tauschen", "cmpSummary": "{same} von {total} Angaben gleich", "cmpOnlyDiff": "Nur Unterschiede", "cmpSame": "Gleich"});
+  Object.assign(i18n.pl || (i18n.pl = {}), {"cmpSameModel": "Ten sam model", "cmpSameOwner": "Ten sam właściciel", "cmpOlder": "{id} jest {diff}", "cmpChange": "Zmień", "cmpOpen": "Otwórz", "cmpSwap": "Zamień", "cmpSummary": "{same} z {total} danych jest takich samych", "cmpOnlyDiff": "Tylko różnice", "cmpSame": "Takie same"});
+  Object.assign(i18n.es || (i18n.es = {}), {"cmpSameModel": "Mismo modelo", "cmpSameOwner": "Mismo propietario", "cmpOlder": "{id} es {diff}", "cmpChange": "Cambiar", "cmpOpen": "Abrir", "cmpSwap": "Intercambiar", "cmpSummary": "{same} de {total} datos coinciden", "cmpOnlyDiff": "Solo diferencias", "cmpSame": "Igual"});
+  Object.assign(i18n.ru || (i18n.ru = {}), {"cmpSameModel": "Та же модель", "cmpSameOwner": "Тот же владелец", "cmpOlder": "{id}: {diff}", "cmpChange": "Изменить", "cmpOpen": "Открыть", "cmpSwap": "Поменять", "cmpSummary": "Совпадает {same} из {total}", "cmpOnlyDiff": "Только различия", "cmpSame": "Совпадает"});
+})();
+
+// Startpagina snelknoppen
+(function () {
+  const i18n = window.BB_TRANSLATIONS.i18n;
+  Object.assign(i18n.nl || (i18n.nl = {}), {"quickFavorites": "Favorieten", "heroPillLive": "live"});
+  Object.assign(i18n.fr || (i18n.fr = {}), {"quickFavorites": "Favoris", "heroPillLive": "en direct"});
+  Object.assign(i18n.en || (i18n.en = {}), {"quickFavorites": "Favourites", "heroPillLive": "live"});
+  Object.assign(i18n.de || (i18n.de = {}), {"quickFavorites": "Favoriten", "heroPillLive": "live"});
+  Object.assign(i18n.pl || (i18n.pl = {}), {"quickFavorites": "Ulubione", "heroPillLive": "na żywo"});
+  Object.assign(i18n.es || (i18n.es = {}), {"quickFavorites": "Favoritos", "heroPillLive": "en directo"});
+  Object.assign(i18n.ru || (i18n.ru = {}), {"quickFavorites": "Избранное", "heroPillLive": "онлайн"});
+})();
+
+// Korte zoektekst (gsm)
+(function () {
+  const i18n = window.BB_TRANSLATIONS.i18n;
+  Object.assign(i18n.nl || (i18n.nl = {}), {"vehiclePlaceholderShort": "Nummer, eigenaar of model"});
+  Object.assign(i18n.fr || (i18n.fr = {}), {"vehiclePlaceholderShort": "Numéro, propriétaire, modèle"});
+  Object.assign(i18n.en || (i18n.en = {}), {"vehiclePlaceholderShort": "Number, owner or model"});
+  Object.assign(i18n.de || (i18n.de = {}), {"vehiclePlaceholderShort": "Nummer, Eigentümer, Modell"});
+  Object.assign(i18n.pl || (i18n.pl = {}), {"vehiclePlaceholderShort": "Numer, właściciel, model"});
+  Object.assign(i18n.es || (i18n.es = {}), {"vehiclePlaceholderShort": "Número, dueño o modelo"});
+  Object.assign(i18n.ru || (i18n.ru = {}), {"vehiclePlaceholderShort": "Номер, владелец, модель"});
 })();

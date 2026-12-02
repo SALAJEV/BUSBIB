@@ -1,0 +1,643 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "backgroundImage": {
+    "url": "${background}",
+    "fillMode": "Cover"
+  },
+  "selectAction": {
+    "type": "Action.Execute",
+    "verb": "open"
+  },
+  "body": [
+    {
+      "type": "Container",
+      "$when": "${$host.widgetSize == 'small'}",
+      "items": [
+        {
+          "type": "ColumnSet",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "Image",
+                  "url": "${logo}",
+                  "width": "24px",
+                  "altText": "BUSBIB"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "stretch",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${brand}",
+                  "wrap": false,
+                  "weight": "Bolder",
+                  "color": "Light"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "$when": "${isLive}",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "●",
+                  "wrap": false,
+                  "color": "Good",
+                  "size": "Small"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "TextBlock",
+          "text": "${vehicles}",
+          "wrap": false,
+          "size": "ExtraLarge",
+          "weight": "Bolder",
+          "color": "Light",
+          "spacing": "Large"
+        },
+        {
+          "type": "TextBlock",
+          "text": "${vehiclesLabel}",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "isSubtle": true,
+          "spacing": "None"
+        },
+        {
+          "type": "ColumnSet",
+          "spacing": "Small",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "${busesWeight}",
+              "style": "accent",
+              "minHeight": "6px",
+              "items": []
+            },
+            {
+              "type": "Column",
+              "width": "${tramsWeight}",
+              "style": "good",
+              "minHeight": "6px",
+              "$when": "${hasTrams}",
+              "items": []
+            }
+          ]
+        },
+        {
+          "type": "TextBlock",
+          "text": "${updated}",
+          "size": "Small",
+          "color": "Light",
+          "isSubtle": true,
+          "spacing": "Small",
+          "wrap": false
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "$when": "${$host.widgetSize == 'medium'}",
+      "items": [
+        {
+          "type": "ColumnSet",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "Image",
+                  "url": "${logo}",
+                  "width": "26px",
+                  "altText": "BUSBIB"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "stretch",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${brand}",
+                  "wrap": true,
+                  "weight": "Bolder",
+                  "size": "Medium",
+                  "color": "Light"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "$when": "${isLive}",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "● ${live}",
+                  "wrap": false,
+                  "size": "Small",
+                  "weight": "Bolder",
+                  "color": "Good"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ColumnSet",
+          "spacing": "Medium",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Bottom",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${vehicles}",
+                  "wrap": false,
+                  "size": "ExtraLarge",
+                  "weight": "Bolder",
+                  "color": "Light"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "stretch",
+              "verticalContentAlignment": "Bottom",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${vehiclesLabel}",
+                  "wrap": true,
+                  "color": "Light",
+                  "isSubtle": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ColumnSet",
+          "spacing": "Small",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "${busesWeight}",
+              "style": "accent",
+              "minHeight": "6px",
+              "items": []
+            },
+            {
+              "type": "Column",
+              "width": "${tramsWeight}",
+              "style": "good",
+              "minHeight": "6px",
+              "$when": "${hasTrams}",
+              "items": []
+            }
+          ]
+        },
+        {
+          "type": "ColumnSet",
+          "spacing": "Medium",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "stretch",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${buses}",
+                  "wrap": false,
+                  "size": "Large",
+                  "weight": "Bolder",
+                  "color": "Light",
+                  "spacing": "None"
+                },
+                {
+                  "type": "TextBlock",
+                  "text": "${busesLabel}",
+                  "wrap": true,
+                  "size": "Small",
+                  "color": "Light",
+                  "isSubtle": true,
+                  "spacing": "None"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "stretch",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${trams}",
+                  "wrap": false,
+                  "size": "Large",
+                  "weight": "Bolder",
+                  "color": "Light",
+                  "spacing": "None"
+                },
+                {
+                  "type": "TextBlock",
+                  "text": "${tramsLabel}",
+                  "wrap": true,
+                  "size": "Small",
+                  "color": "Light",
+                  "isSubtle": true,
+                  "spacing": "None"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "stretch",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${onTime}",
+                  "wrap": false,
+                  "size": "Large",
+                  "weight": "Bolder",
+                  "color": "Light",
+                  "spacing": "None"
+                },
+                {
+                  "type": "TextBlock",
+                  "text": "${onTimeLabel}",
+                  "wrap": true,
+                  "size": "Small",
+                  "color": "Light",
+                  "isSubtle": true,
+                  "spacing": "None"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "TextBlock",
+          "text": "${slogan}",
+          "wrap": true,
+          "color": "Accent",
+          "weight": "Bolder",
+          "spacing": "Medium",
+          "size": "Small"
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "$when": "${$host.widgetSize == 'large'}",
+      "items": [
+        {
+          "type": "ColumnSet",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "Image",
+                  "url": "${logo}",
+                  "width": "34px",
+                  "altText": "BUSBIB"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "stretch",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${brand}",
+                  "wrap": true,
+                  "weight": "Bolder",
+                  "size": "Medium",
+                  "color": "Light"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "$when": "${isLive}",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "● ${live}",
+                  "wrap": false,
+                  "size": "Small",
+                  "weight": "Bolder",
+                  "color": "Good"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ColumnSet",
+          "spacing": "Medium",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Bottom",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${vehicles}",
+                  "wrap": false,
+                  "size": "ExtraLarge",
+                  "weight": "Bolder",
+                  "color": "Light"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "stretch",
+              "verticalContentAlignment": "Bottom",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${vehiclesLabel}",
+                  "wrap": true,
+                  "color": "Light",
+                  "isSubtle": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ColumnSet",
+          "spacing": "Small",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "${busesWeight}",
+              "style": "accent",
+              "minHeight": "6px",
+              "items": []
+            },
+            {
+              "type": "Column",
+              "width": "${tramsWeight}",
+              "style": "good",
+              "minHeight": "6px",
+              "$when": "${hasTrams}",
+              "items": []
+            }
+          ]
+        },
+        {
+          "type": "ColumnSet",
+          "spacing": "Medium",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "stretch",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${buses}",
+                  "wrap": false,
+                  "size": "Large",
+                  "weight": "Bolder",
+                  "color": "Light",
+                  "spacing": "None"
+                },
+                {
+                  "type": "TextBlock",
+                  "text": "${busesLabel}",
+                  "wrap": true,
+                  "size": "Small",
+                  "color": "Light",
+                  "isSubtle": true,
+                  "spacing": "None"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "stretch",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${trams}",
+                  "wrap": false,
+                  "size": "Large",
+                  "weight": "Bolder",
+                  "color": "Light",
+                  "spacing": "None"
+                },
+                {
+                  "type": "TextBlock",
+                  "text": "${tramsLabel}",
+                  "wrap": true,
+                  "size": "Small",
+                  "color": "Light",
+                  "isSubtle": true,
+                  "spacing": "None"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "stretch",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "${onTime}",
+                  "wrap": false,
+                  "size": "Large",
+                  "weight": "Bolder",
+                  "color": "Light",
+                  "spacing": "None"
+                },
+                {
+                  "type": "TextBlock",
+                  "text": "${onTimeLabel}",
+                  "wrap": true,
+                  "size": "Small",
+                  "color": "Light",
+                  "isSubtle": true,
+                  "spacing": "None"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "style": "emphasis",
+          "spacing": "Large",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "${tipLabel}",
+              "wrap": true,
+              "size": "Small",
+              "weight": "Bolder",
+              "color": "Accent"
+            },
+            {
+              "type": "TextBlock",
+              "text": "${tip}",
+              "wrap": true,
+              "color": "Light",
+              "spacing": "None",
+              "size": "Small"
+            }
+          ]
+        },
+        {
+          "type": "TextBlock",
+          "text": "${quickLabel}",
+          "wrap": true,
+          "size": "Small",
+          "weight": "Bolder",
+          "color": "Light",
+          "isSubtle": true,
+          "spacing": "Large"
+        },
+        {
+          "type": "ColumnSet",
+          "spacing": "Small",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "stretch",
+              "items": [
+                {
+                  "type": "ActionSet",
+                  "actions": [
+                    {
+                      "type": "Action.Execute",
+                      "title": "${mapLabel}",
+                      "verb": "map"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "stretch",
+              "items": [
+                {
+                  "type": "ActionSet",
+                  "actions": [
+                    {
+                      "type": "Action.Execute",
+                      "title": "${lineLabel}",
+                      "verb": "line"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ColumnSet",
+          "spacing": "Small",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "stretch",
+              "items": [
+                {
+                  "type": "ActionSet",
+                  "actions": [
+                    {
+                      "type": "Action.Execute",
+                      "title": "${stopLabel}",
+                      "verb": "stop"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "stretch",
+              "items": [
+                {
+                  "type": "ActionSet",
+                  "actions": [
+                    {
+                      "type": "Action.Execute",
+                      "title": "${randomLabel}",
+                      "verb": "random"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "TextBlock",
+          "text": "${slogan}",
+          "wrap": true,
+          "color": "Accent",
+          "weight": "Bolder",
+          "spacing": "Large"
+        },
+        {
+          "type": "TextBlock",
+          "text": "${updated}",
+          "wrap": true,
+          "size": "Small",
+          "color": "Light",
+          "isSubtle": true,
+          "spacing": "Small"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Execute",
+      "title": "${openLabel}",
+      "verb": "open",
+      "$when": "${$host.widgetSize != 'small'}"
+    },
+    {
+      "type": "Action.Execute",
+      "title": "${searchLabel}",
+      "verb": "search",
+      "$when": "${$host.widgetSize != 'small'}"
+    }
+  ]
+}

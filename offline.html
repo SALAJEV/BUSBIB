@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Offline – BUSBIB</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0e13" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/media/brand/icons/favicon.svg" type="image/svg+xml">
+<script>
+  (function () {
+    try {
+      var s = JSON.parse(localStorage.getItem("bb_settings_v1") || "{}") || {};
+      if (s.theme === "light" || s.theme === "dark") document.documentElement.setAttribute("data-theme", s.theme);
+      if (s.language && s.language !== "nl") document.documentElement.setAttribute("data-lang", s.language);
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root { --accent:#3d5a80; --ink:#111827; --muted:#566173; --line:#e2e7ee; --page:#f4f6f9; --surface:#fff; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent:#a9bfdc; --ink:#e8ecf2; --muted:#9aa4b4; --line:#262b35; --page:#0c0e13; --surface:#14171e; color-scheme: dark; } }
+  :root[data-theme="dark"] { --accent:#a9bfdc; --ink:#e8ecf2; --muted:#9aa4b4; --line:#262b35; --page:#0c0e13; --surface:#14171e; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; display: grid; place-items: center; padding: 24px; background: var(--page); color: var(--ink);
+         font: 16px/1.55 "Inter", "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { width: min(420px, 100%); padding: 32px 28px; text-align: center; background: var(--surface);
+         border: 1px solid var(--line); border-radius: 22px; }
+  img { width: 64px; height: 64px; }
+  .pill { display: inline-flex; align-items: center; gap: 7px; margin-top: 18px; padding: 5px 12px; border-radius: 999px;
+          border: 1px solid var(--line); font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #d97706; animation: blink 1.6s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity: .3; } }
+  h1 { margin: 12px 0 6px; font-size: 1.5rem; letter-spacing: -.01em; }
+  p { margin: 0; color: var(--muted); }
+  button { margin-top: 22px; padding: 12px 22px; border: 0; border-radius: 12px; background: var(--accent); color: var(--surface);
+           font: inherit; font-weight: 700; cursor: pointer; }
+  button:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 40%, transparent); outline-offset: 2px; }
+  [data-lang]:not([data-lang="nl"]) [lang="nl"], :root:not([data-lang]) [lang="en"], [data-lang="nl"] [lang="en"] { display: none; }
+  @media (prefers-reduced-motion: reduce) { .pill::before { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <img src="/media/brand/icons/favicon.svg" alt="BUSBIB">
+  <div class="pill">Offline</div>
+  <h1><span lang="nl">Geen internetverbinding</span><span lang="en">No internet connection</span></h1>
+  <p lang="nl">BUSBIB opent vanzelf zodra je weer online bent.</p>
+  <p lang="en">BUSBIB will open as soon as you are back online.</p>
+  <button type="button" onclick="location.reload()"><span lang="nl">Opnieuw proberen</span><span lang="en">Try again</span></button>
+</main>
+<script>
+  window.addEventListener("online", function () { location.reload(); });
+</script>
+</body>
+</html>

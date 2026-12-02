@@ -53,7 +53,7 @@ export async function onRequest({ request, env }) {
         await env.PHOTO_UPLOAD_QUOTA.prepare("SELECT 1 FROM photo_upload_quota LIMIT 1").all();
         quotaTable = "ok";
       } catch (error) {
-        quotaTable = "ontbreekt: voer functions/photo-upload-quota.sql uit op de D1-database";
+        quotaTable = "ontbreekt: voer photo-upload-quota.sql (documentatie) uit op de D1-database";
       }
     }
     return new Response(JSON.stringify({ ready: !missingBindings.length && quotaTable === "ok", missing: missingBindings, quotaTable }, null, 2), { headers: HEADERS });
