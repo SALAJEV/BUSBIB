@@ -1361,11 +1361,6 @@ footer {
   color: var(--muted);
 }
 
-#resultsGrid {
-  align-items: stretch;
-  gap: 16px;
-}
-
 #staticVehicleCard,
 #realtimeVehicleCard {
   position: relative;
@@ -7563,12 +7558,6 @@ h5 {
   background: var(--surface);
 }
 
-:root:root .bb-hero .header-intro {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
 :root:root .bb-hero .header-copy .bb-hero-slogan {
   margin: 0;
   color: var(--ink);
@@ -8126,10 +8115,6 @@ html[data-reduce-motion="true"] *::after {
   grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
 }
 
-:root:root .bb-hero .header-intro {
-  padding: clamp(18px, 2.2vw, 26px) clamp(18px, 2.6vw, 30px);
-}
-
 :root:root .bb-hero .header-copy .bb-hero-slogan {
   letter-spacing: -0.03em;
 }
@@ -8147,10 +8132,6 @@ html[data-reduce-motion="true"] *::after {
 :root:root[data-color-theme] .bb-hero #searchBtn {
   flex-basis: 46px;
   min-width: 46px;
-}
-
-:root:root .bb-hero .header-side {
-  padding: 10px;
 }
 
 :root:root[data-color-theme] .bb-hero-art {
@@ -10561,42 +10542,20 @@ html {
   border: 0;
 }
 
-.bb-menu-tiles {
-  display: grid;
-  gap: 10px;
-}
-
 .bb-menu-tile {
-  display: grid;
   align-content: start;
   justify-items: start;
   gap: 4px;
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--surface);
   box-shadow: var(--shadow-sm);
-  color: var(--ink);
   font-family: "Inter", system-ui, sans-serif;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
 .bb-menu-tile-icon {
-  display: grid;
-  width: 42px;
-  height: 42px;
   margin-bottom: 8px;
-  place-items: center;
-  background: var(--accent-soft);
-  color: var(--accent);
 }
 
 .bb-menu-tile-icon svg,
 .bb-menu-row-end svg {
-  width: 21px;
-  height: 21px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -10605,13 +10564,10 @@ html {
 }
 
 .bb-menu-tile strong {
-  font-size: 0.95rem;
   font-weight: 700;
 }
 
 .bb-menu-tile > span:last-child {
-  color: var(--muted);
-  font-size: 0.82rem;
   line-height: 1.35;
 }
 
@@ -10621,10 +10577,6 @@ html {
     box-shadow: var(--shadow-md);
     transform: translateY(-2px);
   }
-}
-
-.bb-menu-tile:active {
-  transform: scale(0.98);
 }
 
 .bb-menu-favorites:empty::before {
@@ -10858,19 +10810,7 @@ svg[viewBox="0 0 24 24"] .fi {
   }
 }
 
-.bb-menu-tiles {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.bb-menu-tile {
-  min-height: 0;
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: 14px;
-  align-items: center;
-}
-
 .bb-menu-tile-icon {
-  grid-row: span 2;
   margin: 0;
 }
 
@@ -13116,11 +13056,6 @@ svg[viewBox="0 0 24 24"] .fi {
 
 :root:root:root .bb-hero .header-intro {
   align-self: center;
-  min-width: 0;
-}
-
-:root:root:root .bb-hero .title-home-heading {
-  margin: 0;
 }
 
 :root:root:root .bb-hero .title-home-btn {
@@ -13150,14 +13085,7 @@ svg[viewBox="0 0 24 24"] .fi {
   line-height: 1;
 }
 
-:root:root:root .bb-hero .header-copy {
-  margin: 0;
-}
-
 :root:root:root .bb-hero .bb-hero-slogan {
-  margin: 18px 0 18px;
-  font-size: clamp(1.7rem, 2.6vw, 2.25rem);
-  line-height: 1.08;
   font-weight: 800;
   letter-spacing: -.03em;
   color: var(--ink);
@@ -14148,7 +14076,7 @@ body.is-search-page .container > :not(.header-bar):not(.primary-nav):not(#bbSear
 }
 :root:root:root:root .bb-hero .header-intro { display: flex; flex-direction: column; gap: 12px; min-width: 0; position: relative; }
 :root:root:root:root .bb-hero .header-copy { margin: 0; }
-:root:root:root:root .bb-hero .bb-hero-slogan { margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.15rem); line-height: 1.1; }
+:root:root:root:root .bb-hero .bb-hero-slogan { font-size: clamp(1.5rem, 2.6vw, 2.15rem); line-height: 1.1; }
 :root:root:root:root .bb-hero .bb-hero-lead { display: none; }
 :root:root:root:root .bb-hero .title-home-heading { margin: 0; }
 :root:root:root:root .bb-hero .bb-live-card { padding: 16px 18px; }
@@ -14178,7 +14106,7 @@ body.is-search-page .container > :not(.header-bar):not(.primary-nav):not(#bbSear
   body[data-page-view="home"]:not(.is-search-page) .container > #homeGtfsMapPanel { grid-column: 1; }
   body[data-page-view="home"]:not(.is-search-page) .container > #bbAbout { grid-column: 2; grid-template-columns: 1fr; gap: 14px; padding: 18px; margin: 0 0 18px; position: sticky; top: 16px; }
   body[data-page-view="home"]:not(.is-search-page) #bbAbout h2 { font-size: 1.15rem; }
-  body[data-page-view="home"]:not(.is-search-page) #bbAbout .bb-about__lead, body[data-page-view="home"]:not(.is-search-page) #bbAboutLead { font-size: .88rem; }
+  body[data-page-view="home"]:not(.is-search-page) #bbAboutLead { font-size: .88rem; }
   body[data-page-view="home"]:not(.is-search-page) #bbAbout .bb-about__actions { flex-direction: column; }
 }
 
@@ -14214,7 +14142,6 @@ body.is-search-page .container > :not(.header-bar):not(.primary-nav):not(#bbSear
   :root:root:root:root .bb-hero .bb-hero-slogan { margin: 0; }
 }
 :root:root:root:root .bb-hero .bb-hero-slogan { margin: 0; }
-.bb-quick__item--phone { display: none; }
 @media (max-width: 680px) {
   .bb-quick__item--wide { display: none; }
   .bb-quick__item--phone { display: inline-flex; }
@@ -14444,13 +14371,350 @@ body.is-search-page .container > :not(.header-bar):not(.primary-nav):not(#bbSear
 
 /* ===== Lijnen en haltes: zoekveld en knop op één rij, ook op gsm ===== */
 @media (max-width: 680px) {
-  :root:root:root:root .line-search-controls,
-  :root:root:root:root .halte-search-controls { display: flex !important; flex-direction: row !important; align-items: stretch; gap: 8px; }
-  :root:root:root:root .line-search-controls .bb-field,
-  :root:root:root:root .halte-search-controls .bb-field { flex: 1 1 auto; min-width: 0; }
+  :root:root:root:root .line-search-controls { display: flex !important; flex-direction: row !important; align-items: stretch; gap: 8px; }
+  :root:root:root:root .line-search-controls .bb-field { flex: 1 1 auto; min-width: 0; }
   :root:root:root:root #lineSearchSubmitBtn, :root:root:root:root #haltecodeSearchBtn { flex: 0 0 auto; width: auto !important; padding: 0 16px; white-space: nowrap; }
 }
 @media (max-width: 680px) {
   :root:root:root:root .halte-module-form { display: flex !important; flex-direction: row !important; align-items: stretch; gap: 8px; }
   :root:root:root:root .halte-module-form .bb-field { flex: 1 1 auto; min-width: 0; }
 }
+
+/* ===== MENU v2: tegelraster ===== */
+:root:root:root:root .bb-menu-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+:root:root:root:root .bb-menu-tile[hidden] { display: none; }
+:root:root:root:root .bb-menu-tile {
+  display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center;
+  min-height: 72px; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface);
+  color: var(--text); text-align: left; font: inherit; cursor: pointer; transition: border-color .15s ease, transform .15s ease, background .15s ease;
+}
+:root:root:root:root .bb-menu-tile:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); background: color-mix(in srgb, var(--accent) 4%, var(--surface)); }
+:root:root:root:root .bb-menu-tile:active { transform: scale(.98); }
+:root:root:root:root .bb-menu-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:root:root:root:root .bb-menu-tile-icon { grid-row: span 2; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); }
+:root:root:root:root .bb-menu-tile-icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+:root:root:root:root .bb-menu-tile-icon svg .fi { fill: color-mix(in srgb, currentColor 14%, transparent); }
+:root:root:root:root .bb-menu-tile strong { font-size: .95rem; line-height: 1.2; align-self: end; overflow-wrap: anywhere; }
+:root:root:root:root .bb-menu-tile > span:last-child { font-size: .78rem; color: var(--muted); align-self: start; overflow-wrap: anywhere; }
+@media (max-width: 1100px) { :root:root:root:root .bb-menu-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 680px) {
+  :root:root:root:root .bb-menu-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  :root:root:root:root .bb-menu-tile { grid-template-columns: 1fr; grid-template-rows: auto auto auto; row-gap: 2px; padding: 12px; min-height: 0; }
+  :root:root:root:root .bb-menu-tile-icon { grid-row: auto; width: 38px; height: 38px; margin-bottom: 6px; }
+}
+@media (min-width: 681px) {
+  :root:root:root:root:root .bb-hero .header-intro { justify-content: flex-start; }
+  :root:root:root:root:root .bb-hero .search-shell { max-width: none; }
+}
+
+/* ===== v310: kop + tabbladen als één geheel, op elk tabblad gelijk ===== */
+.primary-nav__live { display: none; }
+@media (min-width: 681px) {
+  /* kop en tabbladen vormen samen één kaart */
+  :root:root:root:root:root:root .bb-hero {
+    margin-bottom: 0;
+    border-bottom-width: 0;
+    border-radius: 20px 20px 0 0 !important;
+    padding: 12px 16px 12px 16px;
+    align-items: center;
+  }
+  :root:root:root:root:root:root #primaryNavigation {
+    display: flex; align-items: center; gap: 2px;
+    margin: -16px 0 0 !important; padding: 0 8px 0 6px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 10px 24px -18px rgba(15, 23, 42, .45);
+    min-height: 46px;
+  }
+  :root:root:root:root:root:root #primaryNavigation .primary-nav__link { padding: 12px 16px; border-radius: 0; }
+
+  /* live-teller rechts in de tabbalk */
+  :root:root:root:root:root:root #primaryNavigation .primary-nav__live {
+    display: inline-flex; align-items: center; gap: 7px;
+    margin-left: auto; padding: 6px 12px;
+    border-radius: 999px; text-decoration: none;
+    background: color-mix(in srgb, #22c55e 10%, transparent);
+    border: 1px solid color-mix(in srgb, #22c55e 30%, transparent);
+    color: var(--muted); font-size: .82rem; white-space: nowrap;
+  }
+  :root:root:root:root:root:root #primaryNavigation .primary-nav__live b { color: var(--text, var(--ink)); font-weight: 800; font-variant-numeric: tabular-nums; }
+  :root:root:root:root:root:root #primaryNavigation .primary-nav__live:hover { border-color: #22c55e; }
+  .primary-nav__live-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px color-mix(in srgb, #22c55e 25%, transparent); animation: bbLivePulse 2.4s ease-in-out infinite; }
+  @keyframes bbLivePulse { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, #22c55e 0%, transparent); } }
+
+  /* rechts in de kop: alleen een nette klok (tijd + datum), geen kader */
+  :root:root:root:root:root:root .bb-hero .bb-live-total,
+  :root:root:root:root:root:root .bb-hero .bb-live-head,
+  :root:root:root:root:root:root .bb-hero .bb-live-stack,
+  :root:root:root:root:root:root .bb-hero .bb-live-legend,
+  :root:root:root:root:root:root .bb-hero .bb-live-foot { display: none !important; }
+  :root:root:root:root:root:root .bb-hero .bb-live-card {
+    display: flex !important; align-items: center;
+    padding: 0 4px 0 16px; margin: 0;
+    background: none; border: 0; border-left: 1px solid var(--line); border-radius: 0;
+    box-shadow: none; min-height: 40px;
+  }
+  :root:root:root:root:root:root .bb-hero .bb-live-top { display: flex; margin: 0; }
+  :root:root:root:root:root:root .bb-hero .bb-live-clock { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; line-height: 1; }
+  :root:root:root:root:root:root .bb-hero .bb-live-clock__time { font-size: 1.45rem; font-weight: 800; line-height: 1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  :root:root:root:root:root:root .bb-hero .bb-live-clock__date { display: block !important; font-size: .72rem; line-height: 1.1; color: var(--muted); text-transform: capitalize; white-space: nowrap; }
+
+  /* logo: beeldmerk en woord netjes op één middellijn */
+  :root:root:root:root:root:root .bb-hero .title-home-heading { margin: 0; line-height: 1; display: flex; align-items: center; }
+  :root:root:root:root:root:root .bb-hero .title-home-btn { display: flex; align-items: center; padding: 0; height: 46px; }
+  :root:root:root:root:root:root .bb-hero .bb-logo { display: flex; align-items: center; gap: 10px; height: 46px; }
+  :root:root:root:root:root:root .bb-hero .bb-logo > * { flex: none; margin: 0; }
+  :root:root:root:root:root:root .bb-hero .bb-logo-word { line-height: 1; display: block; padding: 0; transform: translateY(1px); }
+
+  /* zoekknop netjes binnen het zoekveld */
+  :root:root:root:root:root:root .bb-hero .search-row { position: relative; height: 46px; }
+  :root:root:root:root:root:root .bb-hero #searchBtn {
+    position: absolute; top: 5px !important; bottom: auto !important; right: 5px !important;
+    width: 36px !important; height: 36px !important; min-height: 0 !important;
+    transform: none !important; border-radius: 13px !important;
+    display: grid; place-items: center; padding: 0;
+  }
+  :root:root:root:root:root:root .bb-hero #searchBtn svg { width: 18px; height: 18px; }
+  :root:root:root:root:root:root .bb-hero #randomVehicleBtn { right: 48px !important; }
+  :root:root:root:root:root:root .bb-hero #voertuignummer { padding-right: 92px !important; }
+}
+@media (min-width: 681px) and (max-width: 1099px) {
+  :root:root:root:root:root:root .bb-hero .bb-live-clock__date { display: none !important; }
+  :root:root:root:root:root:root #primaryNavigation .primary-nav__link { padding: 12px 11px; }
+  :root:root:root:root:root:root #primaryNavigation .primary-nav__live span:not(.primary-nav__live-dot) { display: none; }
+}
+@media (min-width: 681px) and (max-width: 860px) {
+  :root:root:root:root:root:root .bb-hero .bb-live-card { display: none !important; }
+}
+
+/* titelbalk van de app (Windows/macOS): exact dezelfde kleur als de vensterknoppen */
+@media (display-mode: window-controls-overlay) {
+  .bb-titlebar {
+    left: 0 !important; width: 100% !important;
+    padding-left: calc(env(titlebar-area-x, 0px) + 12px) !important;
+    background: var(--bb-chrome-bg, var(--bg)) !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 80%, transparent) !important;
+  }
+  .page-loading-overlay { top: env(titlebar-area-height, 33px) !important; }
+}
+
+/* ===== v311: kaartpaneel staat vast (niet scrollbaar) + "In de buurt" als klein label ===== */
+:root:root:root:root:root body[data-page-view="kaart"] .bb-map-side,
+:root:root:root:root:root #homeGtfsMapPanel:is(:fullscreen, .map-fullscreen-fallback) .bb-map-side {
+  overflow: hidden !important; max-height: none !important; overscroll-behavior: contain;
+}
+:root:root:root:root:root body[data-page-view="kaart"] .bb-map-side > *,
+:root:root:root:root:root body[data-page-view="kaart"] .bb-map-side .bb-map-toolbar > *,
+:root:root:root:root:root #homeGtfsMapPanel:is(:fullscreen, .map-fullscreen-fallback) .bb-map-side > *,
+:root:root:root:root:root #homeGtfsMapPanel:is(:fullscreen, .map-fullscreen-fallback) .bb-map-side .bb-map-toolbar > * { min-width: 0; max-width: 100%; }
+:root:root:root:root:root body[data-page-view="kaart"] .bb-map-side .home-gtfs-map-head,
+:root:root:root:root:root #homeGtfsMapPanel:is(:fullscreen, .map-fullscreen-fallback) .bb-map-side .home-gtfs-map-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+:root:root:root:root:root body[data-page-view="kaart"] .bb-map-side .home-gtfs-map-head > div { min-width: 0; }
+:root:root:root:root:root body[data-page-view="kaart"] .bb-map-side .home-gtfs-map-status { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:root:root:root:root:root body[data-page-view="kaart"] .bb-map-side .bb-map-kind,
+:root:root:root:root:root #homeGtfsMapPanel:is(:fullscreen, .map-fullscreen-fallback) .bb-map-side .bb-map-kind { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; overflow: hidden; }
+:root:root:root:root:root body[data-page-view="kaart"] .bb-map-side .bb-map-kind-btn,
+:root:root:root:root:root #homeGtfsMapPanel:is(:fullscreen, .map-fullscreen-fallback) .bb-map-side .bb-map-kind-btn {
+  min-width: 0; padding-inline: 6px; gap: 5px; justify-content: center; font-size: .82rem; white-space: nowrap; overflow: hidden;
+}
+:root:root:root:root:root body[data-page-view="kaart"] .bb-map-side .bb-map-kind-btn .bb-map-count { font-size: .7rem; padding: 1px 6px; }
+:root:root:root:root:root body[data-page-view="kaart"] .bb-map-side .bb-map-find input { min-width: 0; }
+:root:root:root:root:root body[data-page-view="kaart"] .bb-map-side .bb-nearby-panel,
+:root:root:root:root:root #homeGtfsMapPanel .bb-nearby-panel { display: none !important; }
+
+.bb-nearby-chip {
+  position: absolute; z-index: 800; left: 12px; top: 12px;
+  display: inline-flex; align-items: center; gap: 8px; max-width: calc(100% - 24px);
+  padding: 6px 6px 6px 12px; border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border: 1px solid var(--line); box-shadow: 0 8px 22px rgba(15, 23, 42, .18);
+  color: var(--text, var(--ink)); font-size: .82rem; font-weight: 600; line-height: 1.2;
+}
+.bb-nearby-chip[hidden] { display: none !important; }
+.bb-nearby-chip > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bb-nearby-chip svg { width: 15px; height: 15px; flex: none; fill: #3b82f6; stroke: #3b82f6; stroke-width: 1.5; stroke-linejoin: round; }
+.bb-nearby-chip[data-tone="busy"] svg { animation: bbNearbySpin 1.2s linear infinite; }
+.bb-nearby-chip[data-tone="error"] svg { fill: #ef4444; stroke: #ef4444; }
+@keyframes bbNearbySpin { to { transform: rotate(360deg); } }
+.bb-nearby-chip button {
+  flex: none; width: 24px; height: 24px; display: grid; place-items: center; padding: 0;
+  border: 0; border-radius: 50%; background: var(--surface-soft, rgba(127,127,127,.15)); color: var(--muted);
+  font-size: 16px; line-height: 1; cursor: pointer;
+}
+.bb-nearby-chip button:hover { color: var(--text, var(--ink)); }
+@media (max-width: 680px) {
+  /* GSM: bovenaan staat het bedieningspaneel, dus label onderaan in het midden */
+  :root:root:root:root body[data-page-view="kaart"] .bb-nearby-chip { top: auto; bottom: 14px; left: 50%; transform: translateX(-50%); }
+}
+/* kop is op elk tabblad identiek (ook op de kaart) */
+@media (min-width: 861px) {
+  :root:root:root:root:root:root body[data-page-view] .bb-hero .header-side { display: block !important; }
+}
+/* label "In de buurt" naast (niet over) de zoomknoppen */
+.bb-nearby-chip { left: 64px; max-width: calc(100% - 76px); }
+@media (max-width: 680px) {
+  /* GSM kaart/volledig scherm: bedieningspaneel staat bovenaan, dus kaartknoppen rechts onder het paneel – nooit eronder verstopt */
+  :root:root:root:root body[data-page-view="kaart"] .leaflet-container .leaflet-top.leaflet-left,
+  :root:root:root:root #homeGtfsMapPanel:is(:fullscreen, .map-fullscreen-fallback) .leaflet-container .leaflet-top.leaflet-left {
+    top: auto !important; bottom: 74px; left: auto !important; right: 0; padding: 0 10px 0 0 !important;
+  }
+  :root:root:root:root body[data-page-view="kaart"] .leaflet-container .leaflet-bar a,
+  :root:root:root:root body[data-page-view="kaart"] .leaflet-container .leaflet-control-location-button,
+  :root:root:root:root body[data-page-view="kaart"] .leaflet-container .leaflet-control-fullscreen-button { width: 38px !important; height: 38px !important; line-height: 38px !important; }
+  :root:root:root:root body[data-page-view="kaart"] .bb-nearby-chip,
+  :root:root:root:root #homeGtfsMapPanel:is(:fullscreen, .map-fullscreen-fallback) .bb-nearby-chip { left: 50%; max-width: calc(100% - 80px); }
+}
+@media (max-width: 680px) {
+  /* GSM: kaart exact schermbreed en gecentreerd */
+  :root:root:root:root:root body[data-page-view="kaart"] #homeGtfsMapPanel {
+    margin: 0 calc(50% - 50vw) !important; width: 100vw !important; max-width: 100vw;
+    justify-self: center; border-left: 0 !important; border-right: 0 !important;
+  }
+}
+
+/* ===== v311: startpagina – "Snel naar" i.p.v. weetjes, kaart en kaartje even hoog ===== */
+.bb-go { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.bb-go .bb-about__eyebrow { margin-bottom: 2px; }
+.bb-go__item {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 10px 10px 10px;
+  border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--surface) 70%, transparent);
+  color: var(--text, var(--ink)); font: inherit; text-align: left; text-decoration: none; cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, transform .15s ease;
+}
+.bb-go__item:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
+.bb-go__item:active { transform: scale(.985); }
+.bb-go__icon { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px; background: var(--accent-soft, color-mix(in srgb, var(--accent) 14%, transparent)); color: var(--accent); }
+.bb-go__icon svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bb-go__icon svg .fi { fill: color-mix(in srgb, currentColor 16%, transparent); }
+.bb-go__copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+.bb-go__copy b { font-size: .92rem; font-weight: 700; line-height: 1.25; }
+.bb-go__copy small { font-size: .76rem; color: var(--muted); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bb-go__chev { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bb-go__item:hover .bb-go__chev { stroke: var(--accent); }
+
+@media (min-width: 1024px) {
+  :root:root:root:root:root body[data-page-view="home"]:not(.is-search-page) .container > #bbAbout,
+  :root:root:root:root:root body[data-page-view="home"]:not(.is-search-page) .container > #homeGtfsMapPanel { align-self: stretch; margin-top: 0 !important; margin-bottom: 18px !important; }
+  :root:root:root:root body[data-page-view="home"]:not(.is-search-page) .container > #bbAbout {
+    position: static; display: flex; flex-direction: column; gap: 16px;
+  }
+  :root:root:root:root body[data-page-view="home"]:not(.is-search-page) #bbAbout .bb-go { flex: 1; justify-content: flex-end; }
+}
+@media (max-width: 680px) {
+  #bbAbout .bb-go__item { padding: 9px; }
+  #bbAbout .bb-go__icon { width: 34px; height: 34px; }
+}
+@media (max-width: 1023px) { #bbAbout .bb-go { display: none; } }
+/* titelbalk = eigen blok, vensterknoppen horen erbij (zelfde kleur via theme-color) */
+@media (display-mode: window-controls-overlay) {
+  .bb-titlebar {
+    background: var(--bb-chrome-bg, var(--surface)) !important;
+    border-bottom: 1px solid var(--line) !important;
+    box-shadow: 0 6px 18px -12px rgba(0, 0, 0, .55) !important;
+  }
+}
+
+/* voertuig- of zoekresultaat open: het startpagina-kader nooit tonen */
+:root:root:root:root:root:root .container:has(.results-wrap.show) > #bbAbout,
+:root:root:root:root:root:root body:not([data-page-view="home"]) #bbAbout,
+:root:root:root:root:root:root body.is-search-page #bbAbout { display: none !important; }
+
+/* ===== v312: opschoning + "Nieuwste in de databank" ===== */
+#haltSearchHelp { display: none !important; }
+.bb-sr-section .bb-sr-group__copy small { display: none; }
+.bb-newest {
+  display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 12px 14px; text-align: left; cursor: pointer;
+  border-radius: 14px; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, var(--surface)), var(--surface));
+  color: var(--text, var(--ink)); font: inherit; transition: border-color .15s ease, transform .15s ease;
+}
+.bb-newest[hidden] { display: none; }
+.bb-newest:hover { border-color: var(--accent); }
+.bb-newest:active { transform: scale(.985); }
+.bb-newest__label { font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.bb-newest__row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.bb-newest__row b { font-size: 1rem; white-space: nowrap; }
+.bb-newest__row > span { flex: 1; min-width: 0; color: var(--muted); font-size: .85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bb-newest__row svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (min-width: 1024px) {
+  /* kader: inhoud bovenaan, "Nieuwste" onderaan – geen gat in het midden */
+  :root:root:root:root:root body[data-page-view="home"]:not(.is-search-page) #bbAbout .bb-go { flex: 0 0 auto; justify-content: flex-start; }
+  :root:root:root:root:root body[data-page-view="home"]:not(.is-search-page) #bbAbout .bb-newest { margin-top: auto; }
+}
+/* menu: 4 tegels netjes op één rij */
+@media (min-width: 1024px) { :root:root:root:root .bb-menu-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
+/* geen realtime kaart op de startpagina: kader over de hele breedte, in twee kolommen */
+@media (min-width: 1024px) {
+  :root:root:root:root:root:root body[data-page-view="home"]:not(.is-search-page) .container:has(> #homeGtfsMapPanel[hidden]) > #bbAbout {
+    grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: 28px; row-gap: 14px; align-items: start; padding: 22px 24px;
+  }
+  :root:root:root:root:root:root body[data-page-view="home"]:not(.is-search-page) .container:has(> #homeGtfsMapPanel[hidden]) > #bbAbout > .bb-about__text { grid-column: 1; grid-row: 1 / span 2; }
+  :root:root:root:root:root:root body[data-page-view="home"]:not(.is-search-page) .container:has(> #homeGtfsMapPanel[hidden]) > #bbAbout > .bb-go { grid-column: 2; grid-row: 1; }
+  :root:root:root:root:root:root body[data-page-view="home"]:not(.is-search-page) .container:has(> #homeGtfsMapPanel[hidden]) > #bbAbout > .bb-newest { grid-column: 2; grid-row: 2; margin-top: 0; }
+  :root:root:root:root:root:root body[data-page-view="home"]:not(.is-search-page) .container:has(> #homeGtfsMapPanel[hidden]) #bbAbout h2 { font-size: 1.35rem; }
+  :root:root:root:root:root:root body[data-page-view="home"]:not(.is-search-page) .container:has(> #homeGtfsMapPanel[hidden]) #bbAboutLead { font-size: .95rem; max-width: 60ch; }
+}
+/* GSM: geen voettekst op Lijn zoeken, Halte zoeken, Menu en Instellingen */
+@media (max-width: 680px) {
+  /* GSM: voettekst enkel in het menu (pc: altijd) */
+  body:not([data-page-view="menu"]) .bb-footer,
+  body.is-search-page .bb-footer { display: none !important; }
+}
+
+/* ===== v313 ===== */
+/* Voertuigpagina: info- en realtimekaart even hoog (de kleinste volgt de grootste) */
+@media (min-width: 681px) {
+  :root:root:root:root #resultsGrid { align-items: stretch; }
+  :root:root:root:root #resultsGrid > #staticVehicleCard,
+  :root:root:root:root #resultsGrid > #realtimeVehicleCard { align-self: stretch; height: auto; }
+  :root:root:root:root #resultsGrid > #vehiclePhotoCard { align-self: start; }
+}
+
+/* GSM: de 4 snelknoppen weg; de kop blijft identiek, ook als je iets zoekt */
+.bb-quick { display: none !important; }
+@media (max-width: 680px) {
+  :root:root:root:root:root:root body.bb-vehicle-open .bb-hero .header-copy,
+  :root:root:root:root:root:root .container:has(.results-wrap.show) .bb-hero .header-copy { display: block !important; }
+  :root:root:root:root:root:root body.bb-vehicle-open .bb-hero .bb-hero-pill,
+  :root:root:root:root:root:root .container:has(.results-wrap.show) .bb-hero .bb-hero-pill { display: flex !important; }
+
+  /* zoekknop netjes binnen het zoekveld */
+  :root:root:root:root:root:root .bb-hero .search-row { position: relative; height: 52px; }
+  :root:root:root:root:root:root .bb-hero #voertuignummer { height: 52px !important; padding-right: 98px !important; }
+  :root:root:root:root:root:root .bb-hero #searchBtn {
+    position: absolute; top: 6px !important; bottom: auto !important; right: 6px !important;
+    width: 40px !important; height: 40px !important; min-height: 0 !important;
+    transform: none !important; border-radius: 14px !important; display: grid; place-items: center; padding: 0;
+  }
+  :root:root:root:root:root:root .bb-hero #searchBtn svg { width: 19px; height: 19px; }
+  :root:root:root:root:root:root .bb-hero #randomVehicleBtn { right: 52px !important; top: 6px !important; transform: none !important; width: 40px !important; height: 40px !important; }
+}
+@media (max-width: 1023px) {
+  /* gelijke afstand tussen de blokken op de startpagina */
+  :root:root:root:root:root body[data-page-view="home"] .container > #bbAbout { margin-bottom: 0 !important; }
+}
+
+/* ===== v314: opstartscherm – sober, per thema, één keer bij het starten ===== */
+:root:root:root:root #splash {
+  overflow: hidden; color: var(--text, var(--ink));
+  background: var(--page, var(--bg)) !important;
+}
+:root:root:root:root #splash .bb-splash-glow,
+:root:root:root:root #splash .bb-splash-shine,
+:root:root:root:root #splash .splash-welcome { display: none !important; }
+:root:root:root:root #splash .bb-splash-stage { position: relative; transform: translateY(-4vh); gap: 0; }
+:root:root:root:root #splash .bb-splash-mark { width: min(30vmin, 132px); animation: bbSplashIn 600ms cubic-bezier(.2,.9,.2,1) both; }
+:root:root:root:root #splash .bb-splash-mark :is(.bb-mark, .bb-mark-vice) { filter: drop-shadow(0 14px 30px color-mix(in srgb, var(--accent) 30%, transparent)); }
+:root:root:root:root #splash .splash-title { margin: min(5.5vmin, 26px) 0 0; font-size: min(9.5vmin, 44px); font-weight: 800; letter-spacing: -.02em; line-height: 1; color: inherit; animation: bbSplashIn 600ms 80ms cubic-bezier(.2,.9,.2,1) both; }
+:root:root:root:root #splash .splash-credit { margin: min(2.2vmin, 10px) 0 0; font-size: min(4vmin, 17px); font-weight: 500; color: var(--muted); opacity: 1; animation: bbSplashIn 600ms 140ms cubic-bezier(.2,.9,.2,1) both; }
+:root:root:root:root #splash .splash-rule { margin-top: 26px; width: 64px; height: 3px; border-radius: 99px; background: color-mix(in srgb, var(--accent) 18%, transparent); overflow: hidden; animation: bbSplashIn 500ms 220ms ease both; }
+:root:root:root:root #splash .splash-rule span { display: block; height: 100%; width: 40%; border-radius: inherit; background: var(--accent); animation: bbSplashLoad 1s ease-in-out infinite; }
+@keyframes bbSplashIn { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+@keyframes bbSplashLoad { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+:root.bb-splash-static #splash *, :root.bb-splash-static #splash { animation: none !important; transition: none !important; }
+:root.bb-splash-static #splash .splash-rule { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { #splash .bb-splash-mark, #splash .splash-title, #splash .splash-credit { animation: none !important; } }

@@ -155,8 +155,8 @@ const REVIEW_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeuWQPblp0uBjQ
 const SOURCES_PAGE_URL = "https://sites.google.com/view/delijn-busspotter/sources";
 const DE_LIJN_VEHICLE_TRACKING_URL = "https://vehicletracking.delijn.be/";
 const BUSINFO_URL = "https://businfo.be/";
-const LEAFLET_CSS_URL = "https://unpkg.com/leaflet/dist/leaflet.css";
-const LEAFLET_JS_URL = "https://unpkg.com/leaflet/dist/leaflet.js";
+const LEAFLET_CSS_URL = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+const LEAFLET_JS_URL = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
 const PUBLIC_TRANSPORT_TILE_URL = "https://tile.memomaps.de/tilegen/{z}/{x}/{y}.png";
 const PUBLIC_TRANSPORT_TILE_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors &amp; <a href="https://www.xn--pnvkarte-m4a.de/">OPNVKarte</a>';
 const FALLBACK_TILE_URL = "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png";
@@ -4553,7 +4553,8 @@ function getVehicleDisplayValue(bus, fieldKey, rawValue) {
     if (getVehicleKind(bus) === "tram" && /^[01]$/.test(value)) {
       return value === "1" ? getLabel("yes", "Ja") : getLabel("no", "Nee");
     }
-    if (!value || value === "/") return t("notOutOfService");
+    // Nog in dienst: dat toont het label "In dienst" al, dus dit veld weglaten.
+    if (!value || value === "/") return "";
     return formatDateForUi(value, { year: "numeric", month: "long", day: "numeric" });
   }
   if (key.includes("datum")) {
@@ -5626,8 +5627,8 @@ async function applyHomeMapFilter() {
   setHomeGtfsMapStatus(getLabel("homeGtfsMapLoaded", "{count} voertuigen actief op de kaart").replace("{count}", String(visible.length)), visible.length ? "" : "muted");
 }
 
-const NEARBY_RADIUS_METERS = 1500;
-const NEARBY_MAX_RESULTS = 8;
+const NEARBY_RADIUS_METERS = 800;
+const NEARBY_ZOOM = 16;
 let homeNearbyState = { active: false, latitude: null, longitude: null, marker: null };
 
 function formatNearbyDistance(meters) {
@@ -5636,35 +5637,45 @@ function formatNearbyDistance(meters) {
   return `${(meters / 1000).toLocaleString(document.documentElement.lang || "nl", { maximumFractionDigits: 1 })} km`;
 }
 
+// "In de buurt": geen lijst meer, maar inzoomen op je locatie en een klein label op de kaart.
+function getHomeNearbyChip() {
+  const mapEl = document.getElementById("homeGtfsMap");
+  if (!mapEl) return null;
+  let chip = document.getElementById("homeNearbyChip");
+  if (!chip) {
+    chip = document.createElement("div");
+    chip.id = "homeNearbyChip";
+    chip.className = "bb-nearby-chip";
+    chip.setAttribute("role", "status");
+    chip.hidden = true;
+    chip.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m20.5 3.5-17 7 7.2 2.3 2.3 7.2Z"/></svg><span id="homeNearbyChipText"></span><button id="homeNearbyChipClose" type="button" aria-label="Sluiten">&times;</button>';
+    if (window.L?.DomEvent) { window.L.DomEvent.disableClickPropagation(chip); window.L.DomEvent.disableScrollPropagation(chip); }
+    mapEl.appendChild(chip);
+  }
+  if (chip.parentElement !== mapEl) mapEl.appendChild(chip);
+  return chip;
+}
+
+function setHomeNearbyChip(text, tone = "") {
+  const chip = getHomeNearbyChip();
+  if (!chip) return;
+  if (!text) { chip.hidden = true; return; }
+  chip.querySelector("#homeNearbyChipText").textContent = text;
+  chip.dataset.tone = tone;
+  const close = chip.querySelector("#homeNearbyChipClose");
+  if (close) close.setAttribute("aria-label", getLabel("close", "Sluiten"));
+  chip.hidden = false;
+}
+
 function renderHomeNearbyList() {
   const panel = document.getElementById("homeNearbyPanel");
-  const list = document.getElementById("homeNearbyList");
-  const status = document.getElementById("homeNearbyStatus");
-  if (!panel || !list || !homeNearbyState.active) return;
+  if (panel) panel.hidden = true;
+  if (!homeNearbyState.active) return;
   const { latitude, longitude } = homeNearbyState;
-  const nearby = homeGtfsMapSnapshots
-    .map((snapshot) => ({ snapshot, distance: calculateApproxDistanceMeters(latitude, longitude, snapshot.latitude, snapshot.longitude) }))
-    .filter((item) => item.distance <= NEARBY_RADIUS_METERS)
-    .sort((a, b) => a.distance - b.distance)
-    .slice(0, NEARBY_MAX_RESULTS);
-  if (status) {
-    status.textContent = nearby.length
-      ? getLabel("nearbyCount", "{count} voertuigen binnen {radius}").replace("{count}", String(nearby.length)).replace("{radius}", formatNearbyDistance(NEARBY_RADIUS_METERS))
-      : getLabel("nearbyNone", "Geen voertuigen binnen {radius} van je locatie.").replace("{radius}", formatNearbyDistance(NEARBY_RADIUS_METERS));
-  }
-  list.innerHTML = nearby.map(({ snapshot, distance }) => `
-    <li>
-      <button type="button" class="bb-nearby-item" data-nearby-vehicle="${escapeHtml(snapshot.vehicleId)}">
-        <span class="line-badge" style="--line-badge-bg:${escapeHtml(snapshot.routeColor)};--line-badge-fg:${escapeHtml(snapshot.routeTextColor)};">${escapeHtml(snapshot.routeShort || "?")}</span>
-        <span class="bb-nearby-copy">
-          <strong>${escapeHtml(snapshot.destinationText || getLabel("unknownDestination", "Onbekende bestemming"))}</strong>
-          <span>${escapeHtml(snapshot.displayVehicleId || snapshot.vehicleId)}${snapshot.type ? ` · ${escapeHtml(snapshot.type)}` : ""}</span>
-        </span>
-        <span class="bb-nearby-distance">${escapeHtml(formatNearbyDistance(distance))}</span>
-      </button>
-    </li>
-  `).join("");
-  panel.hidden = false;
+  const count = homeGtfsMapSnapshots.filter((snapshot) => calculateApproxDistanceMeters(latitude, longitude, snapshot.latitude, snapshot.longitude) <= NEARBY_RADIUS_METERS).length;
+  setHomeNearbyChip(count
+    ? getLabel("nearbyCount", "{count} voertuigen binnen {radius}").replace("{count}", String(count)).replace("{radius}", formatNearbyDistance(NEARBY_RADIUS_METERS))
+    : getLabel("nearbyNone", "Geen voertuigen binnen {radius} van je locatie.").replace("{radius}", formatNearbyDistance(NEARBY_RADIUS_METERS)), count ? "ok" : "muted");
 }
 
 function setHomeNearbyMarker() {
@@ -5672,11 +5683,11 @@ function setHomeNearbyMarker() {
   const position = [homeNearbyState.latitude, homeNearbyState.longitude];
   if (!homeNearbyState.marker) {
     homeNearbyState.marker = window.L.layerGroup([
-      window.L.circle(position, { radius: NEARBY_RADIUS_METERS, color: "#3b82f6", weight: 1, fillOpacity: 0.06, interactive: false }),
+      window.L.circle(position, { radius: NEARBY_RADIUS_METERS, color: "#3b82f6", weight: 1, fillOpacity: 0.05, interactive: false }),
       window.L.circleMarker(position, { radius: 7, color: "#ffffff", weight: 3, fillColor: "#3b82f6", fillOpacity: 1, interactive: false })
     ]).addTo(homeGtfsMap);
   }
-  homeGtfsMap.fitBounds(window.L.latLng(position).toBounds(NEARBY_RADIUS_METERS * 2), { animate: !settings.reduceMotion });
+  homeGtfsMap.setView(position, Math.max(homeGtfsMap.getZoom(), NEARBY_ZOOM), { animate: !settings.reduceMotion });
 }
 
 function stopHomeNearby() {
@@ -5685,26 +5696,21 @@ function stopHomeNearby() {
   homeNearbyState.marker = null;
   const panel = document.getElementById("homeNearbyPanel");
   if (panel) panel.hidden = true;
+  setHomeNearbyChip("");
   const btn = document.getElementById("homeNearbyBtn");
-  btn?.classList.remove("is-active");
+  btn?.classList.remove("is-active", "is-busy");
   btn?.setAttribute("aria-pressed", "false");
 }
 
 function startHomeNearby() {
   const btn = document.getElementById("homeNearbyBtn");
-  const panel = document.getElementById("homeNearbyPanel");
-  const status = document.getElementById("homeNearbyStatus");
   if (homeNearbyState.active) { stopHomeNearby(); return; }
   if (!("geolocation" in navigator)) {
-    if (panel && status) { panel.hidden = false; status.textContent = getLabel("nearbyUnsupported", "Je toestel kan je locatie niet doorgeven."); }
+    setHomeNearbyChip(getLabel("nearbyUnsupported", "Je toestel kan je locatie niet doorgeven."), "error");
     return;
   }
   btn?.classList.add("is-busy");
-  if (panel && status) {
-    panel.hidden = false;
-    status.textContent = getLabel("nearbyLocating", "Je locatie wordt bepaald…");
-    document.getElementById("homeNearbyList")?.replaceChildren();
-  }
+  setHomeNearbyChip(getLabel("nearbyLocating", "Je locatie wordt bepaald…"), "busy");
   navigator.geolocation.getCurrentPosition(async (position) => {
     btn?.classList.remove("is-busy");
     homeNearbyState = { ...homeNearbyState, active: true, latitude: position.coords.latitude, longitude: position.coords.longitude };
@@ -5717,13 +5723,14 @@ function startHomeNearby() {
     renderHomeNearbyList();
   }, () => {
     btn?.classList.remove("is-busy");
-    if (status) status.textContent = getLabel("nearbyDenied", "Geen toegang tot je locatie. Sta locatie toe in je browser.");
+    setHomeNearbyChip(getLabel("nearbyDenied", "Geen toegang tot je locatie. Sta locatie toe in je browser."), "error");
+    setTimeout(() => { if (!homeNearbyState.active) setHomeNearbyChip(""); }, 6000);
   }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 30000 });
 }
 
 if (typeof document !== "undefined") document.addEventListener("click", (event) => {
   if (event.target.closest?.("#homeNearbyBtn")) { startHomeNearby(); return; }
-  if (event.target.closest?.("#homeNearbyCloseBtn")) { stopHomeNearby(); return; }
+  if (event.target.closest?.("#homeNearbyCloseBtn, #homeNearbyChipClose")) { stopHomeNearby(); return; }
   const item = event.target.closest?.("[data-nearby-vehicle]");
   if (!item) return;
   const snapshot = homeGtfsMapSnapshots.find((entry) => entry.vehicleId === item.dataset.nearbyVehicle);
@@ -8417,8 +8424,16 @@ function updateSystemUiThemeColor() {
     css.getPropertyValue("--page-top").trim() ||
     css.getPropertyValue("--bg-gradient-top").trim() ||
     css.getPropertyValue("--bg").trim();
-  const nextThemeColor =
+  let nextThemeColor =
     resolveCssColorToHex(rawThemeColor) || (resolvedTheme === "dark" ? "#171a1f" : "#f8fafc");
+  // App-venster met eigen titelbalk: de balk is een eigen blok (kaartkleur) en de 3 vensterknoppen
+  // krijgen via theme-color exact dezelfde kleur, zodat ze bij dat blok horen.
+  const isWco = !!window.matchMedia?.("(display-mode: window-controls-overlay)").matches;
+  if (isWco) {
+    const blockColor = resolveCssColorToHex(css.getPropertyValue("--surface").trim());
+    if (blockColor) nextThemeColor = blockColor;
+  }
+  root.style.setProperty("--bb-chrome-bg", nextThemeColor);
   themeColorMetaEls.forEach((metaEl) => {
     metaEl.removeAttribute("media");
     metaEl.setAttribute("content", nextThemeColor);
@@ -8426,9 +8441,25 @@ function updateSystemUiThemeColor() {
   if (colorSchemeMetaEl) colorSchemeMetaEl.setAttribute("content", resolvedTheme);
   if (typeof syncBrandAssets === "function") syncBrandAssets();
   if (typeof renderSettingChoices === "function") renderSettingChoices();
+  try { syncStartupImages(); } catch (_) {}
 }
 
 window.updateSystemUiThemeColor = updateSystemUiThemeColor;
+
+// iPhone/iPad-opstartscherm in het gekozen kleurthema (en licht/donker als dat vast staat).
+// iOS leest dit bij "Zet op beginscherm", dus de app opent met hetzelfde scherm als de site.
+function syncStartupImages() {
+  const theme = document.documentElement.getAttribute("data-color-theme") || "classic";
+  const forced = settings?.theme === "light" || settings?.theme === "dark" ? settings.theme : "";
+  document.querySelectorAll('link[rel="apple-touch-startup-image"]').forEach((link) => {
+    const media = link.getAttribute("media") || "";
+    const scheme = forced || (/prefers-color-scheme:\s*light/.test(media) ? "light" : "dark");
+    const href = link.getAttribute("href") || "";
+    const next = href.replace(/splash\/[a-z0-9]+\/(apple-splash-\d+x\d+)-(light|dark)\.png/, `splash/${theme}/$1-${scheme}.png`);
+    if (next !== href) link.setAttribute("href", next);
+  });
+}
+try { window.matchMedia("(display-mode: window-controls-overlay)").addEventListener("change", () => updateSystemUiThemeColor()); } catch (_) {}
 
 // Logo per kleurthema: het beeldmerk op de site is een inline SVG (#bb-mark) met
 // CSS-variabelen. De favicon wordt hier uit diezelfde SVG opgebouwd in de
@@ -8670,6 +8701,8 @@ function applyTranslations() {
   if (heroMapTextEl) heroMapTextEl.textContent = getLabel("heroMap", "Live kaart");
   const heroStatLiveEl = document.getElementById("heroStatLive");
   if (heroStatLiveEl) heroStatLiveEl.textContent = getLabel("heroLiveVehicles", "voertuigen onderweg");
+  const navLiveEl = document.getElementById("navLiveText");
+  if (navLiveEl) navLiveEl.textContent = getLabel("heroLiveVehicles", "voertuigen onderweg");
   if (installBtn) installBtn.textContent = t("install");
   const menuLabel = getLabel("menu", "Menu");
   if (primaryNavigationEl) primaryNavigationEl.setAttribute("aria-label", getLabel("primaryNavigation", "Hoofdnavigatie"));
@@ -14257,15 +14290,22 @@ function applyExtraTranslations() {
     if (element) element.dataset.short = getLabel(key, fallback);
   });
   [
-    ["bbAboutEyebrow", "aboutEyebrow", "Wat is BUSBIB?"],
     ["bbAboutTitle", "aboutTitle", "De databank van elke bus en tram"],
     ["bbAboutLead", "aboutLead", "BUSBIB verzamelt de gegevens, foto's en geschiedenis van de voertuigen van De Lijn, en toont live waar ze nu rijden. Gemaakt door spotters, voor iedereen die van openbaar vervoer houdt."],
     ["bbAboutBusesLabel", "aboutBuses", "bussen"],
     ["bbAboutTramsLabel", "aboutTrams", "trams"],
     ["bbAboutModelsLabel", "aboutModels", "modellen"],
-    ["bbAboutFactLabel", "aboutFactLabel", "Wist je dat?"],
-    ["bbAboutNextFact", "aboutNextFact", "Nog een weetje"],
-    ["bbAboutRandom", "aboutRandom", "Verras me"]
+    ["bbGoLabel", "goLabel", "Snel naar"],
+    ["bbGoRandom", "aboutRandom", "Verras me"],
+    ["bbGoRandomSub", "goRandomSub", "Open een willekeurig voertuig"],
+    ["bbGoNearby", "nearbyTitle", "In de buurt"],
+    ["bbGoNearbySub", "goNearbySub", "Voertuigen rond jouw locatie"],
+    ["bbGoUpload", "photoUploadOpen", "Foto insturen"],
+    ["bbGoUploadSub", "goUploadSub", "Deel je eigen spotfoto"],
+    ["bbGoLine", "lineSearch", "Lijn zoeken"],
+    ["bbGoLineSub", "goLineSub", "Alle ritten en voertuigen op een lijn"],
+    ["bbGoStop", "haltSearch", "Halte zoeken"],
+    ["bbGoStopSub", "goStopSub", "Vertrekken en wat er nu rijdt"]
   ].forEach(([id, key, fallback]) => {
     const element = document.getElementById(id);
     if (element) element.textContent = getLabel(key, fallback);
@@ -14275,6 +14315,7 @@ function applyExtraTranslations() {
   if (pwModalSummary) pwModalSummary.textContent = getLabel("widgetPickHint", "Kies tot drie voertuigen met foto voor je startpagina.");
   if (typeof renderAboutBusbib === "function") renderAboutBusbib();
   if (typeof applyQuickLabels === "function") applyQuickLabels();
+  if (typeof applyMenuTileLabels === "function") applyMenuTileLabels();
 }
 
 // ===== "Wat is BUSBIB?" op de startpagina: cijfers en weetjes uit de databank =====
@@ -14325,9 +14366,10 @@ function renderAboutBusbib() {
   setText("bbAboutBuses", fmt(buses));
   setText("bbAboutTrams", fmt(trams));
   setText("bbAboutModels", fmt(models));
-  const facts = getAboutFacts();
+  renderNewestVehicle();
   const factEl = document.getElementById("bbAboutFact");
   if (!factEl) return;
+  const facts = getAboutFacts();
   if (!facts.length) { factEl.textContent = getLabel("aboutFactLive", "Op de live kaart zie je elke paar seconden waar de voertuigen van De Lijn nu rijden."); return; }
   const fact = facts[aboutFactIndex % facts.length];
   factEl.textContent = fact.text;
@@ -14348,6 +14390,41 @@ function renderAboutBusbib() {
   void factEl.offsetWidth;
   factEl.classList.add("is-new");
 }
+// Nieuwste voertuig in de databank (op basis van de datum "In dienst")
+var bbNewestId = "";
+function renderNewestVehicle() {
+  const btn = document.getElementById("bbNewest");
+  if (!btn) return;
+  const valid = (value) => { const text = cleanText(value); return text && text !== "/" ? text : ""; };
+  const dateValue = (vehicle) => {
+    const text = valid(vehicle?.["In dienst"]);
+    const iso = /(\d{4})-(\d{2})-(\d{2})/.exec(text);
+    if (iso) return Number(iso[1] + iso[2] + iso[3]);
+    const be = /(\d{1,2})[./-](\d{1,2})[./-](\d{4})/.exec(text);
+    if (be) return Number(be[3] + be[2].padStart(2, "0") + be[1].padStart(2, "0"));
+    const year = getAboutYear(text);
+    return year ? year * 10000 : 0;
+  };
+  let best = null; let bestDate = 0;
+  voertuigen.forEach((vehicle) => {
+    if (!valid(vehicle?.Voertuignummer) || valid(vehicle["Uit dienst"])) return;
+    const date = dateValue(vehicle);
+    if (date > bestDate) { best = vehicle; bestDate = date; }
+  });
+  if (!best) { btn.hidden = true; return; }
+  bbNewestId = best.Voertuignummer;
+  const kind = best.Voertuigsoort === "tram" ? getLabel("mapTram", "Tram") : getLabel("aboutBus", "Bus");
+  document.getElementById("bbNewestLabel").textContent = getLabel("newestLabel", "Nieuwste in de databank");
+  document.getElementById("bbNewestId").textContent = `${kind} ${getVehicleDisplayId(best) || best.Voertuignummer}`;
+  document.getElementById("bbNewestModel").textContent = valid(best.Type);
+  btn.hidden = false;
+}
+document.getElementById("bbNewest")?.addEventListener("click", () => {
+  if (!bbNewestId) return;
+  setVehicleInputResolvedId(voertuigInput, bbNewestId);
+  voertuigInput.value = getVehicleDisplayId(bbNewestId) || bbNewestId;
+  void zoekAlles({ historyMode: "push", closeKeyboard: true });
+});
 document.getElementById("bbAboutNextFact")?.addEventListener("click", () => { aboutFactIndex += 1; renderAboutBusbib(); });
 document.getElementById("bbAboutRandom")?.addEventListener("click", () => { void openRandomVehicle(); });
 Promise.resolve(typeof laadVoertuigen === "function" ? laadVoertuigen() : null).then(() => { renderAboutBusbib(); applyExtraTranslations(); }).catch(() => {});
@@ -14640,10 +14717,10 @@ function renderSearchPage() {
       <div>
         <span class="bb-sr-kicker">${escapeHtml(getLabel("searchResultsFor", "Zoekresultaten"))}</span>
         <h1>“${escapeHtml(query)}”</h1>
-        <p class="bb-sr-stats"><span><b>${total}</b> ${escapeHtml(getLabel("searchHits", "resultaten"))}</span></p>
+        <p class="bb-sr-stats"><span><b>${total}</b> ${escapeHtml(total === 1 ? getLabel("searchHit", "resultaat") : getLabel("searchHits", "resultaten"))}</span></p>
       </div>
     </header>
-    ${total ? `<div class="bb-sr-chips" role="toolbar">${chip("all", getLabel("searchAll", "Alles"), total)}${chip("owners", getLabel("searchOwners", "Eigenaars"), results.owners.length)}${chip("models", getLabel("searchModels", "Modellen"), results.models.length)}${chip("vehicles", getLabel("searchVehiclesTitle", "Voertuigen"), results.vehicles.length)}</div>` : ""}
+    ${[results.owners, results.models, results.vehicles].filter((list) => list.length).length > 1 ? `<div class="bb-sr-chips" role="toolbar">${chip("all", getLabel("searchAll", "Alles"), total)}${chip("owners", getLabel("searchOwners", "Eigenaars"), results.owners.length)}${chip("models", getLabel("searchModels", "Modellen"), results.models.length)}${chip("vehicles", getLabel("searchVehiclesTitle", "Voertuigen"), results.vehicles.length)}</div>` : ""}
     ${section("owners", getLabel("searchOwners", "Eigenaars"), results.owners, groupCardMarkup)}
     ${section("models", getLabel("searchModels", "Modellen"), results.models, groupCardMarkup)}
     ${section("vehicles", getLabel("searchVehiclesTitle", "Voertuigen"), results.vehicles, vehicleRowMarkup)}
@@ -14817,7 +14894,12 @@ document.addEventListener("click", (event) => {
   event.preventDefault();
   const view = item.getAttribute("data-quick");
   if (view === "random") { void openRandomVehicle(); return; }
-  if (view === "nearby") { if (typeof startHomeNearby === "function") startHomeNearby(); return; }
+  if (view === "nearby") {
+    if (typeof startHomeNearby !== "function") return;
+    if (homeGtfsMapPanelEl?.hidden) { navigateToPage("kaart"); setTimeout(() => startHomeNearby(), 450); }
+    else startHomeNearby();
+    return;
+  }
   if (view === "upload") { if (typeof openPhotoUploadForm === "function") openPhotoUploadForm({}); return; }
   navigateToPage(view);
 });
@@ -14826,3 +14908,43 @@ function applyQuickLabels() {
     .forEach(([id, key, fallback]) => { const el = document.getElementById(id); if (el) el.textContent = getLabel(key, fallback); });
 }
 applyQuickLabels();
+
+
+// ===== Menu: extra tegels =====
+var bbInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  bbInstallPrompt = event;
+  document.querySelectorAll('[data-menu-action="install"]').forEach((el) => { el.hidden = false; });
+});
+window.addEventListener("appinstalled", () => {
+  bbInstallPrompt = null;
+  document.querySelectorAll('[data-menu-action="install"]').forEach((el) => { el.hidden = true; });
+});
+document.addEventListener("click", async (event) => {
+  const tile = event.target instanceof Element ? event.target.closest("[data-menu-action]") : null;
+  if (!tile) return;
+  const action = tile.getAttribute("data-menu-action");
+  if (action === "random") { void openRandomVehicle(); return; }
+  if (action === "nearby") { navigateToPage("home"); setTimeout(() => { if (typeof startHomeNearby === "function") startHomeNearby(); }, 150); return; }
+  if (action === "python") { if (typeof startPythonDownload === "function") startPythonDownload(); return; }
+  if (action === "feedback") { document.getElementById("footerReviewBtn")?.click(); return; }
+  if (action === "install" && bbInstallPrompt) { bbInstallPrompt.prompt(); try { await bbInstallPrompt.userChoice; } catch (_) {} bbInstallPrompt = null; return; }
+  if (action === "share") {
+    const data = { title: "BUSBIB", text: getLabel("shareAppText", "Elk voertuig. Elk verhaal. Zoek elke bus en tram op BUSBIB."), url: "https://busbib.be/" };
+    try {
+      if (navigator.share) await navigator.share(data);
+      else { await navigator.clipboard.writeText(data.url); showStatusBanner({ id: "share", tone: "ok", text: getLabel("linkCopied", "Link gekopieerd"), timeout: 2500 }); }
+    } catch (_) { /* geannuleerd */ }
+  }
+});
+function applyMenuTileLabels() {
+  [["menuTileRandom", "aboutRandom", "Verras me"], ["menuTileRandomText", "menuTileRandomText", "Een willekeurig voertuig"],
+   ["menuTileNearby", "nearbyTitle", "In de buurt"], ["menuTileNearbyText", "menuTileNearbyText", "Voertuigen rond jou"],
+   ["menuTileShare", "menuTileShare", "BUSBIB delen"], ["menuTileShareText", "menuTileShareText", "Stuur de site door"],
+   ["menuTileInstall", "menuTileInstall", "Installeer de app"], ["menuTileInstallText", "menuTileInstallText", "Op gsm of pc"],
+   ["menuTilePython", "menuTilePython", "Python-versie"], ["menuTilePythonText", "menuTilePythonText", "Zoeken zonder site"],
+   ["menuTileFeedback", "menuTileFeedback", "Feedback"], ["menuTileFeedbackText", "menuTileFeedbackText", "Laat iets weten"]]
+    .forEach(([id, key, fallback]) => { const el = document.getElementById(id); if (el) el.textContent = getLabel(key, fallback); });
+}
+applyMenuTileLabels();

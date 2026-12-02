@@ -1,6 +1,6 @@
 // Eén versie voor de hele app. index.html gebruikt dezelfde ?v=-waarde; vergeten aan te passen is geen
 // probleem meer: app-bestanden worden altijd op de achtergrond ververst (stale-while-revalidate).
-const VERSION = '20261202-02';
+const VERSION = '20261202-07';
 const CACHE_NAME = `busbib-${VERSION}`;
 const PHOTO_CACHE_NAME = 'busbib-photos-v4';
 const STATE_CACHE_NAME = 'bbstate-v1';
@@ -61,7 +61,7 @@ async function cleanResponse(response) {
 function isExternalLibraryRequest(href) {
   try {
     const url = new URL(href);
-    return (url.hostname === 'unpkg.com' && url.pathname.startsWith('/leaflet/')) ||
+    return (url.hostname === 'unpkg.com' && url.pathname.startsWith('/leaflet')) ||
       url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
   } catch (_) {
     return false;
@@ -277,7 +277,7 @@ self.addEventListener('fetch', event => {
   // External calls: network first, fallback to cache
   if (url.hostname !== self.location.hostname) {
     const cacheExternalAsset =
-      url.hostname === 'unpkg.com' && url.pathname.startsWith('/leaflet/') ||
+      url.hostname === 'unpkg.com' && url.pathname.startsWith('/leaflet') ||
       url.hostname === 'fonts.googleapis.com' ||
       url.hostname === 'fonts.gstatic.com';
     if (!cacheExternalAsset) return;

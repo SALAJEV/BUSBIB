@@ -3163,3 +3163,54 @@ Object.assign(window.BB_TRANSLATIONS.i18n.en, { settingsRealtime: "Real-time" })
   Object.assign(i18n.es || (i18n.es = {}), {"vehiclePlaceholderShort": "Número, dueño o modelo"});
   Object.assign(i18n.ru || (i18n.ru = {}), {"vehiclePlaceholderShort": "Номер, владелец, модель"});
 })();
+
+// Menu-tegels
+(function () {
+  const i18n = window.BB_TRANSLATIONS.i18n;
+  Object.assign(i18n.nl || (i18n.nl = {}), {"menuTileRandomText": "Een willekeurig voertuig", "menuTileNearbyText": "Voertuigen rond jou", "menuTileShare": "BUSBIB delen", "menuTileShareText": "Stuur de site door", "menuTileInstall": "Installeer de app", "menuTileInstallText": "Op gsm of pc", "menuTilePython": "Python-versie", "menuTilePythonText": "Zoeken zonder site", "menuTileFeedback": "Feedback", "menuTileFeedbackText": "Laat iets weten", "shareAppText": "Elk voertuig. Elk verhaal. Zoek elke bus en tram op BUSBIB.", "linkCopied": "Link gekopieerd", "nearbyTitle": "In de buurt"});
+  Object.assign(i18n.fr || (i18n.fr = {}), {"menuTileRandomText": "Un véhicule au hasard", "menuTileNearbyText": "Véhicules autour de vous", "menuTileShare": "Partager BUSBIB", "menuTileShareText": "Envoyer le site", "menuTileInstall": "Installer l'app", "menuTileInstallText": "Sur mobile ou PC", "menuTilePython": "Version Python", "menuTilePythonText": "Chercher sans le site", "menuTileFeedback": "Avis", "menuTileFeedbackText": "Donnez votre avis", "shareAppText": "Chaque véhicule. Chaque histoire. Trouvez chaque bus et tram sur BUSBIB.", "linkCopied": "Lien copié", "nearbyTitle": "À proximité"});
+  Object.assign(i18n.en || (i18n.en = {}), {"menuTileRandomText": "A random vehicle", "menuTileNearbyText": "Vehicles around you", "menuTileShare": "Share BUSBIB", "menuTileShareText": "Send the site", "menuTileInstall": "Install the app", "menuTileInstallText": "On phone or PC", "menuTilePython": "Python version", "menuTilePythonText": "Search without the site", "menuTileFeedback": "Feedback", "menuTileFeedbackText": "Let us know", "shareAppText": "Every vehicle. Every story. Find every bus and tram on BUSBIB.", "linkCopied": "Link copied", "nearbyTitle": "Nearby"});
+  Object.assign(i18n.de || (i18n.de = {}), {"menuTileRandomText": "Ein zufälliges Fahrzeug", "menuTileNearbyText": "Fahrzeuge in deiner Nähe", "menuTileShare": "BUSBIB teilen", "menuTileShareText": "Seite weiterschicken", "menuTileInstall": "App installieren", "menuTileInstallText": "Auf Handy oder PC", "menuTilePython": "Python-Version", "menuTilePythonText": "Suchen ohne Website", "menuTileFeedback": "Feedback", "menuTileFeedbackText": "Sag uns Bescheid", "shareAppText": "Jedes Fahrzeug. Jede Geschichte. Finde jeden Bus und jede Tram auf BUSBIB.", "linkCopied": "Link kopiert", "nearbyTitle": "In der Nähe"});
+  Object.assign(i18n.pl || (i18n.pl = {}), {"menuTileRandomText": "Losowy pojazd", "menuTileNearbyText": "Pojazdy w pobliżu", "menuTileShare": "Udostępnij BUSBIB", "menuTileShareText": "Wyślij stronę", "menuTileInstall": "Zainstaluj aplikację", "menuTileInstallText": "Na telefonie lub PC", "menuTilePython": "Wersja Python", "menuTilePythonText": "Szukaj bez strony", "menuTileFeedback": "Opinia", "menuTileFeedbackText": "Daj znać", "shareAppText": "Każdy pojazd. Każda historia. Znajdź każdy autobus i tramwaj w BUSBIB.", "linkCopied": "Link skopiowany", "nearbyTitle": "W pobliżu"});
+  Object.assign(i18n.es || (i18n.es = {}), {"menuTileRandomText": "Un vehículo al azar", "menuTileNearbyText": "Vehículos cerca de ti", "menuTileShare": "Compartir BUSBIB", "menuTileShareText": "Enviar el sitio", "menuTileInstall": "Instalar la app", "menuTileInstallText": "En móvil o PC", "menuTilePython": "Versión Python", "menuTilePythonText": "Buscar sin el sitio", "menuTileFeedback": "Opinión", "menuTileFeedbackText": "Cuéntanos", "shareAppText": "Cada vehículo. Cada historia. Encuentra cada autobús y tranvía en BUSBIB.", "linkCopied": "Enlace copiado", "nearbyTitle": "Cerca"});
+  Object.assign(i18n.ru || (i18n.ru = {}), {"menuTileRandomText": "Случайный транспорт", "menuTileNearbyText": "Транспорт рядом", "menuTileShare": "Поделиться BUSBIB", "menuTileShareText": "Отправить сайт", "menuTileInstall": "Установить приложение", "menuTileInstallText": "На телефоне или ПК", "menuTilePython": "Версия Python", "menuTilePythonText": "Поиск без сайта", "menuTileFeedback": "Отзыв", "menuTileFeedbackText": "Напишите нам", "shareAppText": "Каждый транспорт. Каждая история. Найдите любой автобус и трамвай на BUSBIB.", "linkCopied": "Ссылка скопирована", "nearbyTitle": "Рядом"});
+})();
+
+// Korte zoektekst (gsm) v2
+(function () {
+  const i18n = window.BB_TRANSLATIONS.i18n;
+  Object.assign(i18n.nl || (i18n.nl = {}), {"vehiclePlaceholderShort": "Zoek een voertuig"});
+  Object.assign(i18n.fr || (i18n.fr = {}), {"vehiclePlaceholderShort": "Chercher un véhicule"});
+  Object.assign(i18n.en || (i18n.en = {}), {"vehiclePlaceholderShort": "Find a vehicle"});
+  Object.assign(i18n.de || (i18n.de = {}), {"vehiclePlaceholderShort": "Fahrzeug suchen"});
+  Object.assign(i18n.pl || (i18n.pl = {}), {"vehiclePlaceholderShort": "Szukaj pojazdu"});
+  Object.assign(i18n.es || (i18n.es = {}), {"vehiclePlaceholderShort": "Buscar vehículo"});
+  Object.assign(i18n.ru || (i18n.ru = {}), {"vehiclePlaceholderShort": "Найти транспорт"});
+})();
+
+// ===== v311: "Snel naar" op de startpagina =====
+(function () {
+  if (typeof i18n === "undefined") return;
+  const add = (lang, values) => Object.assign(i18n[lang] || (i18n[lang] = {}), values);
+  add("nl", { goLabel: "Snel naar", goRandomSub: "Open een willekeurig voertuig", goNearbySub: "Voertuigen rond jouw locatie", goUploadSub: "Deel je eigen spotfoto", goLineSub: "Alle ritten en voertuigen op een lijn", goStopSub: "Vertrekken en wat er nu rijdt" });
+  add("fr", { goLabel: "Accès rapide", goRandomSub: "Ouvrir un véhicule au hasard", goNearbySub: "Véhicules autour de vous", goUploadSub: "Partagez votre propre photo", goLineSub: "Tous les trajets et véhicules d'une ligne", goStopSub: "Départs et ce qui roule maintenant" });
+  add("en", { goLabel: "Quick links", goRandomSub: "Open a random vehicle", goNearbySub: "Vehicles around your location", goUploadSub: "Share your own spotting photo", goLineSub: "All trips and vehicles on a line", goStopSub: "Departures and what's running now" });
+  add("de", { goLabel: "Schnellzugriff", goRandomSub: "Ein zufälliges Fahrzeug öffnen", goNearbySub: "Fahrzeuge in deiner Nähe", goUploadSub: "Teile dein eigenes Spotterfoto", goLineSub: "Alle Fahrten und Fahrzeuge einer Linie", goStopSub: "Abfahrten und was gerade fährt" });
+  add("pl", { goLabel: "Na skróty", goRandomSub: "Otwórz losowy pojazd", goNearbySub: "Pojazdy wokół ciebie", goUploadSub: "Udostępnij własne zdjęcie", goLineSub: "Wszystkie kursy i pojazdy na linii", goStopSub: "Odjazdy i co teraz jeździ" });
+  add("es", { goLabel: "Acceso rápido", goRandomSub: "Abrir un vehículo al azar", goNearbySub: "Vehículos cerca de ti", goUploadSub: "Comparte tu propia foto", goLineSub: "Todos los viajes y vehículos de una línea", goStopSub: "Salidas y lo que circula ahora" });
+  add("ru", { goLabel: "Быстрый доступ", goRandomSub: "Открыть случайный транспорт", goNearbySub: "Транспорт рядом с вами", goUploadSub: "Поделитесь своим фото", goLineSub: "Все рейсы и транспорт на линии", goStopSub: "Отправления и что едет сейчас" });
+})();
+
+(function () {
+  if (typeof i18n === "undefined") return;
+  const add = (lang, values) => Object.assign(i18n[lang] || (i18n[lang] = {}), values);
+  add("nl", { searchHit: "resultaat" }); add("fr", { searchHit: "résultat" }); add("en", { searchHit: "result" });
+  add("de", { searchHit: "Ergebnis" }); add("pl", { searchHit: "wynik" }); add("es", { searchHit: "resultado" }); add("ru", { searchHit: "результат" });
+})();
+
+(function () {
+  if (typeof i18n === "undefined") return;
+  const add = (lang, values) => Object.assign(i18n[lang] || (i18n[lang] = {}), values);
+  add("nl", { newestLabel: "Nieuwste in de databank" }); add("fr", { newestLabel: "Le plus récent de la base" }); add("en", { newestLabel: "Newest in the database" });
+  add("de", { newestLabel: "Neuestes in der Datenbank" }); add("pl", { newestLabel: "Najnowszy w bazie" }); add("es", { newestLabel: "Lo más nuevo de la base" }); add("ru", { newestLabel: "Новинка в базе" });
+})();

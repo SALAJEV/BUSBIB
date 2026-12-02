@@ -3,6 +3,6 @@
   <visual version="2" branding="name">
     <binding template="TileSquare150x150Text04" fallback="TileSquareText04"><text id="1">Bus, tram en meer – in één databank.</text></binding>
     <binding template="TileWide310x150Text04" fallback="TileWideText04"><text id="1">Bus, tram en meer – in één databank.</text></binding>
-    <binding template="TileSquare310x310TextList02"><text id="1">BUSBIB</text><text id="2">Bus, tram en meer – in één databank.</text><text id="3">busbib.be</text></binding>
+    <binding template="TileSquare310x310TextList02"><text id="1">Bus, tram en meer – in één databank.</text><text id="2">busbib.be</text></binding>
   </visual>
 </tile>

@@ -1,0 +1,26 @@
+# Cloudflare Pages – cache-instellingen (sneller laden bij een volgend bezoek)
+
+# Afbeeldingen, iconen en opstartschermen veranderen zelden: 30 dagen bewaren
+/media/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/favicon.ico
+  Cache-Control: public, max-age=2592000
+
+# CSS en JS: kort bewaren en op de achtergrond vernieuwen (de site gebruikt ?v= per versie)
+/css/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+/js/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+
+# De service worker en de pagina zelf altijd vers ophalen, zodat updates meteen werken
+/sw.js
+  Cache-Control: no-cache
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/manifest.json
+  Cache-Control: public, max-age=3600
+/manifest-windows.json
+  Cache-Control: public, max-age=3600
