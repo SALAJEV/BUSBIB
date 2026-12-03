@@ -4865,39 +4865,47 @@ async function applyRouteStateFromLocation() {
   }
 }
 
+// Voertuigkaartje hangt vast aan het voertuig op de kaart: het beweegt mee bij slepen, zoomen en live updates.
 function positionHomeGtfsVehicleCard() {
   const cardEl = document.getElementById("homeGtfsVehicleCard");
   const map = cardEl?._map;
   if (!cardEl || cardEl.hidden || !map || !cardEl._anchorLatLng) return;
-  const isMapFullscreen =
-    document.fullscreenElement === homeGtfsMapPanelEl ||
-    homeGtfsMapPanelEl?.classList.contains("map-fullscreen-fallback");
-  const cardParent = isMapFullscreen ? homeGtfsMapPanelEl : document.body;
-  if (cardParent && cardEl.parentElement !== cardParent) cardParent.appendChild(cardEl);
-  cardEl.classList.toggle("is-map-fullscreen-top", !!isMapFullscreen);
-  if (isMapFullscreen) {
-    cardEl.classList.remove("is-below");
-    cardEl.style.width = `min(340px, calc(100vw - 80px))`;
-    return;
+  const container = map.getContainer();
+  if (cardEl.parentElement !== container) {
+    container.appendChild(cardEl);
+    if (window.L?.DomEvent) {
+      window.L.DomEvent.disableClickPropagation(cardEl);
+      window.L.DomEvent.disableScrollPropagation(cardEl);
+    }
   }
-  const mapRect = map.getContainer().getBoundingClientRect();
+  cardEl.classList.remove("is-map-fullscreen-top");
+  const size = map.getSize();
   const point = map.latLngToContainerPoint(cardEl._anchorLatLng);
-  const x = mapRect.left + point.x;
-  const y = mapRect.top + point.y;
-  const margin = 12;
-  const gap = 18;
-  const width = Math.min(340, window.innerWidth - margin * 2);
+  const margin = 10;
+  const gap = 16;
+  // Bedieningspaneel over de volle breedte (GSM)? Dan nooit eronder of erover schuiven.
+  let minTop = margin;
+  const side = homeGtfsMapPanelEl?.querySelector(".bb-map-side");
+  if (side && side.offsetParent) {
+    const sideRect = side.getBoundingClientRect();
+    const boxRect = container.getBoundingClientRect();
+    if (sideRect.width > boxRect.width * 0.6 && sideRect.bottom > boxRect.top) minTop = Math.max(minTop, sideRect.bottom - boxRect.top + 8);
+  }
+  const width = Math.min(300, size.x - margin * 2);
   cardEl.style.width = `${width}px`;
   const height = cardEl.offsetHeight;
-  const left = Math.min(Math.max(x - width / 2, margin), window.innerWidth - width - margin);
-  const placeAbove = y - gap - height >= margin || window.innerHeight - y - gap - height < margin;
-  const top = Math.min(
-    Math.max(placeAbove ? y - gap - height : y + gap, margin),
-    Math.max(margin, window.innerHeight - height - margin)
-  );
-  const tail = Math.min(Math.max(x - left, 26), width - 26);
-  cardEl.style.left = `${left}px`;
-  cardEl.style.top = `${top}px`;
+  const outside = point.x < -20 || point.y < minTop - 20 || point.x > size.x + 20 || point.y > size.y + 20;
+  cardEl.classList.toggle("is-offscreen", outside);
+  const left = Math.min(Math.max(point.x - width / 2, margin), size.x - width - margin);
+  const roomAbove = point.y - gap - height >= minTop;
+  const roomBelow = point.y + gap + height <= size.y - margin;
+  const placeAbove = roomAbove || !roomBelow;
+  let top = placeAbove ? point.y - gap - height : point.y + gap;
+  top = Math.min(Math.max(top, minTop), Math.max(minTop, size.y - height - margin));
+  const tail = Math.min(Math.max(point.x - left, 22), width - 22);
+  cardEl.style.transform = `translate3d(${Math.round(left)}px, ${Math.round(top)}px, 0)`;
+  cardEl.style.left = "0px";
+  cardEl.style.top = "0px";
   cardEl.style.setProperty("--tail-x", `${tail}px`);
   cardEl.classList.toggle("is-below", !placeAbove);
 }
@@ -4945,7 +4953,7 @@ function buildVehicleMapPopup(snapshot) {
   const closeLabel = getLabel("close", "Sluiten");
   const icon = (path) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${path}</svg>`;
   return `
-    <div class="bb-vcard" data-card-vehicle-id="${escapeHtml(vehicleLinkId)}">
+    <div class="bb-vcard" data-card-vehicle-id="${escapeHtml(vehicleLinkId)}" style="--route:${escapeHtml(routeColor)};">
       <div class="bb-vcard-head">
         <span class="bb-vcard-kind" title="${escapeHtml(kindLabel)}">${buildVehicleKindIconMarkup(snapshot.vehicle || snapshot.vehicleId)}</span>
         <span class="bb-vcard-title">
@@ -4965,9 +4973,9 @@ function buildVehicleMapPopup(snapshot) {
       </div>
       <dl class="bb-vcard-facts">
         <div><dt>${escapeHtml(t("currentStop"))}</dt><dd>${escapeHtml(currentStop)}</dd></div>
-        <div><dt>${escapeHtml(getLabel("vehicleOwnerLabel", "Eigenaar"))}</dt><dd>${escapeHtml(owner)}</dd></div>
-        ${updatedText ? `<div><dt>${escapeHtml(t("lastUpdate"))}</dt><dd>${escapeHtml(updatedText)}${ageText ? ` <span class="bb-vcard-age">· ${escapeHtml(ageText)}</span>` : ""}</dd></div>` : ""}
+        ${owner !== "–" ? `<div><dt>${escapeHtml(getLabel("vehicleOwnerLabel", "Eigenaar"))}</dt><dd>${escapeHtml(owner)}</dd></div>` : ""}
       </dl>
+      ${updatedText ? `<p class="bb-vcard-updated"><span class="bb-vcard-live" aria-hidden="true"></span>${escapeHtml(ageText || updatedText)}</p>` : ""}
       <div class="bb-vcard-actions">
         <a class="btn bb-vcard-open" href="${escapeHtml(vehicleUrl || "#")}" data-home-gtfs-vehicle-id="${escapeHtml(vehicleLinkId)}">${escapeHtml(getLabel("mapOpenVehicle", "Voertuigfiche"))}</a>
         <button type="button" class="bb-vcard-btn${isFollowing ? " is-active" : ""}" data-vehicle-card-follow aria-pressed="${isFollowing}" title="${escapeHtml(getLabel("mapFollowHint", "Kaart blijft op dit voertuig gericht"))}">
@@ -4995,12 +5003,16 @@ function openHomeGtfsVehicleCardFor(snapshot, map = homeGtfsMap) {
   cardEl.hidden = false;
   cardEl._anchorLatLng = [snapshot.latitude, snapshot.longitude];
   cardEl._map = map;
-  if (!cardEl._bound) {
-    cardEl._bound = true;
-    const reposition = () => positionHomeGtfsVehicleCard();
-    map.on("move zoom resize", reposition);
-    window.addEventListener("resize", reposition);
-    window.addEventListener("scroll", reposition, { passive: true });
+  if (cardEl._boundMap !== map) {
+    cardEl._boundMap = map;
+    let frame = 0;
+    const reposition = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => { frame = 0; positionHomeGtfsVehicleCard(); });
+    };
+    map.on("move zoom resize viewreset", reposition);
+    map.on("zoomstart", () => cardEl.classList.add("is-zooming"));
+    map.on("zoomend", () => { cardEl.classList.remove("is-zooming"); positionHomeGtfsVehicleCard(); });
   }
   positionHomeGtfsVehicleCard();
 }
@@ -8472,7 +8484,7 @@ function buildThemedFaviconHref() {
   if (!symbol) return "";
   const css = getComputedStyle(document.documentElement);
   const markup = symbol.innerHTML.replace(/var\((--logo-[\w-]+),\s*(#[0-9a-fA-F]{6})\)/g, (match, name, fallback) =>
-    css.getPropertyValue(name).trim() || fallback);
+    css.getPropertyValue(name).trim() || fallback).replace(/rotate\(5 277 262\)/g, "rotate(0 277 262)");
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${symbol.getAttribute("viewBox")}">${markup}</svg>`;
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
@@ -9812,10 +9824,28 @@ async function confirmAndStartDownload(options = {}) {
   return true;
 }
 
-function startPythonDownload() {
-  triggerDirectDownload(PYTHON_MAIN_DOWNLOAD_URL, "BUSBIB.py");
-  void showAppAlert(getLabel("pythonDownloadStarted", "De download van script.py is gestart."));
+// Python-script downloaden als echt bestand (BUSBIB.py), ook op een voorbeeldadres van Cloudflare.
+async function startPythonDownload() {
+  const localUrl = "/downloads/BUSBIB.py";
+  try {
+    const response = await fetch(localUrl, { cache: "no-cache" });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const blob = new Blob([await response.arrayBuffer()], { type: "text/x-python" });
+    const objectUrl = URL.createObjectURL(blob);
+    triggerDirectDownload(objectUrl, "BUSBIB.py");
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 4000);
+  } catch (_) {
+    triggerDirectDownload(localUrl, "BUSBIB.py");
+  }
+  showStatusBanner({ id: "python", tone: "ok", text: getLabel("pythonDownloadStarted", "De download van BUSBIB.py is gestart."), timeout: 3500 });
 }
+
+// Het Python-script werkt enkel op een computer: op gsm en tablet de knop niet tonen.
+(function hidePythonOnMobile() {
+  const ua = navigator.userAgent || "";
+  const mobile = /Android|iPhone|iPad|iPod|Mobile|Silk|Kindle/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua)) || navigator.userAgentData?.mobile === true;
+  if (mobile) document.documentElement.classList.add("bb-is-mobile");
+})();
 
 async function resetSiteData() {
   if (!(await showAppConfirm(
@@ -12591,9 +12621,13 @@ function renderSuggestionList(listEl, inputEl, onSelect) {
     const icon = group.type === "owner"
       ? '<path d="M4 20.5v-11l8-5 8 5v11Z" class="fi"/><path d="M9.5 20.5v-6h5v6"/>'
       : '<rect x="3.5" y="5.5" width="17" height="12" rx="3" class="fi"/><path d="M3.5 11.5h17"/>';
-    li.innerHTML = `<span class="vehicle-suggestion-group-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${icon}</svg></span>
-      <span class="vehicle-suggestion-primary">${escapeHtml(group.name)}</span>
-      <span class="vehicle-suggestion-secondary">${escapeHtml(group.type === "owner" ? getLabel("searchOwner", "Eigenaar") : getLabel("searchModel", "Model"))} · ${group.vehicles.length} ${escapeHtml(getLabel("searchVehicles", "voertuigen"))}</span>`;
+    li.classList.add("bb-sg", "bb-sg--group");
+    li.innerHTML = `<span class="bb-sg__icon" aria-hidden="true"><svg viewBox="0 0 24 24">${icon}</svg></span>
+      <span class="bb-sg__text">
+        <span class="bb-sg__top"><strong>${escapeHtml(group.name)}</strong></span>
+        <span class="bb-sg__sub">${escapeHtml(group.type === "owner" ? getLabel("searchOwner", "Eigenaar") : getLabel("searchModel", "Model"))} · ${group.vehicles.length} ${escapeHtml(getLabel("searchVehicles", "voertuigen"))}</span>
+      </span>
+      <svg class="bb-sg__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>`;
     li.addEventListener("mousedown", (event) => event.preventDefault());
     li.addEventListener("click", () => {
       hideSuggestionList(listEl);
@@ -12616,10 +12650,26 @@ function renderSuggestionList(listEl, inputEl, onSelect) {
     li.tabIndex = isAndroidTvPlatform ? 0 : -1;
     li.setAttribute("role", "option");
     li.setAttribute("aria-selected", "false");
-    li.innerHTML = `
-      <span class="vehicle-suggestion-primary">${buildVehicleIdMarkup(vehicle, visibleVehicleId)}</span>
-      ${secondaryLabel ? `<span class="vehicle-suggestion-secondary">${escapeHtml(secondaryLabel)}</span>` : ""}
-    `;
+    if (inputEl === voertuigInput) {
+      const kind = getVehicleKind(vehicle);
+      const model = normalize(vehicle.Type);
+      const plate = normalize(getVehicleField(vehicle, vehiclePlateFieldKey));
+      const inService = !normalize(vehicle["Uit dienst"]) || normalize(vehicle["Uit dienst"]) === "/";
+      li.classList.add("bb-sg");
+      li.innerHTML = `
+        <span class="bb-sg__icon bb-sg__icon--${escapeHtml(kind)}" aria-hidden="true">${buildVehicleKindIconMarkup(vehicle)}</span>
+        <span class="bb-sg__text">
+          <span class="bb-sg__top"><strong>${escapeHtml(visibleVehicleId)}</strong>${plate && plate !== "/" ? `<span class="bb-sg__plate">${escapeHtml(plate)}</span>` : ""}${inService ? "" : `<span class="bb-sg__out">${escapeHtml(getLabel("searchOutOfService", "uit dienst"))}</span>`}</span>
+          <span class="bb-sg__sub">${escapeHtml(model && model !== "/" ? model : getLabel("unknownVehicleModel", "Onbekend voertuigmodel"))}</span>
+        </span>
+        <svg class="bb-sg__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      `;
+    } else {
+      li.innerHTML = `
+        <span class="vehicle-suggestion-primary">${buildVehicleIdMarkup(vehicle, visibleVehicleId)}</span>
+        ${secondaryLabel ? `<span class="vehicle-suggestion-secondary">${escapeHtml(secondaryLabel)}</span>` : ""}
+      `;
+    }
     li.addEventListener("mousedown", (event) => {
       event.preventDefault();
     });
@@ -12720,32 +12770,26 @@ function ensurePrimarySuggestionList() {
 function positionSuggestionList(listEl, inputEl) {
   if (!listEl || !inputEl || listEl.dataset.floating !== "1") return;
   listEl._anchorInput = inputEl;
-  const rect = inputEl.getBoundingClientRect();
-  const visual = window.visualViewport;
-  const viewportWidth = visual?.width || window.innerWidth || document.documentElement.clientWidth || rect.width;
-  const viewportLeft = visual?.offsetLeft || 0;
-  const availableWidth = Math.max(0, viewportWidth - 24);
-  const preferredWidth = inputEl.id === "voertuignummer" ? Math.max(rect.width, 280) : rect.width;
-  const width = Math.min(preferredWidth, availableWidth);
-  const left = Math.max(
-    viewportLeft + 12,
-    Math.min(rect.left, viewportLeft + viewportWidth - width - 12)
-  );
-  const visibleTop = visual ? visual.offsetTop : 0;
-  const visibleBottom = visibleTop + (visual ? visual.height : window.innerHeight);
-  const spaceBelow = visibleBottom - rect.bottom - 14;
-  const spaceAbove = rect.top - visibleTop - 14;
-  const wantedHeight = Math.min(listEl.scrollHeight || 0, 360);
-  const openAbove = spaceBelow < Math.min(wantedHeight, 220) && spaceAbove > spaceBelow;
-  const available = openAbove ? spaceAbove : spaceBelow;
-  listEl.style.maxHeight = `${Math.round(Math.max(0, Math.min(360, available)))}px`;
+  // Uitlijnen op de volledige zoekbalk (niet enkel het tekstveld). position: fixed hoort bij het
+  // layout-viewport, dus geen visualViewport-verschuivingen gebruiken (dat gaf rare plaatsing bij in-/uitzoomen).
+  const anchor = inputEl.id === "voertuignummer" ? (inputEl.closest(".search-row") || inputEl) : inputEl;
+  const rect = anchor.getBoundingClientRect();
+  const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+  const viewportHeight = document.documentElement.clientHeight || window.innerHeight;
+  const width = Math.min(Math.max(rect.width, 260), viewportWidth - 24);
+  const left = Math.max(12, Math.min(rect.left, viewportWidth - width - 12));
+  const gap = 8;
+  const spaceBelow = viewportHeight - rect.bottom - gap - 12;
+  const spaceAbove = rect.top - gap - 12;
+  const openAbove = spaceBelow < 180 && spaceAbove > spaceBelow;
+  const available = Math.max(120, openAbove ? spaceAbove : spaceBelow);
+  listEl.style.maxHeight = `${Math.round(Math.min(420, available))}px`;
   if (openAbove) {
-    const layoutHeight = document.documentElement.clientHeight || window.innerHeight;
     listEl.style.top = "auto";
-    listEl.style.bottom = `${Math.round(layoutHeight - rect.top + 6)}px`;
+    listEl.style.bottom = `${Math.round(viewportHeight - rect.top + gap)}px`;
   } else {
     listEl.style.bottom = "auto";
-    listEl.style.top = `${Math.round(rect.bottom + 6)}px`;
+    listEl.style.top = `${Math.round(rect.bottom + gap)}px`;
   }
   listEl.classList.toggle("opens-above", openAbove);
   listEl.style.left = `${Math.round(left)}px`;
@@ -13115,6 +13159,14 @@ async function zoekAlles(options = {}) {
     voertuigInput.value = query;
   }
   if(!query) return;
+  // Zoeken vanuit Menu, Instellingen, Lijn of Halte: eerst netjes naar de startpagina, dan het resultaat tonen.
+  const routeBeforeSearch = getRouteStateFromLocation();
+  if (routeBeforeSearch.view && routeBeforeSearch.view !== "home") {
+    const homeState = { view: "home", bus: "", compare: "" };
+    window.history.replaceState({ bbRoute: true, ...homeState }, "", buildUrlForRouteState(homeState));
+    try { await applyRouteStateFromLocation(); } catch (_) {}
+    if (voertuigInput && voertuigInput.value !== query) voertuigInput.value = query;
+  }
   if (showLoading) setPageLoading(true);
   setFavoritesPanel(false);
   if (query.toLowerCase() === "python") {
@@ -14476,6 +14528,33 @@ setInterval(() => { if (!document.hidden) tickLiveClock(); }, 1000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) tickLiveClock(); });
 
 // ===== Foto gedeeld vanuit het deelmenu van Windows/Android → insturen-formulier =====
+function putPhotoInUploadForm(file) {
+  const input = document.getElementById("photoUploadFile");
+  if (!input || !file || typeof DataTransfer === "undefined") return;
+  const transfer = new DataTransfer();
+  transfer.items.add(file);
+  input.files = transfer.files;
+  input.dispatchEvent(new Event("change", { bubbles: true }));
+}
+
+// Windows/ChromeOS: "Openen met BUSBIB" op een foto in Verkenner → meteen in het formulier "Foto insturen".
+if ("launchQueue" in window && typeof window.launchQueue?.setConsumer === "function") {
+  window.launchQueue.setConsumer(async (launchParams) => {
+    const handle = launchParams?.files?.[0];
+    if (!handle || typeof handle.getFile !== "function") return;
+    try {
+      const file = await handle.getFile();
+      if (!file || !/^image\//.test(file.type || "") && !/\.(jpe?g|png|webp|heic|heif)$/i.test(file.name || "")) return;
+      window.setTimeout(() => {
+        if (typeof openPhotoUploadForm === "function") openPhotoUploadForm({});
+        putPhotoInUploadForm(file);
+      }, SPLASH_MIN_VISIBLE_MS + 150);
+    } catch (error) {
+      console.warn("Geopend bestand kon niet geladen worden", error);
+    }
+  });
+}
+
 async function openSharedPhotoForUpload() {
   if (typeof openPhotoUploadForm !== "function") return;
   openPhotoUploadForm({});
@@ -14921,6 +15000,24 @@ window.addEventListener("appinstalled", () => {
   bbInstallPrompt = null;
   document.querySelectorAll('[data-menu-action="install"]').forEach((el) => { el.hidden = true; });
 });
+// Let op: het menupaneel stopt het doorgeven van klikken, dus deze luisteraar werkt in de capture-fase.
+async function shareBusbibSite() {
+  const data = { title: "BUSBIB", text: getLabel("shareAppText", "Elk voertuig. Elk verhaal. Zoek elke bus en tram op BUSBIB."), url: "https://busbib.be/" };
+  if (navigator.share) {
+    try { await navigator.share(data); return; }
+    catch (error) { if (error?.name === "AbortError") return; /* anders: link kopiëren */ }
+  }
+  let copied = false;
+  try { await navigator.clipboard.writeText(data.url); copied = true; } catch (_) {}
+  if (!copied) {
+    try {
+      const area = document.createElement("textarea");
+      area.value = data.url; area.setAttribute("readonly", ""); area.style.position = "fixed"; area.style.opacity = "0";
+      document.body.appendChild(area); area.select(); copied = document.execCommand("copy"); area.remove();
+    } catch (_) {}
+  }
+  showStatusBanner({ id: "share", tone: copied ? "ok" : "warn", text: copied ? getLabel("linkCopied", "Link gekopieerd") : "https://busbib.be/", timeout: 3000 });
+}
 document.addEventListener("click", async (event) => {
   const tile = event.target instanceof Element ? event.target.closest("[data-menu-action]") : null;
   if (!tile) return;
@@ -14928,16 +15025,10 @@ document.addEventListener("click", async (event) => {
   if (action === "random") { void openRandomVehicle(); return; }
   if (action === "nearby") { navigateToPage("home"); setTimeout(() => { if (typeof startHomeNearby === "function") startHomeNearby(); }, 150); return; }
   if (action === "python") { if (typeof startPythonDownload === "function") startPythonDownload(); return; }
-  if (action === "feedback") { document.getElementById("footerReviewBtn")?.click(); return; }
   if (action === "install" && bbInstallPrompt) { bbInstallPrompt.prompt(); try { await bbInstallPrompt.userChoice; } catch (_) {} bbInstallPrompt = null; return; }
-  if (action === "share") {
-    const data = { title: "BUSBIB", text: getLabel("shareAppText", "Elk voertuig. Elk verhaal. Zoek elke bus en tram op BUSBIB."), url: "https://busbib.be/" };
-    try {
-      if (navigator.share) await navigator.share(data);
-      else { await navigator.clipboard.writeText(data.url); showStatusBanner({ id: "share", tone: "ok", text: getLabel("linkCopied", "Link gekopieerd"), timeout: 2500 }); }
-    } catch (_) { /* geannuleerd */ }
-  }
-});
+  if (action === "share") { await shareBusbibSite(); }
+}, { capture: true });
+
 function applyMenuTileLabels() {
   [["menuTileRandom", "aboutRandom", "Verras me"], ["menuTileRandomText", "menuTileRandomText", "Een willekeurig voertuig"],
    ["menuTileNearby", "nearbyTitle", "In de buurt"], ["menuTileNearbyText", "menuTileNearbyText", "Voertuigen rond jou"],
@@ -14948,3 +15039,31 @@ function applyMenuTileLabels() {
     .forEach(([id, key, fallback]) => { const el = document.getElementById(id); if (el) el.textContent = getLabel(key, fallback); });
 }
 applyMenuTileLabels();
+
+
+// Lichte overgang bij het wisselen van pagina (respecteert "minder beweging").
+(function bbViewTransitions() {
+  const container = document.querySelector(".container");
+  if (!container || typeof MutationObserver === "undefined") return;
+  let lastView = document.body.dataset.pageView || "";
+  let lastResults = !!document.querySelector(".results-wrap.show");
+  let timer = 0;
+  const play = () => {
+    if (document.documentElement.getAttribute("data-reduce-motion") === "true") return;
+    container.classList.remove("bb-view-enter");
+    void container.offsetWidth;
+    container.classList.add("bb-view-enter");
+    clearTimeout(timer);
+    timer = setTimeout(() => container.classList.remove("bb-view-enter"), 700);
+  };
+  new MutationObserver(() => {
+    const view = document.body.dataset.pageView || "";
+    const results = !!document.querySelector(".results-wrap.show");
+    if (view !== lastView || results !== lastResults) { lastView = view; lastResults = results; play(); }
+  }).observe(document.body, { attributes: true, attributeFilter: ["data-page-view", "class"], subtree: false });
+  const resultsEl = document.querySelector(".results-wrap");
+  if (resultsEl) new MutationObserver(() => {
+    const results = resultsEl.classList.contains("show");
+    if (results !== lastResults) { lastResults = results; play(); }
+  }).observe(resultsEl, { attributes: true, attributeFilter: ["class"] });
+})();

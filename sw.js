@@ -1,6 +1,6 @@
 // Eén versie voor de hele app. index.html gebruikt dezelfde ?v=-waarde; vergeten aan te passen is geen
 // probleem meer: app-bestanden worden altijd op de achtergrond ververst (stale-while-revalidate).
-const VERSION = '20261202-07';
+const VERSION = '20261203-07';
 const CACHE_NAME = `busbib-${VERSION}`;
 const PHOTO_CACHE_NAME = 'busbib-photos-v4';
 const STATE_CACHE_NAME = 'bbstate-v1';
@@ -424,12 +424,14 @@ self.addEventListener('widgetclick', event => {
   event.waitUntil((async () => {
     const windows = await clients.matchAll({ type: 'window', includeUncontrolled: true });
     const existing = windows.find(c => new URL(c.url).origin === self.location.origin);
+    // Bestaand app-venster hergebruiken; lukt navigeren niet (bv. niet door deze service worker beheerd), dan een nieuw venster.
     if (existing) {
-      await existing.focus();
-      if ('navigate' in existing) await existing.navigate(target);
-    } else {
-      await clients.openWindow(target);
+      try {
+        await existing.focus();
+        if ('navigate' in existing && await existing.navigate(target)) return;
+      } catch (_) {}
     }
+    await clients.openWindow(target);
   })());
 });
 

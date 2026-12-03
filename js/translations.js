@@ -836,7 +836,7 @@ Object.assign(window.BB_TRANSLATIONS.i18n.nl, {
   infoTitle: "Site-info",
   infoSummary: "Versie en laatste updates van de databronnen.",
   unknownStop: "Onbekende halte",
-  pythonDownloadStarted: "De download van script.py is gestart.",
+  pythonDownloadStarted: "De download van BUSBIB.py is gestart.",
   vehicleTitlePrefix: "Voertuig",
   compareNoSecondFound: "Geen tweede voertuig gevonden.",
   compareChooseDifferent: "Kies een ander voertuig om te vergelijken.",
@@ -999,7 +999,7 @@ Object.assign(window.BB_TRANSLATIONS.i18n.fr, {
   infoTitle: "Infos du site",
   infoSummary: "Version et dernières mises à jour des sources de données.",
   unknownStop: "Arrêt inconnu",
-  pythonDownloadStarted: "Le téléchargement de script.py a commencé.",
+  pythonDownloadStarted: "Le téléchargement de BUSBIB.py a commencé.",
   vehicleTitlePrefix: "Véhicule",
   compareNoSecondFound: "Aucun deuxième véhicule trouvé.",
   compareChooseDifferent: "Choisissez un autre véhicule à comparer.",
@@ -1036,7 +1036,7 @@ Object.assign(window.BB_TRANSLATIONS.i18n.en, {
   infoTitle: "Site info",
   infoSummary: "Version and latest updates of the data sources.",
   unknownStop: "Unknown stop",
-  pythonDownloadStarted: "The download of script.py has started.",
+  pythonDownloadStarted: "The download of BUSBIB.py has started.",
   vehicleTitlePrefix: "Vehicle",
   compareNoSecondFound: "No second vehicle found.",
   compareChooseDifferent: "Choose a different vehicle to compare.",
@@ -1073,7 +1073,7 @@ Object.assign(window.BB_TRANSLATIONS.i18n.de, {
   infoTitle: "Seiteninfo",
   infoSummary: "Version und letzte Updates der Datenquellen.",
   unknownStop: "Unbekannte Haltestelle",
-  pythonDownloadStarted: "Der Download von script.py wurde gestartet.",
+  pythonDownloadStarted: "Der Download von BUSBIB.py wurde gestartet.",
   vehicleTitlePrefix: "Fahrzeug",
   compareNoSecondFound: "Kein zweites Fahrzeug gefunden.",
   compareChooseDifferent: "Wähle ein anderes Fahrzeug zum Vergleichen.",
@@ -1110,7 +1110,7 @@ Object.assign(window.BB_TRANSLATIONS.i18n.pl, {
   infoTitle: "Informacje o stronie",
   infoSummary: "Wersja i ostatnie aktualizacje źródeł danych.",
   unknownStop: "Nieznany przystanek",
-  pythonDownloadStarted: "Rozpoczęto pobieranie pliku script.py.",
+  pythonDownloadStarted: "Rozpoczęto pobieranie pliku BUSBIB.py.",
   vehicleTitlePrefix: "Pojazd",
   compareNoSecondFound: "Nie znaleziono drugiego pojazdu.",
   compareChooseDifferent: "Wybierz inny pojazd do porównania.",
@@ -1147,7 +1147,7 @@ Object.assign(window.BB_TRANSLATIONS.i18n.es, {
   infoTitle: "Información del sitio",
   infoSummary: "Versión y últimas actualizaciones de las fuentes de datos.",
   unknownStop: "Parada desconocida",
-  pythonDownloadStarted: "La descarga de script.py ha comenzado.",
+  pythonDownloadStarted: "La descarga de BUSBIB.py ha comenzado.",
   vehicleTitlePrefix: "Vehículo",
   compareNoSecondFound: "No se encontró un segundo vehículo.",
   compareChooseDifferent: "Elige otro vehículo para comparar.",
@@ -1184,7 +1184,7 @@ Object.assign(window.BB_TRANSLATIONS.i18n.ru, {
   infoTitle: "Информация о сайте",
   infoSummary: "Версия и последние обновления источников данных.",
   unknownStop: "Неизвестная остановка",
-  pythonDownloadStarted: "Загрузка script.py началась.",
+  pythonDownloadStarted: "Загрузка BUSBIB.py началась.",
   vehicleTitlePrefix: "Транспорт",
   compareNoSecondFound: "Второе транспортное средство не найдено.",
   compareChooseDifferent: "Выберите другое транспортное средство для сравнения.",
@@ -3213,4 +3213,11 @@ Object.assign(window.BB_TRANSLATIONS.i18n.en, { settingsRealtime: "Real-time" })
   const add = (lang, values) => Object.assign(i18n[lang] || (i18n[lang] = {}), values);
   add("nl", { newestLabel: "Nieuwste in de databank" }); add("fr", { newestLabel: "Le plus récent de la base" }); add("en", { newestLabel: "Newest in the database" });
   add("de", { newestLabel: "Neuestes in der Datenbank" }); add("pl", { newestLabel: "Najnowszy w bazie" }); add("es", { newestLabel: "Lo más nuevo de la base" }); add("ru", { newestLabel: "Новинка в базе" });
+})();
+
+(function () {
+  if (typeof i18n === "undefined") return;
+  const add = (lang, values) => Object.assign(i18n[lang] || (i18n[lang] = {}), values);
+  add("nl", { searchOutOfService: "uit dienst" }); add("fr", { searchOutOfService: "hors service" }); add("en", { searchOutOfService: "retired" });
+  add("de", { searchOutOfService: "außer Dienst" }); add("pl", { searchOutOfService: "wycofany" }); add("es", { searchOutOfService: "fuera de servicio" }); add("ru", { searchOutOfService: "списан" });
 })();
