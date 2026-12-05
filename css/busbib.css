@@ -14994,3 +14994,62 @@ body.is-search-page .container > :not(.header-bar):not(.primary-nav):not(#bbSear
   .bb-go__item, .bb-menu-tile, .bb-set-row, .bb-set-list .widget-photo-settings { transition: none !important; }
 }
 :root[data-reduce-motion="true"] .container.bb-view-enter *, :root[data-reduce-motion="true"] #homeGtfsVehicleCard .bb-vcard { animation: none !important; }
+
+/* ===== v319: welkomstscherm – altijd mooi gecentreerd en passend, met wat meer leven ===== */
+:root:root:root:root #firstRunModal.bb-ob {
+  position: fixed; inset: 0; display: grid !important; place-items: center; overflow: hidden;
+  padding: calc(max(16px, env(safe-area-inset-top)) + env(titlebar-area-height, 0px)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)) !important;
+}
+:root:root:root:root #firstRunModal.bb-ob[hidden] { display: none !important; }
+:root:root:root:root #firstRunModal .bb-ob-card {
+  margin: 0 !important; width: min(880px, 100%); max-width: 880px; height: auto;
+  max-height: min(700px, calc(100dvh - 32px - env(titlebar-area-height, 0px) - env(safe-area-inset-top) - env(safe-area-inset-bottom))) !important;
+  grid-template-rows: minmax(0, 1fr); align-self: center;
+  animation: bbObIn .45s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes bbObIn { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+:root:root:root:root #firstRunModal .bb-ob-main { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+
+/* logo zweeft zacht, lijnen lichten op */
+@keyframes bbObFloat { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-6px) rotate(-1.5deg); } }
+#firstRunModal .bb-ob-mark { animation: bbObFloat 5.5s ease-in-out infinite; transform-origin: 50% 80%; }
+@keyframes bbObDot { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+#firstRunModal .bb-ob-lines circle { animation: bbObDot 2.6s ease-in-out infinite; }
+#firstRunModal .bb-ob-lines circle:nth-of-type(2) { animation-delay: .5s; }
+#firstRunModal .bb-ob-lines circle:nth-of-type(3) { animation-delay: 1s; }
+#firstRunModal .bb-ob-lines circle:nth-of-type(4) { animation-delay: 1.5s; }
+#firstRunModal .bb-ob-lines circle:nth-of-type(5) { animation-delay: 2s; }
+
+/* inhoud verschijnt stap voor stap */
+@keyframes bbObItem { from { opacity: 0; transform: translateY(8px); } }
+#firstRunModal .bb-ob-screen:not([hidden]) > * { animation: bbObItem .4s cubic-bezier(.2,.8,.2,1) both; }
+#firstRunModal .bb-ob-screen:not([hidden]) > :nth-child(2) { animation-delay: .05s; }
+#firstRunModal .bb-ob-screen:not([hidden]) > :nth-child(3) { animation-delay: .1s; }
+#firstRunModal .bb-ob-screen:not([hidden]) > :nth-child(4) { animation-delay: .15s; }
+#firstRunModal .bb-ob-screen:not([hidden]) > :nth-child(n+5) { animation-delay: .2s; }
+#firstRunModal .bb-ob-features li { animation: bbObItem .4s cubic-bezier(.2,.8,.2,1) both; }
+#firstRunModal .bb-ob-features li:nth-child(1) { animation-delay: .15s; }
+#firstRunModal .bb-ob-features li:nth-child(2) { animation-delay: .22s; }
+#firstRunModal .bb-ob-features li:nth-child(3) { animation-delay: .29s; }
+#firstRunModal .bb-ob-feat-icon { transition: transform .2s ease, background-color .2s ease, color .2s ease; }
+#firstRunModal .bb-ob-features li:hover .bb-ob-feat-icon { transform: scale(1.08) rotate(-4deg); background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+#firstRunModal .bb-ob-chip { transition: transform .15s ease, background-color .15s ease, border-color .15s ease; }
+#firstRunModal .bb-ob-chip:active { transform: scale(.95); }
+#firstRunModal .bb-ob-dot { transition: width .35s cubic-bezier(.2,.8,.2,1), background-color .3s ease; }
+
+/* lage schermen (kleine laptops, browser met veel balken): alles compacter zodat de knoppen altijd zichtbaar zijn */
+@media (min-width: 761px) and (max-height: 760px) {
+  :root:root:root:root #firstRunModal .bb-ob-main { padding: 20px 26px 0 !important; }
+  :root:root:root:root #firstRunModal .bb-ob-title { font-size: clamp(2rem, 5vh, 2.6rem) !important; }
+  :root:root:root:root #firstRunModal .bb-ob-features { margin-top: 12px !important; gap: 8px !important; }
+  :root:root:root:root #firstRunModal .bb-ob-mark { width: clamp(84px, 15vh, 120px) !important; }
+  :root:root:root:root #firstRunModal .bb-ob-actions { padding-top: 12px !important; padding-bottom: 16px !important; bottom: 0 !important; margin-bottom: 0 !important; }
+}
+@media (min-width: 761px) and (max-height: 600px) {
+  :root:root:root:root #firstRunModal .bb-ob-features li > span:last-child > span { display: none; }
+  :root:root:root:root #firstRunModal .bb-ob-intro { margin-top: 6px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #firstRunModal .bb-ob-card, #firstRunModal .bb-ob-mark, #firstRunModal .bb-ob-lines circle, #firstRunModal .bb-ob-screen > *, #firstRunModal .bb-ob-features li { animation: none !important; }
+}
+:root[data-reduce-motion="true"] #firstRunModal * , :root[data-reduce-motion="true"] #firstRunModal .bb-ob-card { animation: none !important; }
