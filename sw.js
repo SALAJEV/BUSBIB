@@ -1,6 +1,6 @@
 // Eén versie voor de hele app. index.html gebruikt dezelfde ?v=-waarde; vergeten aan te passen is geen
 // probleem meer: app-bestanden worden altijd op de achtergrond ververst (stale-while-revalidate).
-const VERSION = '20261208-01';
+const VERSION = '20261208-03';
 const CACHE_NAME = `busbib-${VERSION}`;
 const PHOTO_CACHE_NAME = 'busbib-photos-v4';
 const STATE_CACHE_NAME = 'bbstate-v1';

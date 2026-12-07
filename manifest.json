@@ -17,6 +17,7 @@
   "theme_color": "#0c0e13",
   "background_color": "#0c0e13",
   "prefer_related_applications": false,
+  "related_applications": [],
   "categories": [
     "transportation",
     "travel",
@@ -71,13 +72,13 @@
       "url": "/?action=search&source=shortcut",
       "icons": [
         {
-          "src": "/media/icons/shortcuts/zoeken.png?v=11",
+          "src": "/media/icons/shortcuts/zoeken.png?v=12",
           "sizes": "192x192",
           "type": "image/png",
           "purpose": "any"
         },
         {
-          "src": "/media/icons/shortcuts/zoeken-96.png?v=11",
+          "src": "/media/icons/shortcuts/zoeken-96.png?v=12",
           "sizes": "96x96",
           "type": "image/png",
           "purpose": "any"
@@ -91,13 +92,13 @@
       "url": "/map?source=shortcut",
       "icons": [
         {
-          "src": "/media/icons/shortcuts/home.png?v=11",
+          "src": "/media/icons/shortcuts/kaart.png?v=12",
           "sizes": "192x192",
           "type": "image/png",
           "purpose": "any"
         },
         {
-          "src": "/media/icons/shortcuts/home-96.png?v=11",
+          "src": "/media/icons/shortcuts/kaart-96.png?v=12",
           "sizes": "96x96",
           "type": "image/png",
           "purpose": "any"
@@ -111,13 +112,13 @@
       "url": "/line?source=shortcut",
       "icons": [
         {
-          "src": "/media/icons/shortcuts/lijn.png?v=11",
+          "src": "/media/icons/shortcuts/lijn.png?v=12",
           "sizes": "192x192",
           "type": "image/png",
           "purpose": "any"
         },
         {
-          "src": "/media/icons/shortcuts/lijn-96.png?v=11",
+          "src": "/media/icons/shortcuts/lijn-96.png?v=12",
           "sizes": "96x96",
           "type": "image/png",
           "purpose": "any"
@@ -131,13 +132,13 @@
       "url": "/stop?source=shortcut",
       "icons": [
         {
-          "src": "/media/icons/shortcuts/halte.png?v=11",
+          "src": "/media/icons/shortcuts/halte.png?v=12",
           "sizes": "192x192",
           "type": "image/png",
           "purpose": "any"
         },
         {
-          "src": "/media/icons/shortcuts/halte-96.png?v=11",
+          "src": "/media/icons/shortcuts/halte-96.png?v=12",
           "sizes": "96x96",
           "type": "image/png",
           "purpose": "any"
@@ -151,13 +152,13 @@
       "url": "/?action=upload&source=shortcut",
       "icons": [
         {
-          "src": "/media/icons/shortcuts/foto.png?v=11",
+          "src": "/media/icons/shortcuts/foto.png?v=12",
           "sizes": "192x192",
           "type": "image/png",
           "purpose": "any"
         },
         {
-          "src": "/media/icons/shortcuts/foto-96.png?v=11",
+          "src": "/media/icons/shortcuts/foto-96.png?v=12",
           "sizes": "96x96",
           "type": "image/png",
           "purpose": "any"
@@ -171,13 +172,13 @@
       "url": "/?action=random&source=shortcut",
       "icons": [
         {
-          "src": "/media/icons/shortcuts/verras.png?v=11",
+          "src": "/media/icons/shortcuts/verras.png?v=12",
           "sizes": "192x192",
           "type": "image/png",
           "purpose": "any"
         },
         {
-          "src": "/media/icons/shortcuts/verras-96.png?v=11",
+          "src": "/media/icons/shortcuts/verras-96.png?v=12",
           "sizes": "96x96",
           "type": "image/png",
           "purpose": "any"
@@ -363,13 +364,13 @@
       "purpose": "any"
     },
     {
-      "src": "/media/brand/icons/maskable-512x512.png?v=10",
+      "src": "/media/brand/icons/maskable-512x512.png?v=12",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/media/brand/icons/maskable-192x192.png?v=10",
+      "src": "/media/brand/icons/maskable-192x192.png?v=12",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
@@ -401,23 +402,27 @@
         {
           "src": "/windows/widget/voorbeeld-small.png",
           "sizes": "296x304",
-          "label": "BUSBIB Live – klein"
+          "label": "BUSBIB Live – klein",
+          "type": "image/png"
         },
         {
           "src": "/windows/widget/voorbeeld-medium.png",
           "sizes": "600x608",
-          "label": "BUSBIB Live – middel"
+          "label": "BUSBIB Live – middel",
+          "type": "image/png"
         },
         {
           "src": "/windows/widget/voorbeeld-large.png",
           "sizes": "600x1240",
-          "label": "BUSBIB Live – groot"
+          "label": "BUSBIB Live – groot",
+          "type": "image/png"
         }
       ],
       "icons": [
         {
-          "src": "/media/brand/icons/windows/icon-256.png",
-          "sizes": "256x256"
+          "src": "/media/brand/icons/windows/icon-256.png?v=12",
+          "sizes": "256x256",
+          "type": "image/png"
         }
       ],
       "auth": false,
@@ -448,9 +453,10 @@
       },
       "icons": [
         {
-          "src": "/media/icons/shortcuts/foto.png?v=11",
+          "src": "/media/icons/shortcuts/foto.png?v=12",
           "sizes": "192x192",
-          "type": "image/png"
+          "type": "image/png",
+          "purpose": "any"
         }
       ],
       "launch_type": "single-client"

@@ -2508,14 +2508,56 @@ function navigateToPage(view) {
   const nextState = { view, bus: "", compare: "" };
   const currentState = getCurrentRouteState();
   if (routeStatesEqual(currentState, nextState)) return;
-  window.history.pushState({
-    bbRoute: true,
-    view,
-    bus: "",
-    compare: ""
-  }, "", buildUrlForRouteState(nextState));
-  void applyRouteStateFromLocation();
+  const fromView = currentVehicleId ? "vehicle" : currentPageView;
+  bbRunPageTransition(fromView, view, () => {
+    window.history.pushState({
+      bbRoute: true,
+      view,
+      bus: "",
+      compare: ""
+    }, "", buildUrlForRouteState(nextState));
+    void applyRouteStateFromLocation();
+  });
 }
+
+// ===== Tabbladen wisselen als een app (gsm): schuifanimatie + scrollpositie per tabblad =====
+const BB_TAB_ORDER = ["home", "kaart", "lijn", "halte", "menu", "settings"];
+const bbScrollByView = Object.create(null);
+function bbTabIndex(view) {
+  const index = BB_TAB_ORDER.indexOf(view === "vehicle" ? "home" : view);
+  return index < 0 ? 0 : index;
+}
+function bbIsPhoneLayout() {
+  return window.matchMedia?.("(max-width: 680px)").matches === true;
+}
+function bbPrefersReducedMotion() {
+  return document.documentElement.getAttribute("data-reduce-motion") === "true"
+    || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
+}
+function bbRunPageTransition(fromView, toView, update) {
+  const root = document.documentElement;
+  const fromKey = fromView === "vehicle" ? "home" : fromView;
+  const toKey = toView === "vehicle" ? "home" : toView;
+  if (fromKey && fromKey !== "kaart") bbScrollByView[fromKey] = window.scrollY;
+  const apply = () => {
+    update();
+    const y = toKey === "kaart" || fromKey === toKey ? 0 : (bbScrollByView[toKey] || 0);
+    window.scrollTo({ top: y, left: 0, behavior: "instant" });
+  };
+  if (fromKey === toKey) { apply(); return; }
+  root.dataset.bbNavDir = bbTabIndex(toKey) >= bbTabIndex(fromKey) ? "forward" : "back";
+  const canAnimate = bbIsPhoneLayout() && !bbPrefersReducedMotion() && typeof document.startViewTransition === "function" && !document.hidden;
+  if (!canAnimate) { apply(); return; }
+  root.classList.add("bb-vt");
+  try {
+    const transition = document.startViewTransition(apply);
+    transition.finished.catch(() => {}).finally(() => root.classList.remove("bb-vt"));
+  } catch (_) {
+    root.classList.remove("bb-vt");
+    apply();
+  }
+}
+if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
 
 function clearTransitLinkParameter(name) {
   const url = new URL(window.location.href);
@@ -11729,7 +11771,14 @@ window.addEventListener("offline", () => {
   setOfflineOverlayVisible(true);
 });
 window.addEventListener("popstate", () => {
-  void applyRouteStateFromLocation();
+  const fromView = currentVehicleId ? "vehicle" : currentPageView;
+  const nextState = getRouteStateFromLocation();
+  const toView = nextState.bus ? "vehicle" : nextState.view;
+  const tabSwitch = window.location.pathname.replace(/\/+$/, "") !== "/search"
+    && BB_TAB_ORDER.includes(toView === "vehicle" ? "home" : toView)
+    && (fromView === "vehicle" ? "home" : fromView) !== (toView === "vehicle" ? "home" : toView);
+  if (tabSwitch) bbRunPageTransition(fromView, toView, () => { void applyRouteStateFromLocation(); });
+  else void applyRouteStateFromLocation();
 });
 window.addEventListener("resize", () => {
   syncRoutePageBodyState();
@@ -15088,4 +15137,49 @@ applyMenuTileLabels();
     const results = resultsEl.classList.contains("show");
     if (results !== lastResults) { lastResults = results; play(); }
   }).observe(resultsEl, { attributes: true, attributeFilter: ["class"] });
+})();
+
+
+// ===== Tabbalk op gsm: schuivend accent onder het actieve tabblad + hoogte als CSS-variabele =====
+(function bbTabbar() {
+  const nav = document.getElementById("primaryNavigation");
+  if (!nav) return;
+  const root = document.documentElement;
+  const indicator = document.createElement("span");
+  indicator.className = "primary-nav__ind";
+  indicator.setAttribute("aria-hidden", "true");
+  nav.prepend(indicator);
+  let placed = false;
+  const place = () => {
+    const height = Math.round(nav.getBoundingClientRect().height);
+    if (height && window.getComputedStyle(nav).position === "fixed") root.style.setProperty("--bb-tabbar-h", `${height}px`);
+    else root.style.removeProperty("--bb-tabbar-h");
+    const active = nav.querySelector('.primary-nav__link[aria-current="page"]');
+    if (!active || active.offsetParent === null) { indicator.style.opacity = "0"; return; }
+    if (!placed) indicator.classList.add("no-anim");
+    indicator.style.width = `${active.offsetWidth}px`;
+    indicator.style.height = `${active.offsetHeight}px`;
+    indicator.style.transform = `translate(${active.offsetLeft}px, ${active.offsetTop}px)`;
+    indicator.style.opacity = "1";
+    if (!placed) { void indicator.offsetWidth; indicator.classList.remove("no-anim"); placed = true; }
+  };
+  new MutationObserver(place).observe(nav, { subtree: true, attributes: true, attributeFilter: ["aria-current"] });
+  if (typeof ResizeObserver === "function") new ResizeObserver(place).observe(nav);
+  window.addEventListener("resize", place, { passive: true });
+  window.addEventListener("orientationchange", () => setTimeout(place, 200));
+  document.fonts?.ready?.then(place);
+  place();
+})();
+
+// ===== Live kaart: kaartgrootte bijwerken als het paneel van vorm verandert (vast scherm op gsm) =====
+(function bbMapAutoResize() {
+  const mapEl = document.getElementById("homeGtfsMap");
+  if (!mapEl || typeof ResizeObserver !== "function") return;
+  let frame = 0;
+  new ResizeObserver(() => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      try { if (homeGtfsMap && homeGtfsMap._loaded) homeGtfsMap.invalidateSize(false); } catch (_) {}
+    });
+  }).observe(mapEl);
 })();

@@ -15105,10 +15105,10 @@ a, button, [role="button"], label, select, summary, input, textarea { touch-acti
     display: flex !important; align-items: center; gap: 0;
     min-height: 0 !important; height: auto !important;
     padding: 8px 8px 8px 6px !important; border-radius: 20px !important;
-    position: sticky !important; top: max(8px, env(safe-area-inset-top)); z-index: 40;
+    position: sticky !important; top: calc(env(safe-area-inset-top, 0px) + 8px); z-index: 40;
     background: color-mix(in srgb, var(--surface, #151a22) 92%, transparent) !important;
     -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px);
-    box-shadow: 0 10px 28px -18px rgba(0,0,0,.55), 0 -24px 0 6px var(--bg) !important;
+    box-shadow: 0 10px 28px -18px rgba(0,0,0,.55), 0 -64px 0 6px var(--bg) !important;
   }
   :root:root:root:root:root:root:root:root .bb-hero::before,
   :root:root:root:root:root:root:root:root .bb-hero::after { display: none !important; }
@@ -15163,3 +15163,95 @@ a, button, [role="button"], label, select, summary, input, textarea { touch-acti
   :root:root:root:root:root:root:root:root .bb-hero .search-row #randomVehicleBtn { display: none !important; }
   :root:root:root:root:root:root:root:root .bb-hero .search-row input#voertuignummer { padding-right: 46px !important; }
 }
+@media (max-width: 680px) {
+  /* de kopbalk enkel op de startpagina (en bij zoeken/voertuig), niet op de andere tabbladen */
+  :root:root:root:root:root:root:root:root:root body[data-page-view]:not([data-page-view="home"]):not([data-page-view="vehicle"]) .container > .header-bar.bb-hero { display: none !important; }
+}
+
+/* ===== GSM als app (20261208b): tabbladen met schuifanimatie, vaste kaart, niet scrollen als alles past ===== */
+.primary-nav__ind { display: none; }
+@media (max-width: 680px) {
+  /* --- niet scrollen als alles op het scherm past --- */
+  :root:root:root:root .app-shell { min-height: 0 !important; }
+  :root:root:root:root body { min-height: var(--app-height, 100dvh); }
+  html, body { overscroll-behavior-y: none; }
+
+  /* --- tabbalk: één accent dat naar het gekozen tabblad schuift --- */
+  :root:root:root:root:root:root:root:root #primaryNavigation { position: fixed; isolation: isolate; view-transition-name: bb-tabbar; }
+  :root:root:root:root:root:root:root:root #primaryNavigation .primary-nav__ind {
+    display: block; position: absolute; left: 0; top: 0; z-index: -1; pointer-events: none;
+    border-radius: 12px; color: var(--accent);
+    background: color-mix(in srgb, currentColor 14%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 10%, transparent);
+    transition: transform .42s cubic-bezier(.3, 1.25, .45, 1), width .3s ease, opacity .2s ease;
+    view-transition-name: bb-tab-ind;
+  }
+  :root:root:root:root:root:root:root:root #primaryNavigation .primary-nav__ind.no-anim { transition: none; }
+  :root:root:root:root:root:root:root:root #primaryNavigation .primary-nav__link,
+  :root:root:root:root:root:root:root:root #primaryNavigation .primary-nav__link[aria-current="page"],
+  :root:root:root:root:root:root:root:root #primaryNavigation .primary-nav__link[aria-current="page"]:hover {
+    background: transparent !important; box-shadow: none !important;
+    transition: color .25s ease; -webkit-tap-highlight-color: transparent;
+  }
+  :root:root:root:root:root:root:root:root #primaryNavigation .primary-nav__link svg { transition: transform .3s cubic-bezier(.3, 1.4, .5, 1); }
+  :root:root:root:root:root:root:root:root #primaryNavigation .primary-nav__link[aria-current="page"] svg { animation: bbTabPop .42s cubic-bezier(.3, 1.5, .5, 1); }
+  :root:root:root:root:root:root:root:root #primaryNavigation .primary-nav__link:active svg { transform: scale(.86); }
+  @keyframes bbTabPop { 0% { transform: scale(.8) translateY(2px); } 55% { transform: scale(1.14) translateY(-2px); } 100% { transform: none; } }
+
+  /* --- live kaart: vast scherm tussen boven- en tabbalk, de pagina scrolt niet mee --- */
+  html:has(body[data-page-view="kaart"]),
+  :root:root:root:root body[data-page-view="kaart"] { overflow: hidden !important; overscroll-behavior: none; }
+  :root:root:root:root:root:root:root:root body[data-page-view="kaart"] #homeGtfsMapPanel:not(:fullscreen):not(.map-fullscreen-fallback) {
+    position: fixed !important; z-index: 5; left: 0; right: 0; top: 0;
+    bottom: calc(var(--bb-tabbar-h, 66px) + 8px);
+    height: auto !important; min-height: 0 !important; margin: 0 !important;
+    border: 0 !important; border-radius: 0 0 24px 24px !important;
+    touch-action: none;
+  }
+  :root:root:root:root:root:root:root:root body[data-page-view="kaart"] #homeGtfsMapPanel .bb-map-side {
+    top: calc(env(safe-area-inset-top, 0px) + 10px) !important; touch-action: pan-y;
+  }
+  :root:root:root:root:root:root:root:root body[data-page-view="kaart"] .container > :not(#homeGtfsMapPanel):not(#primaryNavigation):not(script) { visibility: hidden; }
+  :root:root:root:root:root:root:root:root body[data-page-view="kaart"] .container > #primaryNavigation { visibility: visible; }
+
+  /* --- op gsm geen "zoek op de kaart (bv. 2154)" en geen "in de buurt" bij de kaart --- */
+  :root:root:root:root:root:root:root:root #homeMapFindForm,
+  :root:root:root:root:root:root:root:root #homeNearbyBtn,
+  :root:root:root:root:root:root:root:root #homeNearbyPanel,
+  :root:root:root:root:root:root:root:root #homeMapFindMessage { display: none !important; }
+  :root:root:root:root:root:root:root:root .bb-map-side .bb-map-toolbar { grid-template-columns: 1fr !important; }
+
+  /* --- schuifanimatie tussen tabbladen (View Transitions) --- */
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation-duration: .34s; animation-timing-function: cubic-bezier(.22, .8, .25, 1); animation-fill-mode: both;
+  }
+  html[data-bb-nav-dir="forward"]::view-transition-old(root) { animation-name: bbVtOutLeft; }
+  html[data-bb-nav-dir="forward"]::view-transition-new(root) { animation-name: bbVtInRight; }
+  html[data-bb-nav-dir="back"]::view-transition-old(root) { animation-name: bbVtOutRight; }
+  html[data-bb-nav-dir="back"]::view-transition-new(root) { animation-name: bbVtInLeft; }
+  ::view-transition-group(bb-tabbar) { animation: none; z-index: 10; }
+  ::view-transition-old(bb-tabbar) { display: none; }
+  ::view-transition-new(bb-tabbar) { animation: none; }
+  ::view-transition-group(bb-tab-ind) { animation-duration: .42s; animation-timing-function: cubic-bezier(.3, 1.25, .45, 1); z-index: 9; }
+  @keyframes bbVtOutLeft  { to   { opacity: 0; transform: translateX(-22%) scale(.98); } }
+  @keyframes bbVtInRight  { from { opacity: 0; transform: translateX(28%); } }
+  @keyframes bbVtOutRight { to   { opacity: 0; transform: translateX(22%) scale(.98); } }
+  @keyframes bbVtInLeft   { from { opacity: 0; transform: translateX(-28%); } }
+  /* tijdens zo'n overgang geen tweede (oude) inschuifanimatie */
+  html.bb-vt .container.bb-view-enter *, html.bb-vt .container.bb-view-enter > * { animation: none !important; }
+
+  /* zonder View Transitions (oudere iPhone): inhoud schuift zijwaarts in volgens de richting */
+  html[data-bb-nav-dir="forward"]:not(.bb-vt) .container.bb-view-enter > :not(.bb-hero):not(#primaryNavigation):not(script):not([hidden]) { animation-name: bbTabInRight !important; }
+  html[data-bb-nav-dir="back"]:not(.bb-vt) .container.bb-view-enter > :not(.bb-hero):not(#primaryNavigation):not(script):not([hidden]) { animation-name: bbTabInLeft !important; }
+  @keyframes bbTabInRight { from { opacity: 0; transform: translateX(26px); } to { opacity: 1; transform: none; } }
+  @keyframes bbTabInLeft  { from { opacity: 0; transform: translateX(-26px); } to { opacity: 1; transform: none; } }
+}
+@media (max-width: 680px) and (prefers-reduced-motion: reduce) {
+  :root:root:root:root:root:root:root:root #primaryNavigation .primary-nav__ind { transition: none; }
+  :root:root:root:root:root:root:root:root #primaryNavigation .primary-nav__link[aria-current="page"] svg { animation: none; }
+}
+:root[data-reduce-motion="true"] #primaryNavigation .primary-nav__ind { transition: none !important; }
+:root[data-reduce-motion="true"] #primaryNavigation .primary-nav__link svg { animation: none !important; }
+:root[data-reduce-motion="true"]::view-transition-group(*),
+:root[data-reduce-motion="true"]::view-transition-old(*),
+:root[data-reduce-motion="true"]::view-transition-new(*) { animation: none !important; }
