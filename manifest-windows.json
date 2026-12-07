@@ -71,13 +71,13 @@
       "url": "/?action=search&source=shortcut",
       "icons": [
         {
-          "src": "/media/icons/shortcuts/zoeken.png",
+          "src": "/media/icons/shortcuts/zoeken.png?v=11",
           "sizes": "192x192",
           "type": "image/png",
           "purpose": "any"
         },
         {
-          "src": "/media/icons/shortcuts/zoeken-96.png",
+          "src": "/media/icons/shortcuts/zoeken-96.png?v=11",
           "sizes": "96x96",
           "type": "image/png",
           "purpose": "any"
@@ -91,13 +91,13 @@
       "url": "/map?source=shortcut",
       "icons": [
         {
-          "src": "/media/icons/shortcuts/home.png",
+          "src": "/media/icons/shortcuts/home.png?v=11",
           "sizes": "192x192",
           "type": "image/png",
           "purpose": "any"
         },
         {
-          "src": "/media/icons/shortcuts/home-96.png",
+          "src": "/media/icons/shortcuts/home-96.png?v=11",
           "sizes": "96x96",
           "type": "image/png",
           "purpose": "any"
@@ -111,13 +111,13 @@
       "url": "/line?source=shortcut",
       "icons": [
         {
-          "src": "/media/icons/shortcuts/lijn.png",
+          "src": "/media/icons/shortcuts/lijn.png?v=11",
           "sizes": "192x192",
           "type": "image/png",
           "purpose": "any"
         },
         {
-          "src": "/media/icons/shortcuts/lijn-96.png",
+          "src": "/media/icons/shortcuts/lijn-96.png?v=11",
           "sizes": "96x96",
           "type": "image/png",
           "purpose": "any"
@@ -131,13 +131,13 @@
       "url": "/stop?source=shortcut",
       "icons": [
         {
-          "src": "/media/icons/shortcuts/halte.png",
+          "src": "/media/icons/shortcuts/halte.png?v=11",
           "sizes": "192x192",
           "type": "image/png",
           "purpose": "any"
         },
         {
-          "src": "/media/icons/shortcuts/halte-96.png",
+          "src": "/media/icons/shortcuts/halte-96.png?v=11",
           "sizes": "96x96",
           "type": "image/png",
           "purpose": "any"
@@ -151,13 +151,13 @@
       "url": "/?action=upload&source=shortcut",
       "icons": [
         {
-          "src": "/media/icons/shortcuts/foto.png",
+          "src": "/media/icons/shortcuts/foto.png?v=11",
           "sizes": "192x192",
           "type": "image/png",
           "purpose": "any"
         },
         {
-          "src": "/media/icons/shortcuts/foto-96.png",
+          "src": "/media/icons/shortcuts/foto-96.png?v=11",
           "sizes": "96x96",
           "type": "image/png",
           "purpose": "any"
@@ -171,13 +171,13 @@
       "url": "/?action=random&source=shortcut",
       "icons": [
         {
-          "src": "/media/icons/shortcuts/verras.png",
+          "src": "/media/icons/shortcuts/verras.png?v=11",
           "sizes": "192x192",
           "type": "image/png",
           "purpose": "any"
         },
         {
-          "src": "/media/icons/shortcuts/verras-96.png",
+          "src": "/media/icons/shortcuts/verras-96.png?v=11",
           "sizes": "96x96",
           "type": "image/png",
           "purpose": "any"
@@ -187,108 +187,192 @@
   ],
   "screenshots": [
     {
-      "src": "/media/brand/screenshots/wide-voertuig-dark.png",
+      "src": "/media/brand/screenshots/wide-welkom-light.png?v=11",
       "sizes": "1920x1080",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "Voertuigfiche met gegevens en realtime rit"
+      "label": "Welkom bij BUSBIB: zoek, volg en ontdek elk voertuig"
     },
     {
-      "src": "/media/brand/screenshots/wide-menu-dark.png",
+      "src": "/media/brand/screenshots/wide-menu-light.png?v=11",
       "sizes": "1920x1080",
       "type": "image/png",
       "form_factor": "wide",
       "label": "Menu met favorieten en snelle acties"
     },
     {
-      "src": "/media/brand/screenshots/wide-instellingen-dark.png",
+      "src": "/media/brand/screenshots/wide-instellingen-light.png?v=11",
       "sizes": "1920x1080",
       "type": "image/png",
       "form_factor": "wide",
       "label": "Instellingen: thema, kleur, taal en realtime"
     },
     {
-      "src": "/media/brand/screenshots/narrow-voertuig-dark.png",
-      "sizes": "1080x1920",
+      "src": "/media/brand/screenshots/wide-lijnen-light.png?v=11",
+      "sizes": "1920x1080",
       "type": "image/png",
-      "form_factor": "narrow",
-      "label": "Voertuigfiche op je gsm"
+      "form_factor": "wide",
+      "label": "Zoek een lijn op nummer of bestemming"
     },
     {
-      "src": "/media/brand/screenshots/narrow-menu-dark.png",
-      "sizes": "1080x1920",
+      "src": "/media/brand/screenshots/wide-haltes-dark.png?v=11",
+      "sizes": "1920x1080",
       "type": "image/png",
-      "form_factor": "narrow",
-      "label": "Menu met favorieten"
+      "form_factor": "wide",
+      "label": "Zoek een halte of haltes in de buurt"
     },
     {
-      "src": "/media/brand/screenshots/narrow-instellingen-dark.png",
+      "src": "/media/brand/screenshots/wide-menu-dark.png?v=11",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Menu met favorieten en snelle acties"
+    },
+    {
+      "src": "/media/brand/screenshots/narrow-welkom-light.png?v=11",
       "sizes": "1080x1920",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Instellingen"
+      "label": "Welkom bij BUSBIB: zoek, volg en ontdek elk voertuig"
+    },
+    {
+      "src": "/media/brand/screenshots/narrow-instellen-light.png?v=11",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Maak BUSBIB van jou: thema, kleur en tekstgrootte"
+    },
+    {
+      "src": "/media/brand/screenshots/narrow-menu-light.png?v=11",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Menu met favorieten en snelle acties"
+    },
+    {
+      "src": "/media/brand/screenshots/narrow-haltes-light.png?v=11",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Zoek een halte of haltes in de buurt"
+    },
+    {
+      "src": "/media/brand/screenshots/narrow-instellingen-dark.png?v=11",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Instellingen: thema, kleur, taal en realtime"
+    },
+    {
+      "src": "/media/brand/screenshots/narrow-lijnen-dark.png?v=11",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Zoek een lijn op nummer of bestemming"
     }
   ],
   "icons": [
     {
-      "src": "/media/brand/icons/windows/icon-64.png?v=10",
-      "sizes": "64x64",
+      "src": "/media/brand/icons/transparant/icon-512.png?v=11",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/media/brand/icons/windows/icon-32.png?v=10",
-      "sizes": "32x32",
+      "src": "/media/brand/icons/transparant/icon-384.png?v=11",
+      "sizes": "384x384",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/media/brand/icons/windows/icon-24.png?v=10",
-      "sizes": "24x24",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/media/brand/icons/windows/icon-16.png?v=10",
-      "sizes": "16x16",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/media/brand/icons/windows/icon-44.png?v=10",
-      "sizes": "44x44",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/media/brand/icons/windows/icon-48.png?v=10",
-      "sizes": "48x48",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/media/brand/icons/windows/icon-96.png?v=10",
-      "sizes": "96x96",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/media/brand/icons/windows/icon-192.png?v=10",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/media/brand/icons/windows/icon-256.png?v=10",
+      "src": "/media/brand/icons/transparant/icon-256.png?v=11",
       "sizes": "256x256",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/media/brand/icons/windows/icon-512.png?v=10",
-      "sizes": "512x512",
+      "src": "/media/brand/icons/transparant/icon-192.png?v=11",
+      "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "/media/brand/icons/transparant/icon-150.png?v=11",
+      "sizes": "150x150",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/media/brand/icons/transparant/icon-144.png?v=11",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/media/brand/icons/transparant/icon-128.png?v=11",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/media/brand/icons/transparant/icon-96.png?v=11",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/media/brand/icons/transparant/icon-72.png?v=11",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/media/brand/icons/transparant/icon-64.png?v=11",
+      "sizes": "64x64",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/media/brand/icons/transparant/icon-48.png?v=11",
+      "sizes": "48x48",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/media/brand/icons/transparant/icon-44.png?v=11",
+      "sizes": "44x44",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/media/brand/icons/transparant/icon-32.png?v=11",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/media/brand/icons/transparant/icon-24.png?v=11",
+      "sizes": "24x24",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/media/brand/icons/transparant/icon-16.png?v=11",
+      "sizes": "16x16",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/media/brand/icons/maskable-512x512.png?v=10",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/media/brand/icons/maskable-192x192.png?v=10",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "/media/brand/icons/monochrome-512x512.png?v=9",
@@ -364,7 +448,7 @@
       },
       "icons": [
         {
-          "src": "/media/icons/shortcuts/foto.png",
+          "src": "/media/icons/shortcuts/foto.png?v=11",
           "sizes": "192x192",
           "type": "image/png"
         }

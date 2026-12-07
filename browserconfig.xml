@@ -2,10 +2,10 @@
 <browserconfig>
   <msapplication>
     <tile>
-      <square70x70logo src="/media/brand/icons/windows/tiles/SmallTile.scale-200.png"/>
-      <square150x150logo src="/media/brand/icons/windows/tiles/Square150x150Logo.scale-200.png"/>
-      <wide310x150logo src="/media/brand/icons/windows/tiles/Wide310x150Logo.scale-200.png"/>
-      <square310x310logo src="/media/brand/icons/windows/tiles/LargeTile.scale-200.png"/>
+      <square70x70logo src="/media/brand/icons/windows/tiles/SmallTile.scale-200.png?v=11"/>
+      <square150x150logo src="/media/brand/icons/windows/tiles/Square150x150Logo.scale-200.png?v=11"/>
+      <wide310x150logo src="/media/brand/icons/windows/tiles/Wide310x150Logo.scale-200.png?v=11"/>
+      <square310x310logo src="/media/brand/icons/windows/tiles/LargeTile.scale-200.png?v=11"/>
       <TileColor>#3d5a80</TileColor>
     </tile>
     <notification>

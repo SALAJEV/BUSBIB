@@ -15053,3 +15053,113 @@ body.is-search-page .container > :not(.header-bar):not(.primary-nav):not(#bbSear
   #firstRunModal .bb-ob-card, #firstRunModal .bb-ob-mark, #firstRunModal .bb-ob-lines circle, #firstRunModal .bb-ob-screen > *, #firstRunModal .bb-ob-features li { animation: none !important; }
 }
 :root[data-reduce-motion="true"] #firstRunModal * , :root[data-reduce-motion="true"] #firstRunModal .bb-ob-card { animation: none !important; }
+
+/* ===== App-gevoel (20261207) ===== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+a, button, [role="button"], label, select, summary, input, textarea { touch-action: manipulation; }
+:root:root:root button, :root:root:root [role="button"], :root:root:root [role="tab"], :root:root:root .primary-nav, :root:root:root .btn,
+:root:root:root .bb-menu-tile, :root:root:root .bb-chip, :root:root:root .pill, :root:root:root summary, :root:root:root .bb-set-row > .bb-set-icon {
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+:root:root:root button img, :root:root:root button svg, :root:root:root .primary-nav img, :root:root:root .bb-brand img, :root:root:root svg.bb-mark { -webkit-user-drag: none; user-drag: none; pointer-events: none; }
+@media (display-mode: standalone), (display-mode: fullscreen), (display-mode: window-controls-overlay), (display-mode: minimal-ui) {
+  html, body { overscroll-behavior-y: none; }
+  :root:root:root .primary-nav, :root:root:root .bb-hero h1 { cursor: default; }
+}
+@media (max-width: 680px) {
+  /* geen automatisch inzoomen op iPhone bij typen */
+  :root:root:root input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), :root:root:root select, :root:root:root textarea { font-size: max(16px, 1em); }
+  /* zoekknop van lijnen en haltes als icoon, zoals op de startpagina */
+  :root:root:root:root:root #lineSearchSubmitBtn, :root:root:root:root:root #haltecodeSearchBtn {
+    position: relative; width: 48px !important; min-width: 48px; padding: 0 !important; font-size: 0 !important; border-radius: 14px;
+  }
+  :root:root:root:root:root #lineSearchSubmitBtn::after, :root:root:root:root:root #haltecodeSearchBtn::after {
+    content: ""; position: absolute; inset: 0; margin: auto; width: 20px; height: 20px; background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='m16 16 4.5 4.5'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='m16 16 4.5 4.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+}
+:root:root:root:root .btn:active, :root:root:root:root .bb-menu-tile:active, :root:root:root:root .primary-nav__link:active { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) { :root:root:root:root .btn:active, :root:root:root:root .bb-menu-tile:active, :root:root:root:root .primary-nav__link:active { transform: none; } }
+/* zoekknop en primaire knoppen: tekst/icoon altijd in de juiste kleur op de accentkleur (ook donker) */
+:root:root:root:root:root:root:root:root .bb-hero .search-row #searchBtn { color: var(--accent-ink, #fff) !important; }
+:root:root:root:root:root #lineSearchSubmitBtn, :root:root:root:root:root #haltecodeSearchBtn { color: var(--accent-ink, #fff); }
+/* grote schermen: iets breder, minder lege randen */
+@media (min-width: 1680px) { :root { --content-width: 1440px; } }
+@media (min-width: 2200px) { :root { --content-width: 1600px; } }
+/* onboarding op gsm: beeldband en inhoud overlappen niet meer */
+@media (max-width: 720px) {
+  :root:root:root:root:root #firstRunModal .bb-ob-card { grid-template-rows: auto minmax(0, 1fr) !important; }
+  :root:root:root:root:root #firstRunModal .bb-ob-lines { opacity: .35; }
+}
+#firstRunModal .bb-ob-card:focus { outline: none; }
+:root:root:root:root #firstRunModal .bb-ob-chip:focus:not(:focus-visible), :root:root:root:root #firstRunModal button:focus:not(:focus-visible) { outline: none !important; box-shadow: none !important; }
+:root:root:root:root:root #firstRunModal .btn.bb-ob-btn-primary { background: var(--accent) !important; color: var(--accent-ink, #fff) !important; border-color: transparent !important; }
+:root:root:root:root:root #firstRunModal .btn.bb-ob-btn-primary:hover { background: var(--accent-hover, var(--accent)) !important; }
+:root:root:root [tabindex="-1"]:focus, :root:root:root [tabindex="-1"]:focus-visible { outline: none; }
+
+/* ===== GSM-kop: één dunne horizontale balk (20261208) =====
+   Beeldmerk links (zonder woord), zoekbalk er direct naast. Geen slogan, geen live-pil. */
+@media (max-width: 680px) {
+  :root:root:root:root:root:root:root:root .bb-hero {
+    display: flex !important; align-items: center; gap: 0;
+    min-height: 0 !important; height: auto !important;
+    padding: 8px 8px 8px 6px !important; border-radius: 20px !important;
+    position: sticky !important; top: max(8px, env(safe-area-inset-top)); z-index: 40;
+    background: color-mix(in srgb, var(--surface, #151a22) 92%, transparent) !important;
+    -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px);
+    box-shadow: 0 10px 28px -18px rgba(0,0,0,.55), 0 -24px 0 6px var(--bg) !important;
+  }
+  :root:root:root:root:root:root:root:root .bb-hero::before,
+  :root:root:root:root:root:root:root:root .bb-hero::after { display: none !important; }
+  :root:root:root:root:root:root:root:root .bb-hero .header-intro {
+    display: flex !important; flex-direction: row !important; align-items: center !important;
+    gap: 6px !important; width: 100%; min-width: 0; margin: 0 !important; padding: 0 !important;
+  }
+  /* beeldmerk zonder bijschrift */
+  :root:root:root:root:root:root:root:root .bb-hero .title-home-heading { flex: none; margin: 0 !important; padding: 0 !important; line-height: 0; }
+  :root:root:root:root:root:root:root:root .bb-hero .title-home-btn {
+    display: grid !important; place-items: center; width: 46px !important; height: 46px !important;
+    min-width: 0 !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important;
+    border-radius: 14px !important; background: transparent !important;
+  }
+  :root:root:root:root:root:root:root:root .bb-hero .bb-logo { display: grid !important; place-items: center; gap: 0 !important; margin: 0 !important; }
+  :root:root:root:root:root:root:root:root .bb-hero .bb-logo-word { display: none !important; }
+  :root:root:root:root:root:root:root:root .bb-hero .bb-mark { width: 36px !important; height: auto !important; margin: 0 !important; }
+  /* geen slogan, geen uitleg, geen live-pil */
+  :root:root:root:root:root:root:root:root body .bb-hero .header-copy,
+  :root:root:root:root:root:root:root:root body.bb-vehicle-open .bb-hero .header-copy,
+  :root:root:root:root:root:root:root:root .container:has(.results-wrap.show) .bb-hero .header-copy,
+  :root:root:root:root:root:root:root:root body .bb-hero .bb-hero-pill,
+  :root:root:root:root:root:root:root:root body.bb-vehicle-open .bb-hero .bb-hero-pill,
+  :root:root:root:root:root:root:root:root .container:has(.results-wrap.show) .bb-hero .bb-hero-pill,
+  :root:root:root:root:root:root:root:root .bb-hero .header-side { display: none !important; }
+  /* zoekbalk vult de rest */
+  :root:root:root:root:root:root:root:root .bb-hero .search-shell { flex: 1 1 auto; min-width: 0; width: auto !important; margin: 0 !important; }
+  :root:root:root:root:root:root:root:root .bb-hero .search-row { height: 46px !important; border-radius: 14px !important; }
+  :root:root:root:root:root:root:root:root .bb-hero .search-row::before { left: 12px; width: 18px; height: 18px; }
+  :root:root:root:root:root:root:root:root .bb-hero .search-row input#voertuignummer {
+    height: 100% !important; font-size: 16px !important; padding: 0 84px 0 38px !important;
+    text-overflow: ellipsis;
+  }
+  :root:root:root:root:root:root:root:root .bb-hero .search-row #searchBtn {
+    right: 4px !important; top: 50% !important; transform: translateY(-50%) !important;
+    width: 38px !important; height: 38px !important; border-radius: 11px !important;
+  }
+  :root:root:root:root:root:root:root:root .bb-hero .search-row #searchBtn:active { transform: translateY(-50%) scale(.94) !important; }
+  :root:root:root:root:root:root:root:root .bb-hero .search-row #randomVehicleBtn {
+    right: 44px !important; top: 50% !important; transform: translateY(-50%) !important;
+    width: 36px !important; height: 36px !important;
+  }
+  /* dobbelsteen weg zodra er iets getypt is: meer plaats voor de tekst */
+  :root:root:root:root:root:root:root:root .bb-hero .search-row:has(#voertuignummer:not(:placeholder-shown)) #randomVehicleBtn { display: none !important; }
+  :root:root:root:root:root:root:root:root .bb-hero .search-row:has(#voertuignummer:not(:placeholder-shown)) input#voertuignummer { padding-right: 48px !important; }
+}
+@media (max-width: 360px) {
+  :root:root:root:root:root:root:root:root .bb-hero .title-home-btn { width: 40px !important; height: 40px !important; }
+  :root:root:root:root:root:root:root:root .bb-hero .bb-mark { width: 31px !important; }
+}
+@media (max-width: 360px) {
+  :root:root:root:root:root:root:root:root .bb-hero .search-row #randomVehicleBtn { display: none !important; }
+  :root:root:root:root:root:root:root:root .bb-hero .search-row input#voertuignummer { padding-right: 46px !important; }
+}

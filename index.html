@@ -13,6 +13,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="BUSBIB">
+<meta name="format-detection" content="telephone=no, address=no, email=no">
+<meta name="msapplication-config" content="/browserconfig.xml">
+<meta name="msapplication-TileColor" content="#3d5a80">
 <link rel="icon" id="faviconSvg" type="image/svg+xml" href="media/brand/icons/favicon.svg?v=9">
 <link rel="alternate icon" href="media/brand/icons/favicon.ico?v=9" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="media/brand/icons/favicon-48x48.png?v=9">
@@ -105,23 +108,22 @@
   })();
 </script>
 <link rel="manifest" id="appManifest" href="manifest.json">
-<script>if (/Windows/i.test(navigator.userAgent) && !/Windows Phone/i.test(navigator.userAgent)) document.getElementById("appManifest").href = "manifest-windows.json";</script>
 <!-- Preload critical resources -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preload" href="js/translations.js?v=20261205-02" as="script">
-<link rel="preload" href="js/app.js?v=20261205-02" as="script">
+<link rel="preload" href="js/translations.js?v=20261208-01" as="script">
+<link rel="preload" href="js/app.js?v=20261208-01" as="script">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="preconnect" href="https://tile.memomaps.de" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <title>BUSBIB – Elk voertuig. Elk verhaal.</title>
-<link rel="stylesheet" href="css/busbib.css?v=20261205-02">
-<script src="js/config.js?v=20261205-02"></script>
+<link rel="stylesheet" href="css/busbib.css?v=20261208-01">
+<script src="js/config.js?v=20261208-01"></script>
 <script>
   var siteConfig = window.BB_SITE_CONFIG || {};
   window.BB_SITE_ENABLED = siteConfig.siteEnabled ?? 1;
-  window.BB_ASSET_VERSION = "20261205-02";
+  window.BB_ASSET_VERSION = "20261208-01";
 </script>
 </head>
 <body>
@@ -955,7 +957,7 @@
         </div>
         <div class="bb-ob-field">
           <span class="bb-ob-label-row"><span id="obColorLabel" class="bb-ob-label">Kleurthema</span><span id="obColorCurrent" class="bb-ob-label-value"></span></span>
-          <div class="bb-ob-swatches" role="group" aria-labelledby="obColorLabel"><button type="button" class="bb-ob-swatch" data-ob-color="classic" aria-pressed="false" style="--sw:#3a3c48"><span class="bb-ob-swatch-dot"></span><span class="bb-ob-swatch-name" data-ob-color-name="classic"></span></button><button type="button" class="bb-ob-swatch" data-ob-color="blue" aria-pressed="false" style="--sw:#2563eb"><span class="bb-ob-swatch-dot"></span><span class="bb-ob-swatch-name" data-ob-color-name="blue"></span></button><button type="button" class="bb-ob-swatch" data-ob-color="green" aria-pressed="false" style="--sw:#15803d"><span class="bb-ob-swatch-dot"></span><span class="bb-ob-swatch-name" data-ob-color-name="green"></span></button><button type="button" class="bb-ob-swatch" data-ob-color="yellow" aria-pressed="false" style="--sw:#eab308"><span class="bb-ob-swatch-dot"></span><span class="bb-ob-swatch-name" data-ob-color-name="yellow"></span></button><button type="button" class="bb-ob-swatch" data-ob-color="orange" aria-pressed="false" style="--sw:#f97316"><span class="bb-ob-swatch-dot"></span><span class="bb-ob-swatch-name" data-ob-color-name="orange"></span></button><button type="button" class="bb-ob-swatch" data-ob-color="red" aria-pressed="false" style="--sw:#dc2626"><span class="bb-ob-swatch-dot"></span><span class="bb-ob-swatch-name" data-ob-color-name="red"></span></button><button type="button" class="bb-ob-swatch" data-ob-color="purple" aria-pressed="false" style="--sw:#9333ea"><span class="bb-ob-swatch-dot"></span><span class="bb-ob-swatch-name" data-ob-color-name="purple"></span></button><button type="button" class="bb-ob-swatch" data-ob-color="gta6" aria-pressed="false" style="--sw:linear-gradient(135deg,#ffb38c,#ff3cac 50%,#2bd2ff)"><span class="bb-ob-swatch-dot"></span><span class="bb-ob-swatch-name" data-ob-color-name="gta6"></span></button></div>
+          <div class="bb-ob-swatches" role="group" aria-labelledby="obColorLabel"><button type="button" class="bb-ob-swatch" data-ob-color="classic" aria-pressed="false" style="--sw:#3d5a80"><span class="bb-ob-swatch-dot"></span><span class="bb-ob-swatch-name" data-ob-color-name="classic"></span></button><button type="button" class="bb-ob-swatch" data-ob-color="blue" aria-pressed="false" style="--sw:#2563eb"><span class="bb-ob-swatch-dot"></span><span class="bb-ob-swatch-name" data-ob-color-name="blue"></span></button><button type="button" class="bb-ob-swatch" data-ob-color="green" aria-pressed="false" style="--sw:#15803d"><span class="bb-ob-swatch-dot"></span><span class="bb-ob-swatch-name" data-ob-color-name="green"></span></button><button type="button" class="bb-ob-swatch" data-ob-color="yellow" aria-pressed="false" style="--sw:#eab308"><span class="bb-ob-swatch-dot"></span><span class="bb-ob-swatch-name" data-ob-color-name="yellow"></span></button><button type="button" class="bb-ob-swatch" data-ob-color="orange" aria-pressed="false" style="--sw:#f97316"><span class="bb-ob-swatch-dot"></span><span class="bb-ob-swatch-name" data-ob-color-name="orange"></span></button><button type="button" class="bb-ob-swatch" data-ob-color="red" aria-pressed="false" style="--sw:#dc2626"><span class="bb-ob-swatch-dot"></span><span class="bb-ob-swatch-name" data-ob-color-name="red"></span></button><button type="button" class="bb-ob-swatch" data-ob-color="purple" aria-pressed="false" style="--sw:linear-gradient(135deg,#8b5cf6,#3b82f6 60%,#22d3ee)"><span class="bb-ob-swatch-dot"></span><span class="bb-ob-swatch-name" data-ob-color-name="purple"></span></button><button type="button" class="bb-ob-swatch" data-ob-color="gta6" aria-pressed="false" style="--sw:linear-gradient(135deg,#ffb38c,#ff3cac 50%,#2bd2ff)"><span class="bb-ob-swatch-dot"></span><span class="bb-ob-swatch-name" data-ob-color-name="gta6"></span></button></div>
         </div>
         <div class="bb-ob-field">
           <span id="obTextLabel" class="bb-ob-label">Tekengrootte</span>
@@ -1256,6 +1258,6 @@
 </div>
 </div>
 
-<script src="js/boot.js?v=20261205-02"></script>
+<script src="js/boot.js?v=20261208-01"></script>
 </body>
 </html>

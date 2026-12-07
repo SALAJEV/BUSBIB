@@ -2216,14 +2216,12 @@ function getInteractiveOverlayFocusableElements(overlayEl) {
 function focusInteractiveOverlay(overlayEl, preferredTarget = null) {
   const scopeEl = getInteractiveOverlayFocusScope(overlayEl);
   if (!(scopeEl instanceof HTMLElement)) return;
-  const focusableElements = getInteractiveOverlayFocusableElements(overlayEl);
   const preferredIsValid =
     preferredTarget instanceof HTMLElement &&
     (preferredTarget === scopeEl || scopeEl.contains(preferredTarget)) &&
     isFocusableCandidate(preferredTarget);
-  const nextFocusTarget = preferredIsValid
-    ? preferredTarget
-    : (focusableElements[0] instanceof HTMLElement ? focusableElements[0] : scopeEl);
+  // Zonder geldig doel: focus op het venster zelf, niet op de eerste knop (geen losse focusring bij openen).
+  const nextFocusTarget = preferredIsValid ? preferredTarget : scopeEl;
   if (nextFocusTarget === scopeEl && !scopeEl.hasAttribute("tabindex")) {
     scopeEl.setAttribute("tabindex", "-1");
   }
@@ -3089,8 +3087,11 @@ function showFirstRunSetupModal() {
   setFirstRunScreen(1, false);
   syncFirstRunSetupControls();
   renderFirstRunCopy();
+  const obCard = firstRunModalEl.querySelector(".bb-ob-card");
+  obCard?.setAttribute("tabindex", "-1");
+  // Focus op de kaart zelf: geen focusring op een knop bij het openen.
   openOverlayModal(firstRunModalEl, {
-    focusTarget: getOnboardEl("obPrimaryBtn"),
+    focusTarget: obCard || getOnboardEl("obPrimaryBtn"),
     closeMenu: false
   });
 }
@@ -12773,8 +12774,14 @@ function positionSuggestionList(listEl, inputEl) {
   // Uitlijnen op de volledige zoekbalk (niet enkel het tekstveld). position: fixed hoort bij het
   // layout-viewport, dus geen visualViewport-verschuivingen gebruiken (dat gaf rare plaatsing bij in-/uitzoomen).
   const anchor = inputEl.id === "voertuignummer" ? (inputEl.closest(".search-row") || inputEl) : inputEl;
-  const rect = anchor.getBoundingClientRect();
+  const rowRect = anchor.getBoundingClientRect();
   const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+  // GSM: zoekbalk staat naast het beeldmerk, dus de lijst over de volle breedte van de kop laten openen.
+  const heroEl = inputEl.id === "voertuignummer" && viewportWidth <= 680 ? inputEl.closest(".bb-hero") : null;
+  const heroRect = heroEl ? heroEl.getBoundingClientRect() : null;
+  const rect = heroRect
+    ? { left: heroRect.left, width: heroRect.width, top: rowRect.top, bottom: heroRect.bottom }
+    : rowRect;
   const viewportHeight = document.documentElement.clientHeight || window.innerHeight;
   const width = Math.min(Math.max(rect.width, 260), viewportWidth - 24);
   const left = Math.max(12, Math.min(rect.left, viewportWidth - width - 12));
@@ -15000,6 +15007,8 @@ window.addEventListener("appinstalled", () => {
   bbInstallPrompt = null;
   document.querySelectorAll('[data-menu-action="install"]').forEach((el) => { el.hidden = true; });
 });
+// iPhone/iPad: geen installatieprompt, toon de tegel met de uitleg "Zet op beginscherm".
+try { if (isIosInstallable()) document.querySelectorAll('[data-menu-action="install"]').forEach((el) => { el.hidden = false; }); } catch (_) {}
 // Let op: het menupaneel stopt het doorgeven van klikken, dus deze luisteraar werkt in de capture-fase.
 async function shareBusbibSite() {
   const data = { title: "BUSBIB", text: getLabel("shareAppText", "Elk voertuig. Elk verhaal. Zoek elke bus en tram op BUSBIB."), url: "https://busbib.be/" };
@@ -15025,7 +15034,20 @@ document.addEventListener("click", async (event) => {
   if (action === "random") { void openRandomVehicle(); return; }
   if (action === "nearby") { navigateToPage("home"); setTimeout(() => { if (typeof startHomeNearby === "function") startHomeNearby(); }, 150); return; }
   if (action === "python") { if (typeof startPythonDownload === "function") startPythonDownload(); return; }
-  if (action === "install" && bbInstallPrompt) { bbInstallPrompt.prompt(); try { await bbInstallPrompt.userChoice; } catch (_) {} bbInstallPrompt = null; return; }
+  if (action === "install") {
+    // Eén gedeelde installatieprompt voor de menutegel en de installatieknop.
+    const promptEvent = (typeof deferredPrompt !== "undefined" && deferredPrompt) || bbInstallPrompt;
+    if (promptEvent) {
+      promptEvent.prompt();
+      try { const choice = await promptEvent.userChoice; if (choice?.outcome === "accepted") rememberInstalledOnThisDevice(); } catch (_) {}
+      deferredPrompt = null; bbInstallPrompt = null;
+      document.querySelectorAll('[data-menu-action="install"]').forEach((el) => { el.hidden = true; });
+      syncInstallButtonVisibility();
+    } else if (isIosInstallable()) {
+      showInstallGuideModal();
+    }
+    return;
+  }
   if (action === "share") { await shareBusbibSite(); }
 }, { capture: true });
 
